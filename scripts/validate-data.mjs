@@ -28,15 +28,15 @@ assert.equal(officialRows.length, 30, "Railo official-detail row count changed; 
 assert.equal(gojatraRows.length, 1592, "Railo Gojatra station-pair row count changed; review import notes");
 assert.ok(gojatraRows.every(route => Array.isArray(route.stops) && route.stops.length === 2), "Gojatra records must remain station pairs, not multi-stop routes");
 assert.equal(new Set(gojatraPairKeys).size, gojatraPairKeys.length, "Duplicate Gojatra directed train/station pairs found; review source data");
-assert.ok(active.routes.every(route => route.sourceType === "bangladesh-railway-train-details"), "Secondary Gojatra rows must not enter the active verified route snapshot");
+assert.ok(active.routes.every(route => ["bangladesh-railway-train-details", "official-ministry-press-release"].includes(route.sourceType)), "Only approved official sources may enter the active route snapshot");\nconst ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");\nassert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");\nassert.deepEqual(ministryRoutes.map(route => route.trainNumber).sort(), ["807", "808"], "Expected Pabna Godhuli 807 and Pabna Provati 808");\nassert.ok(ministryRoutes.every(route => route.validFrom === "2026-11-19" && route.stops.length === 10), "Pabna service routes must retain effective date and complete ordered stop list");
 
 assert.equal(railo.stations.length, 255, "Railo embedded station catalogue count changed");
 assert.equal(stationFile.stations.length, 243, "Railo separate station file count changed");
 assert.equal(coaches.coachPlans.length, 2, "Railo coach-plan count changed");
 assert.equal(coaches.availabilitySnapshots.length, 8, "Archived coach snapshot count changed");
 
-assert.equal(active.routes.length, 28, "Active route snapshot count changed; review provenance");
-assert.equal(active.routes.filter(route => route.completeness === "full").length, 26, "Expected 26 full ordered routes");
+assert.equal(active.routes.length, 30, "Active route snapshot count changed; review provenance");
+assert.equal(active.routes.filter(route => route.completeness === "full").length, 28, "Expected 28 full ordered routes");
 assert.equal(active.routes.filter(route => route.completeness === "partial").length, 2, "Expected 2 partial route records");
 assert.equal(active.stations.length, 254, "Active station directory must contain 254 physical-station entries");
 assert.equal(active.stations.filter(station => station.name?.bn).length, 251, "Expected 251 Bangla station labels");
@@ -45,7 +45,7 @@ assert.ok(active.excludedDirectoryEntries?.some(entry => entry.id === "gojatra-i
 const activeStationIds = new Set(active.stations.map(station => station.id));
 for (const route of active.routes) {
   assert.ok(route.sourceUrl, `Route ${route.trainNumber} is missing a source URL`);
-  assert.ok(route.serviceDate, `Route ${route.trainNumber} is missing a service date`);
+  assert.ok(route.serviceDate || route.validFrom, `Route ${route.trainNumber} is missing a service date or effective date`);
   assert.ok(Array.isArray(route.stops) && route.stops.length > 1, `Route ${route.trainNumber} has no ordered stops`);
   for (const stop of route.stops) assert.ok(activeStationIds.has(stop.stationId), `Missing station ID ${stop.stationId}`);
 }
@@ -56,7 +56,7 @@ assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Arch
 
 console.log(JSON.stringify({
   status: "PASS",
-  activeVerifiedRoutes: active.routes.length,
+  activeVerifiedRoutes: active.routes.length,\n  officialMinistryServiceRoutes: ministryRoutes.length,
   activeStations: active.stations.length,
   railoTrainEntities: railo.trains.length,
   railoUniqueTrainNumbers: trainNumbers.size,
