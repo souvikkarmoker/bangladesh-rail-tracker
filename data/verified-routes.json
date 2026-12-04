@@ -1,0 +1,3356 @@
+{
+  "schemaVersion": 1,
+  "notice": "Partial verified route snapshot only. Not a complete national timetable and not live data. Route details are dated 29–30 October 2026; source dataset checked 23 October 2026. Verify current schedules before travel.",
+  "sourceRepository": "https://github.com/aashfaak/Railo",
+  "sourceFiles": [
+    "data/trains.json",
+    "data/stations.json"
+  ],
+  "sourceDataChecked": "2026-10-23",
+  "officialSource": "Bangladesh Railway E-Ticketing Train Details",
+  "routes": [
+    {
+      "trainId": "train-709-dhaka-sylhet",
+      "trainName": {
+        "en": "Parabat Express",
+        "bn": null
+      },
+      "trainNumber": "709",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Sylhet&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "06:30 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "06:53 am BST",
+          "departure": "06:58 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhairab-bazar",
+          "arrival": "08:03 am BST",
+          "departure": "08:06 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "brahmanbaria",
+          "arrival": "08:26 am BST",
+          "departure": "08:29 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "azampur",
+          "arrival": "08:50 am BST",
+          "departure": "08:52 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nayapara",
+          "arrival": "09:30 am BST",
+          "departure": "09:32 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "09:52 am BST",
+          "departure": "09:55 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "10:32 am BST",
+          "departure": "10:35 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "10:54 am BST",
+          "departure": "10:56 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "11:25 am BST",
+          "departure": "11:28 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "11:55 am BST",
+          "departure": "11:57 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sylhet",
+          "arrival": "01:00 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-710-sylhet-dhaka",
+      "trainName": {
+        "en": "Parabat Express",
+        "bn": null
+      },
+      "trainNumber": "710",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Sylhet&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "sylhet",
+          "arrival": null,
+          "departure": "04:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "04:39 pm BST",
+          "departure": "04:41 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "05:06 pm BST",
+          "departure": "05:09 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "05:39 pm BST",
+          "departure": "05:41 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "05:59 pm BST",
+          "departure": "06:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "06:46 pm BST",
+          "departure": "06:49 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nayapara",
+          "arrival": "07:10 pm BST",
+          "departure": "07:12 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "azampur",
+          "arrival": "08:05 pm BST",
+          "departure": "08:07 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "brahmanbaria",
+          "arrival": "08:30 pm BST",
+          "departure": "08:34 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhairab-bazar",
+          "arrival": "08:55 pm BST",
+          "departure": "08:58 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "10:12 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "10:40 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-717-dhaka-sylhet",
+      "trainName": {
+        "en": "Jayentika Express",
+        "bn": null
+      },
+      "trainNumber": "717",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Tuesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Sylhet&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "11:15 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "11:38 am BST",
+          "departure": "11:43 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ashuganj",
+          "arrival": "12:55 pm BST",
+          "departure": "12:57 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "brahmanbaria",
+          "arrival": "01:11 pm BST",
+          "departure": "01:15 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "azampur",
+          "arrival": "01:37 pm BST",
+          "departure": "01:39 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mukundapur",
+          "arrival": "01:52 pm BST",
+          "departure": "01:54 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harashpur",
+          "arrival": "02:04 pm BST",
+          "departure": "02:06 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "montola",
+          "arrival": "02:30 pm BST",
+          "departure": "02:33 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nayapara",
+          "arrival": "02:47 pm BST",
+          "departure": "02:49 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shahaji-bazar",
+          "arrival": "03:00 pm BST",
+          "departure": "03:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "03:21 pm BST",
+          "departure": "03:24 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "04:01 pm BST",
+          "departure": "04:04 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "04:23 pm BST",
+          "departure": "04:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "05:05 pm BST",
+          "departure": "05:09 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "05:33 pm BST",
+          "departure": "05:35 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sylhet",
+          "arrival": "07:00 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-718-sylhet-dhaka",
+      "trainName": {
+        "en": "Jayentika Express",
+        "bn": null
+      },
+      "trainNumber": "718",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Thursday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Sylhet&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "sylhet",
+          "arrival": null,
+          "departure": "12:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "12:48 pm BST",
+          "departure": "12:50 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "01:17 pm BST",
+          "departure": "01:20 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "02:19 pm BST",
+          "departure": "02:21 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "02:40 pm BST",
+          "departure": "02:45 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "03:22 pm BST",
+          "departure": "03:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shahaji-bazar",
+          "arrival": "03:37 pm BST",
+          "departure": "03:39 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nayapara",
+          "arrival": "03:50 pm BST",
+          "departure": "03:52 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "montola",
+          "arrival": "04:07 pm BST",
+          "departure": "04:09 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harashpur",
+          "arrival": "04:18 pm BST",
+          "departure": "04:20 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mukundapur",
+          "arrival": "04:30 pm BST",
+          "departure": "04:32 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "azampur",
+          "arrival": "04:46 pm BST",
+          "departure": "04:48 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "brahmanbaria",
+          "arrival": "05:09 pm BST",
+          "departure": "05:13 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ashuganj",
+          "arrival": "05:28 pm BST",
+          "departure": "05:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "06:40 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "07:15 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-719-chattogram-sylhet",
+      "trainName": {
+        "en": "Paharika Express",
+        "bn": null
+      },
+      "trainNumber": "719",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Chattogram&tocity=Sylhet&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "chattogram",
+          "arrival": null,
+          "departure": "07:50 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "feni",
+          "arrival": "09:14 am BST",
+          "departure": "09:16 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nangolkot",
+          "arrival": "09:43 am BST",
+          "departure": "09:45 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "laksam",
+          "arrival": "10:00 am BST",
+          "departure": "10:03 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "cumilla",
+          "arrival": "10:26 am BST",
+          "departure": "10:28 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "quasba",
+          "arrival": "10:58 am BST",
+          "departure": "11:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "akhaura",
+          "arrival": "11:30 am BST",
+          "departure": "11:35 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harashpur",
+          "arrival": "12:05 pm BST",
+          "departure": "12:07 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nayapara",
+          "arrival": "12:28 pm BST",
+          "departure": "12:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "12:50 pm BST",
+          "departure": "12:53 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "01:30 pm BST",
+          "departure": "01:35 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "01:55 pm BST",
+          "departure": "01:57 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "02:06 pm BST",
+          "departure": "02:08 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "02:32 pm BST",
+          "departure": "02:35 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "baramchal",
+          "arrival": "02:48 pm BST",
+          "departure": "02:50 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "03:04 pm BST",
+          "departure": "03:06 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sylhet",
+          "arrival": "03:55 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-720-sylhet-chattogram",
+      "trainName": {
+        "en": "Paharika Express",
+        "bn": null
+      },
+      "trainNumber": "720",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Wednesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Sylhet&tocity=Chattogram&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "sylhet",
+          "arrival": null,
+          "departure": "10:30 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "11:09 am BST",
+          "departure": "11:11 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "11:55 am BST",
+          "departure": "11:58 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "12:21 pm BST",
+          "departure": "12:23 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "12:32 pm BST",
+          "departure": "12:34 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "12:57 pm BST",
+          "departure": "01:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "01:54 pm BST",
+          "departure": "01:57 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nayapara",
+          "arrival": "02:17 pm BST",
+          "departure": "02:19 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harashpur",
+          "arrival": "02:39 pm BST",
+          "departure": "02:41 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "akhaura",
+          "arrival": "03:20 pm BST",
+          "departure": "03:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "quasba",
+          "arrival": "03:41 pm BST",
+          "departure": "03:43 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "cumilla",
+          "arrival": "04:13 pm BST",
+          "departure": "04:15 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "laksam",
+          "arrival": "04:38 pm BST",
+          "departure": "04:40 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "nangolkot",
+          "arrival": "04:55 pm BST",
+          "departure": "04:57 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "feni",
+          "arrival": "05:24 pm BST",
+          "departure": "05:26 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chattogram",
+          "arrival": "06:55 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-723-chattogram-sylhet",
+      "trainName": {
+        "en": "Udayan Express",
+        "bn": null
+      },
+      "trainNumber": "723",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Wednesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Chattogram&tocity=Sylhet&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "chattogram",
+          "arrival": null,
+          "departure": "09:45 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "feni",
+          "arrival": "11:04 pm BST",
+          "departure": "11:07 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "laksam",
+          "arrival": "11:45 pm BST",
+          "departure": "11:47 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "cumilla",
+          "arrival": "12:09 am BST",
+          "departure": "12:12 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "akhaura",
+          "arrival": "01:05 am BST",
+          "departure": "01:10 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "02:29 am BST",
+          "departure": "02:32 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "03:10 am BST",
+          "departure": "03:13 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "03:38 am BST",
+          "departure": "03:40 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "04:04 am BST",
+          "departure": "04:07 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "04:35 am BST",
+          "departure": "04:37 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sylhet",
+          "arrival": "05:45 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-724-sylhet-chattogram",
+      "trainName": {
+        "en": "Udayan Express",
+        "bn": null
+      },
+      "trainNumber": "724",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Sunday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Sylhet&tocity=Chattogram&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "sylhet",
+          "arrival": null,
+          "departure": "10:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "10:39 pm BST",
+          "departure": "10:41 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "baramchal",
+          "arrival": "10:58 pm BST",
+          "departure": "11:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "11:13 pm BST",
+          "departure": "11:16 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "11:40 pm BST",
+          "departure": "11:42 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "12:08 am BST",
+          "departure": "12:13 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "12:50 am BST",
+          "departure": "12:53 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "akhaura",
+          "arrival": "02:15 am BST",
+          "departure": "02:20 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "cumilla",
+          "arrival": "03:03 am BST",
+          "departure": "03:05 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "laksam",
+          "arrival": "03:27 am BST",
+          "departure": "03:29 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "feni",
+          "arrival": "04:07 am BST",
+          "departure": "04:09 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chattogram",
+          "arrival": "05:35 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-739-dhaka-sylhet",
+      "trainName": {
+        "en": "Upaban Express",
+        "bn": null
+      },
+      "trainNumber": "739",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Wednesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Sylhet&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "10:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "10:23 pm BST",
+          "departure": "10:28 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "narsingdi",
+          "arrival": "11:09 pm BST",
+          "departure": "11:11 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhairab-bazar",
+          "arrival": "11:40 pm BST",
+          "departure": "11:43 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "01:22 am BST",
+          "departure": "01:25 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "02:09 am BST",
+          "departure": "02:11 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "02:30 am BST",
+          "departure": "02:32 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "02:41 am BST",
+          "departure": "02:43 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "03:08 am BST",
+          "departure": "03:11 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "baramchal",
+          "arrival": "03:25 am BST",
+          "departure": "03:27 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "03:43 am BST",
+          "departure": "03:45 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sylhet",
+          "arrival": "05:00 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-740-sylhet-dhaka",
+      "trainName": {
+        "en": "Upaban Express",
+        "bn": null
+      },
+      "trainNumber": "740",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Sylhet&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "sylhet",
+          "arrival": null,
+          "departure": "11:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "12:09 am BST",
+          "departure": "12:11 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "baramchal",
+          "arrival": "12:28 am BST",
+          "departure": "12:30 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "12:43 am BST",
+          "departure": "12:46 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "01:09 am BST",
+          "departure": "01:11 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanugach",
+          "arrival": "01:20 am BST",
+          "departure": "01:22 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "01:41 am BST",
+          "departure": "01:44 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "02:30 am BST",
+          "departure": "02:33 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhairab-bazar",
+          "arrival": "04:03 am BST",
+          "departure": "04:06 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "narsingdi",
+          "arrival": "04:34 am BST",
+          "departure": "04:36 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "05:12 am BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "05:40 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-773-dhaka-sylhet",
+      "trainName": {
+        "en": "Kalni Express",
+        "bn": null
+      },
+      "trainNumber": "773",
+      "serviceDate": "2026-10-29",
+      "weeklyOffDay": "Friday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Sylhet&doj=29-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "02:55 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "03:17 pm BST",
+          "departure": "03:22 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "brahmanbaria",
+          "arrival": "04:46 pm BST",
+          "departure": "04:49 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "azampur",
+          "arrival": "05:12 pm BST",
+          "departure": "05:14 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harashpur",
+          "arrival": "05:34 pm BST",
+          "departure": "05:36 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": "06:12 pm BST",
+          "departure": "06:15 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "06:52 pm BST",
+          "departure": "06:55 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "07:22 pm BST",
+          "departure": "07:26 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "07:49 pm BST",
+          "departure": "07:51 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "08:20 pm BST",
+          "departure": "08:23 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sylhet",
+          "arrival": "09:30 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-774-sylhet-dhaka",
+      "trainName": {
+        "en": "Kalni Express",
+        "bn": null
+      },
+      "trainNumber": "774",
+      "serviceDate": "2026-10-29",
+      "weeklyOffDay": "Friday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Sylhet&tocity=Dhaka&doj=29-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "sylhet",
+          "arrival": null,
+          "departure": "06:15 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "maijgaon",
+          "arrival": "06:55 am BST",
+          "departure": "06:57 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kulaura",
+          "arrival": "07:23 am BST",
+          "departure": "07:26 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shamshernagar",
+          "arrival": "07:50 am BST",
+          "departure": "07:52 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreemangal",
+          "arrival": "08:17 am BST",
+          "departure": "08:20 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaistaganj",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": false
+        },
+        {
+          "stationId": "harashpur",
+          "arrival": "09:52 am BST",
+          "departure": "09:54 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "azampur",
+          "arrival": "10:20 am BST",
+          "departure": "10:22 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "brahmanbaria",
+          "arrival": "10:48 am BST",
+          "departure": "10:51 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhairab-bazar",
+          "arrival": "11:10 am BST",
+          "departure": "11:13 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "narsingdi",
+          "arrival": "11:43 am BST",
+          "departure": "11:45 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "12:24 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "12:55 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-813-cox-s-bazar-dhaka",
+      "trainName": {
+        "en": "COXS BAZAR EXPRESS",
+        "bn": null
+      },
+      "trainNumber": "813",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Tuesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Cox%27s%20Bazar&tocity=Chattogram&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "cox-s-bazar",
+          "arrival": null,
+          "departure": "12:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chattogram",
+          "arrival": "03:40 pm BST",
+          "departure": "04:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "09:00 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-815-cox-s-bazar-dhaka",
+      "trainName": {
+        "en": "PARJOTAK EXPRESS",
+        "bn": null
+      },
+      "trainNumber": "815",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Wednesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Cox%27s%20Bazar&tocity=Chattogram&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "cox-s-bazar",
+          "arrival": null,
+          "departure": "07:45 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chattogram",
+          "arrival": "10:45 pm BST",
+          "departure": "11:15 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "04:20 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-821-chattogram-cox-s-bazar",
+      "trainName": {
+        "en": "Saikat Express",
+        "bn": null
+      },
+      "trainNumber": "821",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Chattogram&tocity=Cox%27s%20Bazar&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "chattogram",
+          "arrival": null,
+          "departure": "05:50 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sholoshohor",
+          "arrival": "06:00 am BST",
+          "departure": "06:02 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jan-ali-hat",
+          "arrival": "06:14 am BST",
+          "departure": "06:16 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "patiya",
+          "arrival": "06:40 am BST",
+          "departure": "06:42 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dohazari",
+          "arrival": "07:04 am BST",
+          "departure": "07:06 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "satkania",
+          "arrival": "07:17 am BST",
+          "departure": "07:19 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harbang",
+          "arrival": "07:56 am BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "chakaria",
+          "arrival": "08:10 am BST",
+          "departure": "08:12 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dulahazara",
+          "arrival": "08:33 am BST",
+          "departure": "08:35 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ramu",
+          "arrival": "09:06 am BST",
+          "departure": "09:08 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "cox-s-bazar",
+          "arrival": "09:25 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-822-cox-s-bazar-chattogram",
+      "trainName": {
+        "en": "Probal Express",
+        "bn": null
+      },
+      "trainNumber": "822",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Cox%27s%20Bazar&tocity=Chattogram&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "cox-s-bazar",
+          "arrival": null,
+          "departure": "10:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ramu",
+          "arrival": "10:13 am BST",
+          "departure": "10:15 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "islamabad",
+          "arrival": "10:32 am BST",
+          "departure": "10:34 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dulahazara",
+          "arrival": "10:51 am BST",
+          "departure": "10:53 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chakaria",
+          "arrival": "11:15 am BST",
+          "departure": "11:17 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harbang",
+          "arrival": "11:30 am BST",
+          "departure": "11:32 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "lohagara",
+          "arrival": "12:00 pm BST",
+          "departure": "12:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "satkania",
+          "arrival": "12:15 pm BST",
+          "departure": "12:17 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dohazari",
+          "arrival": "12:30 pm BST",
+          "departure": "12:44 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "patiya",
+          "arrival": "01:06 pm BST",
+          "departure": "01:08 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "gomdandi",
+          "arrival": "01:26 pm BST",
+          "departure": "01:28 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sholoshohor",
+          "arrival": "01:50 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "chattogram",
+          "arrival": "02:10 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-823-chattogram-cox-s-bazar",
+      "trainName": {
+        "en": "Probal Express",
+        "bn": null
+      },
+      "trainNumber": "823",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Chattogram&tocity=Cox%27s%20Bazar&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "chattogram",
+          "arrival": null,
+          "departure": "03:10 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sholoshohor",
+          "arrival": "03:21 pm BST",
+          "departure": "03:23 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "gomdandi",
+          "arrival": "03:40 pm BST",
+          "departure": "03:42 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "patiya",
+          "arrival": "04:00 pm BST",
+          "departure": "04:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dohazari",
+          "arrival": "04:22 pm BST",
+          "departure": "04:24 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "satkania",
+          "arrival": "04:35 pm BST",
+          "departure": "04:37 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "lohagara",
+          "arrival": "04:50 pm BST",
+          "departure": "04:52 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harbang",
+          "arrival": "05:18 pm BST",
+          "departure": "05:20 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chakaria",
+          "arrival": "05:32 pm BST",
+          "departure": "05:34 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dulahazara",
+          "arrival": "05:56 pm BST",
+          "departure": "05:58 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "islamabad",
+          "arrival": "06:15 pm BST",
+          "departure": "06:17 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ramu",
+          "arrival": "06:34 pm BST",
+          "departure": "06:36 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "cox-s-bazar",
+          "arrival": "07:00 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-824-cox-s-bazar-chattogram",
+      "trainName": {
+        "en": "Saikat Express",
+        "bn": null
+      },
+      "trainNumber": "824",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Monday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Cox%27s%20Bazar&tocity=Chattogram&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "cox-s-bazar",
+          "arrival": null,
+          "departure": "08:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ramu",
+          "arrival": "08:15 pm BST",
+          "departure": "08:17 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dulahazara",
+          "arrival": "08:48 pm BST",
+          "departure": "08:50 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chakaria",
+          "arrival": "09:12 pm BST",
+          "departure": "09:14 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "harbang",
+          "arrival": "09:26 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "satkania",
+          "arrival": "10:05 pm BST",
+          "departure": "10:07 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dohazari",
+          "arrival": "10:18 pm BST",
+          "departure": "10:20 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "patiya",
+          "arrival": "10:42 pm BST",
+          "departure": "10:44 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jan-ali-hat",
+          "arrival": "11:10 pm BST",
+          "departure": "11:12 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chattogram",
+          "arrival": "11:50 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-753-dhaka-rajshahi",
+      "trainName": {
+        "en": "Silkcity Express",
+        "bn": null
+      },
+      "trainNumber": "753",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Sunday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Rajshahi&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "02:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "02:53 pm BST",
+          "departure": "02:58 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "03:21 pm BST",
+          "departure": "03:24 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mirzapur",
+          "arrival": "03:57 pm BST",
+          "departure": "03:59 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "04:26 pm BST",
+          "departure": "04:28 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "04:48 pm BST",
+          "departure": "04:50 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sh-m-monsur-ali",
+          "arrival": "05:06 pm BST",
+          "departure": "05:09 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jamtail",
+          "arrival": "05:17 pm BST",
+          "departure": "05:19 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": "05:31 pm BST",
+          "departure": "05:34 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": "06:06 pm BST",
+          "departure": "06:09 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "06:23 pm BST",
+          "departure": "06:28 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "06:48 pm BST",
+          "departure": "06:51 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "abdulpur",
+          "arrival": "07:06 pm BST",
+          "departure": "07:09 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajshahi",
+          "arrival": "08:20 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-754-rajshahi-dhaka",
+      "trainName": {
+        "en": "Silkcity Express",
+        "bn": null
+      },
+      "trainNumber": "754",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Sunday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Rajshahi&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "rajshahi",
+          "arrival": null,
+          "departure": "07:40 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "abdulpur",
+          "arrival": "08:20 am BST",
+          "departure": "08:22 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "08:37 am BST",
+          "departure": "08:39 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "08:58 am BST",
+          "departure": "09:01 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": "09:14 am BST",
+          "departure": "09:17 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": "09:36 am BST",
+          "departure": "09:39 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jamtail",
+          "arrival": "09:51 am BST",
+          "departure": "09:53 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sh-m-monsur-ali",
+          "arrival": "10:01 am BST",
+          "departure": "10:04 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "10:20 am BST",
+          "departure": "10:22 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "10:42 am BST",
+          "departure": "10:44 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mirzapur",
+          "arrival": "11:08 am BST",
+          "departure": "11:10 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "12:05 pm BST",
+          "departure": "12:08 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "01:10 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-755-dhaka-rajshahi",
+      "trainName": {
+        "en": "Madhumati Express",
+        "bn": null
+      },
+      "trainNumber": "755",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Saturday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Rajshahi&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "03:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreenagar",
+          "arrival": "03:33 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "mawa",
+          "arrival": "03:36 pm BST",
+          "departure": "03:38 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "padma",
+          "arrival": "03:51 pm BST",
+          "departure": "03:53 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shibchar",
+          "arrival": "04:03 pm BST",
+          "departure": "04:05 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanga",
+          "arrival": "04:28 pm BST",
+          "departure": "04:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "pukuria",
+          "arrival": "04:45 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "talma",
+          "arrival": "04:46 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "faridpur",
+          "arrival": "05:03 pm BST",
+          "departure": "05:06 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "amirabad",
+          "arrival": "05:18 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "pachuria",
+          "arrival": "05:35 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajbari",
+          "arrival": "05:45 pm BST",
+          "departure": "06:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kalukhali",
+          "arrival": "06:23 pm BST",
+          "departure": "06:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "pangsha",
+          "arrival": "06:35 pm BST",
+          "departure": "06:37 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "khoksha",
+          "arrival": "06:51 pm BST",
+          "departure": "06:53 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kumarkhali",
+          "arrival": "07:03 pm BST",
+          "departure": "07:05 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kushtia-court",
+          "arrival": "07:22 pm BST",
+          "departure": "07:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "poradah",
+          "arrival": "07:45 pm BST",
+          "departure": "08:10 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mirpur",
+          "arrival": "08:20 pm BST",
+          "departure": "08:22 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bheramara",
+          "arrival": "08:32 pm BST",
+          "departure": "08:35 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "paksey",
+          "arrival": "08:47 pm BST",
+          "departure": "08:49 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi",
+          "arrival": "09:05 pm BST",
+          "departure": "09:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajshahi",
+          "arrival": "10:30 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-756-rajshahi-dhaka",
+      "trainName": {
+        "en": "Madhumati Express",
+        "bn": null
+      },
+      "trainNumber": "756",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Saturday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Rajshahi&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "rajshahi",
+          "arrival": null,
+          "departure": "06:40 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi",
+          "arrival": "07:40 am BST",
+          "departure": "08:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "paksey",
+          "arrival": "08:10 am BST",
+          "departure": "08:12 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "bheramara",
+          "arrival": "08:24 am BST",
+          "departure": "08:27 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mirpur",
+          "arrival": "08:37 am BST",
+          "departure": "08:39 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "poradah",
+          "arrival": "08:50 am BST",
+          "departure": "09:10 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kushtia-court",
+          "arrival": "09:22 am BST",
+          "departure": "09:25 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kumarkhali",
+          "arrival": "09:42 am BST",
+          "departure": "09:44 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "khoksha",
+          "arrival": "10:01 am BST",
+          "departure": "10:03 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "pangsha",
+          "arrival": "10:18 am BST",
+          "departure": "10:20 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kalukhali",
+          "arrival": "10:29 am BST",
+          "departure": "10:31 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajbari",
+          "arrival": "10:50 am BST",
+          "departure": "11:05 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "pachuria",
+          "arrival": "11:14 am BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "amirabad",
+          "arrival": "11:32 am BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "faridpur",
+          "arrival": "11:47 am BST",
+          "departure": "11:49 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "talma",
+          "arrival": "12:05 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "pukuria",
+          "arrival": "12:10 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "bhanga",
+          "arrival": "12:24 pm BST",
+          "departure": "12:26 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "shibchar",
+          "arrival": "12:47 pm BST",
+          "departure": "12:49 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "padma",
+          "arrival": "12:59 pm BST",
+          "departure": "01:01 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "mawa",
+          "arrival": "01:14 pm BST",
+          "departure": "01:16 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sreenagar",
+          "arrival": "01:18 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "02:00 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-759-dhaka-rajshahi",
+      "trainName": {
+        "en": "Padma Express",
+        "bn": null
+      },
+      "trainNumber": "759",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Tuesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Rajshahi&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "10:45 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "11:08 pm BST",
+          "departure": "11:13 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "11:36 pm BST",
+          "departure": "11:38 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "12:32 am BST",
+          "departure": "12:34 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "12:54 am BST",
+          "departure": "12:56 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sh-m-monsur-ali",
+          "arrival": "01:11 am BST",
+          "departure": "01:14 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": "01:30 am BST",
+          "departure": "01:33 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": "01:51 am BST",
+          "departure": "01:53 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "02:07 am BST",
+          "departure": "02:10 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "02:30 am BST",
+          "departure": "02:33 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "abdulpur",
+          "arrival": "02:48 am BST",
+          "departure": "02:50 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sardah-road",
+          "arrival": "03:16 am BST",
+          "departure": "03:18 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajshahi",
+          "arrival": "04:00 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-760-rajshahi-dhaka",
+      "trainName": {
+        "en": "Padma Express",
+        "bn": null
+      },
+      "trainNumber": "760",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Tuesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Rajshahi&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "rajshahi",
+          "arrival": null,
+          "departure": "04:00 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sardah-road",
+          "arrival": "04:17 pm BST",
+          "departure": "04:19 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "abdulpur",
+          "arrival": "04:45 pm BST",
+          "departure": "04:47 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "05:01 pm BST",
+          "departure": "05:03 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "05:22 pm BST",
+          "departure": "05:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": "05:38 pm BST",
+          "departure": "05:40 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": "05:59 pm BST",
+          "departure": "06:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sh-m-monsur-ali",
+          "arrival": "06:18 pm BST",
+          "departure": "06:21 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "06:38 pm BST",
+          "departure": "06:40 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "07:00 pm BST",
+          "departure": "07:02 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "08:14 pm BST",
+          "departure": "08:18 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "09:15 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-769-dhaka-rajshahi",
+      "trainName": {
+        "en": "Dhumketu Express",
+        "bn": null
+      },
+      "trainNumber": "769",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Thursday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Rajshahi&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "06:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "06:23 am BST",
+          "departure": "06:28 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "06:51 am BST",
+          "departure": "06:53 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "07:47 am BST",
+          "departure": "07:49 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "08:09 am BST",
+          "departure": "08:11 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sh-m-monsur-ali",
+          "arrival": "08:27 am BST",
+          "departure": "08:30 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jamtail",
+          "arrival": "08:38 am BST",
+          "departure": "08:44 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": "08:56 am BST",
+          "departure": "08:59 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": "09:28 am BST",
+          "departure": "09:31 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "09:44 am BST",
+          "departure": "09:47 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "10:12 am BST",
+          "departure": "10:15 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "abdulpur",
+          "arrival": "10:33 am BST",
+          "departure": "10:36 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "arani",
+          "arrival": "10:47 am BST",
+          "departure": "10:49 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajshahi",
+          "arrival": "11:40 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-770-rajshahi-dhaka",
+      "trainName": {
+        "en": "Dhumketu Express",
+        "bn": null
+      },
+      "trainNumber": "770",
+      "serviceDate": "2026-10-30",
+      "weeklyOffDay": "Wednesday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Rajshahi&tocity=Dhaka&doj=30-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "rajshahi",
+          "arrival": null,
+          "departure": "11:20 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "arani",
+          "arrival": "11:51 pm BST",
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "abdulpur",
+          "arrival": "12:05 am BST",
+          "departure": "12:07 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "12:22 am BST",
+          "departure": "12:25 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "12:45 am BST",
+          "departure": "12:48 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": "01:05 am BST",
+          "departure": "01:08 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "sh-m-monsur-ali",
+          "arrival": "01:57 am BST",
+          "departure": "01:59 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "02:16 am BST",
+          "departure": "02:18 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "03:32 am BST",
+          "departure": "03:35 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "04:40 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-791-dhaka-chapainawabganj",
+      "trainName": {
+        "en": "Banalata Express",
+        "bn": null
+      },
+      "trainNumber": "791",
+      "serviceDate": "2026-10-29",
+      "weeklyOffDay": "Friday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Dhaka&tocity=Rajshahi&doj=29-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "01:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "01:53 pm BST",
+          "departure": "01:58 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajshahi",
+          "arrival": "05:45 pm BST",
+          "departure": "06:05 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chapainawabganj",
+          "arrival": "07:15 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainId": "train-792-chapainawabganj-dhaka",
+      "trainName": {
+        "en": "Banalata Express",
+        "bn": null
+      },
+      "trainNumber": "792",
+      "serviceDate": "2026-10-29",
+      "weeklyOffDay": "Friday",
+      "sourceUrl": "https://eticket.railway.gov.bd/booking/train/search?fromcity=Rajshahi&tocity=Dhaka&doj=29-Oct-2026&class=S_CHAIR",
+      "sourceType": "bangladesh-railway-train-details",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "chapainawabganj",
+          "arrival": null,
+          "departure": "06:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "rajshahi",
+          "arrival": "06:50 am BST",
+          "departure": "07:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "11:35 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "chattogram",
+      "name": {
+        "en": "Chattogram",
+        "bn": "চট্টগ্রাম",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Chattogram",
+        "Chittagong",
+        "chittagong"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "dhaka",
+      "name": {
+        "en": "Dhaka",
+        "bn": "ঢাকা",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Dhaka",
+        "Kamalapur",
+        "dhaka"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "sylhet",
+      "name": {
+        "en": "Sylhet",
+        "bn": "সিলেট",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Sylhet",
+        "sylhet"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "cox-s-bazar",
+      "name": {
+        "en": "Cox's Bazar",
+        "bn": "কক্সবাজার",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Cox's Bazar",
+        "Coxs Bazar",
+        "coxs bazar"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "joydebpur",
+      "name": {
+        "en": "Joydebpur",
+        "bn": "জয়দেবপুর",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Joydebpur",
+        "joydebpur"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "rajshahi",
+      "name": {
+        "en": "Rajshahi",
+        "bn": "রাজশাহী",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Rajshahi",
+        "rajshahi"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "chapainawabganj",
+      "name": {
+        "en": "Chapainawabganj",
+        "bn": "চাঁপাইনবাবগঞ্জ",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Chapainawabganj",
+        "chapainawabganj"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "ishwardi",
+      "name": {
+        "en": "Ishwardi",
+        "bn": "ঈশ্বরদী",
+        "bnSource": "Gojatra public train-place index"
+      },
+      "searchNames": [
+        "Ishwardi",
+        "ishwardi"
+      ],
+      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "akhaura",
+      "name": {
+        "en": "Akhaura",
+        "bn": "আখাউড়া"
+      },
+      "searchNames": [
+        "Akhaura",
+        "akhaura"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "bhairab-bazar",
+      "name": {
+        "en": "Bhairab Bazar",
+        "bn": null
+      },
+      "searchNames": [
+        "Bhairab Bazar",
+        "bhairab bazar"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "biman-bandar",
+      "name": {
+        "en": "Biman Bandar",
+        "bn": "বিমানবন্দর"
+      },
+      "searchNames": [
+        "Biman Bandar",
+        "biman bandar"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "laksam",
+      "name": {
+        "en": "Laksam",
+        "bn": "লাকসাম"
+      },
+      "searchNames": [
+        "Laksam",
+        "laksam"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "narsingdi",
+      "name": {
+        "en": "Narsingdi",
+        "bn": "নরসিংদী"
+      },
+      "searchNames": [
+        "Narsingdi",
+        "narsingdi"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "poradah",
+      "name": {
+        "en": "Poradah",
+        "bn": "পোড়াদহ"
+      },
+      "searchNames": [
+        "Poradah",
+        "poradha"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "ullapara",
+      "name": {
+        "en": "Ullapara",
+        "bn": "উল্লাপাড়া"
+      },
+      "searchNames": [
+        "Ullapara",
+        "ullapara"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "tangail",
+      "name": {
+        "en": "Tangail",
+        "bn": "টাঙ্গাইল"
+      },
+      "searchNames": [
+        "Tangail",
+        "tangail"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "feni",
+      "name": {
+        "en": "Feni",
+        "bn": "ফেনী"
+      },
+      "searchNames": [
+        "Feni",
+        "feni"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "bheramara",
+      "name": {
+        "en": "Bheramara",
+        "bn": "ভেড়ামারা"
+      },
+      "searchNames": [
+        "Bheramara",
+        "bheramara"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "mirpur",
+      "name": {
+        "en": "Mirpur",
+        "bn": "মিরপুর"
+      },
+      "searchNames": [
+        "Mirpur",
+        "mirpur"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "maijgaon",
+      "name": {
+        "en": "Maijgaon",
+        "bn": "মাইজগাঁও"
+      },
+      "searchNames": [
+        "Maijgaon",
+        "maijgaon"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "chatmohar",
+      "name": {
+        "en": "Chatmohar",
+        "bn": "চাটমোহর"
+      },
+      "searchNames": [
+        "Chatmohar",
+        "chatmohar"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "boral-bridge",
+      "name": {
+        "en": "Boral Bridge",
+        "bn": "বড়াল ব্রিজ"
+      },
+      "searchNames": [
+        "Boral Bridge",
+        "boral bridge"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "bhanugach",
+      "name": {
+        "en": "Bhanugach",
+        "bn": "ভানুগাছ"
+      },
+      "searchNames": [
+        "Bhanugach",
+        "bhanugach"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "azampur",
+      "name": {
+        "en": "Azampur",
+        "bn": "আজমপুর"
+      },
+      "searchNames": [
+        "Azampur",
+        "azampur"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "harashpur",
+      "name": {
+        "en": "Harashpur",
+        "bn": "হরষপুর"
+      },
+      "searchNames": [
+        "Harashpur",
+        "harashpur"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "rajbari",
+      "name": {
+        "en": "Rajbari",
+        "bn": "রাজবাড়ি"
+      },
+      "searchNames": [
+        "Rajbari",
+        "rajbari"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "faridpur",
+      "name": {
+        "en": "Faridpur",
+        "bn": "ফরিদপুর"
+      },
+      "searchNames": [
+        "Faridpur",
+        "faridpur"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "talma",
+      "name": {
+        "en": "Talma",
+        "bn": "তালমা"
+      },
+      "searchNames": [
+        "Talma",
+        "talma"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "pukuria",
+      "name": {
+        "en": "Pukuria",
+        "bn": "পুকুরিয়া"
+      },
+      "searchNames": [
+        "Pukuria",
+        "pukuria"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "bhanga",
+      "name": {
+        "en": "Bhanga",
+        "bn": "ভাঙ্গা"
+      },
+      "searchNames": [
+        "Bhanga",
+        "bhanga"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "shibchar",
+      "name": {
+        "en": "Shibchar",
+        "bn": "শিবচর"
+      },
+      "searchNames": [
+        "Shibchar",
+        "shibchar"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "padma",
+      "name": {
+        "en": "Padma",
+        "bn": "পদ্মা"
+      },
+      "searchNames": [
+        "Padma",
+        "padma"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "mawa",
+      "name": {
+        "en": "Mawa",
+        "bn": "মাওয়া"
+      },
+      "searchNames": [
+        "Mawa",
+        "mawa"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "ashuganj",
+      "name": {
+        "en": "Ashuganj",
+        "bn": "আশুগঞ্জ"
+      },
+      "searchNames": [
+        "Ashuganj",
+        "ashuganj"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "brahmanbaria",
+      "name": {
+        "en": "Brahmanbaria",
+        "bn": "ব্রাহ্মণবাড়িয়া"
+      },
+      "searchNames": [
+        "Brahmanbaria",
+        "brahmanbaria"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "abdulpur",
+      "name": {
+        "en": "Abdulpur",
+        "bn": "আব্দুলপুর"
+      },
+      "searchNames": [
+        "Abdulpur",
+        "abdulpur"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "ibrahimabad",
+      "name": {
+        "en": "Ibrahimabad",
+        "bn": "ইব্রাহিমাবাদ"
+      },
+      "searchNames": [
+        "Ibrahimabad",
+        "ibrahimabad"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "ishwardi-bypass",
+      "name": {
+        "en": "Ishwardi Bypass",
+        "bn": "ঈশ্বরদী বাইপাস"
+      },
+      "searchNames": [
+        "Ishwardi Bypass",
+        "ishwardi bypass"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "kulaura",
+      "name": {
+        "en": "Kulaura",
+        "bn": "কুলাউড়া"
+      },
+      "searchNames": [
+        "Kulaura",
+        "kulaura"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "kushtia-court",
+      "name": {
+        "en": "Kushtia Court",
+        "bn": "কুষ্টিয়া কোর্ট"
+      },
+      "searchNames": [
+        "Kushtia Court",
+        "kushtia court"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "pangsha",
+      "name": {
+        "en": "Pangsha",
+        "bn": "পাংশা"
+      },
+      "searchNames": [
+        "Pangsha",
+        "pangsha"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "khoksha",
+      "name": {
+        "en": "Khoksha",
+        "bn": "খোকশা"
+      },
+      "searchNames": [
+        "Khoksha",
+        "khoksha"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "ramu",
+      "name": {
+        "en": "Ramu",
+        "bn": "রামু"
+      },
+      "searchNames": [
+        "Ramu",
+        "ramu"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "harbang",
+      "name": {
+        "en": "Harbang",
+        "bn": "হারবাং"
+      },
+      "searchNames": [
+        "Harbang",
+        "harbang"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "arani",
+      "name": {
+        "en": "Arani",
+        "bn": "আড়ানী"
+      },
+      "searchNames": [
+        "Arani",
+        "arani"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "patiya",
+      "name": {
+        "en": "Patiya",
+        "bn": "পটিয়া"
+      },
+      "searchNames": [
+        "Patiya",
+        "patiya"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "baramchal",
+      "name": {
+        "en": "Baramchal",
+        "bn": "বরমচাল"
+      },
+      "searchNames": [
+        "Baramchal",
+        "baramchal"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "kumarkhali",
+      "name": {
+        "en": "Kumarkhali",
+        "bn": "কুমারখালী"
+      },
+      "searchNames": [
+        "Kumarkhali",
+        "kumarkhali"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "mirzapur",
+      "name": {
+        "en": "Mirzapur",
+        "bn": "মির্জাপুর"
+      },
+      "searchNames": [
+        "Mirzapur",
+        "mirzapur"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "chakaria",
+      "name": {
+        "en": "Chakaria",
+        "bn": "চকরিয়া"
+      },
+      "searchNames": [
+        "Chakaria",
+        "chakaria"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "dohazari",
+      "name": {
+        "en": "Dohazari",
+        "bn": "দোহাজারী"
+      },
+      "searchNames": [
+        "Dohazari",
+        "dohazari"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "sholoshohor",
+      "name": {
+        "en": "Sholoshohor",
+        "bn": "ষোলশহর"
+      },
+      "searchNames": [
+        "Sholoshohor",
+        "sholoshohor"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "kalukhali",
+      "name": {
+        "en": "Kalukhali",
+        "bn": "কালুখালী"
+      },
+      "searchNames": [
+        "Kalukhali",
+        "kalukhali"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "lohagara",
+      "name": {
+        "en": "Lohagara",
+        "bn": "লোহাগড়া"
+      },
+      "searchNames": [
+        "Lohagara",
+        "lohagara"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "dulahazara",
+      "name": {
+        "en": "Dulahazara",
+        "bn": "ডুলহাজারা"
+      },
+      "searchNames": [
+        "Dulahazara",
+        "dulahazara"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "satkania",
+      "name": {
+        "en": "Satkania",
+        "bn": "সাতকানিয়া"
+      },
+      "searchNames": [
+        "Satkania",
+        "satkania"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "sardah-road",
+      "name": {
+        "en": "Sardah Road",
+        "bn": "সরদহরোড"
+      },
+      "searchNames": [
+        "Sardah Road",
+        "sardah road"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "amirabad",
+      "name": {
+        "en": "Amirabad",
+        "bn": "আমিরাবাদ"
+      },
+      "searchNames": [
+        "Amirabad",
+        "amirabad"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "islamabad",
+      "name": {
+        "en": "Islamabad",
+        "bn": "ইসলামাবাদ"
+      },
+      "searchNames": [
+        "Islamabad",
+        "islamabad"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "pachuria",
+      "name": {
+        "en": "Pachuria",
+        "bn": "পাচুরিয়া"
+      },
+      "searchNames": [
+        "Pachuria",
+        "pachuria"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "gomdandi",
+      "name": {
+        "en": "Gomdandi",
+        "bn": "গোমদন্ডী"
+      },
+      "searchNames": [
+        "Gomdandi",
+        "gomdandi"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "jan-ali-hat",
+      "name": {
+        "en": "Jan Ali Hat",
+        "bn": "জানালীহাট"
+      },
+      "searchNames": [
+        "Jan Ali Hat",
+        "jan ali hat"
+      ],
+      "source": "Gojatra station timetable pages",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "nayapara",
+      "name": {
+        "en": "Nayapara",
+        "bn": "নয়াপাড়া"
+      },
+      "searchNames": [
+        "Nayapara"
+      ],
+      "source": "Gojatra public train-place index",
+      "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "montola",
+      "name": {
+        "en": "Montola",
+        "bn": "মনতলা"
+      },
+      "searchNames": [
+        "Montola"
+      ],
+      "source": "Gojatra public train-place index",
+      "lastVerified": "2026-10-23"
+    }
+  ]
+}
