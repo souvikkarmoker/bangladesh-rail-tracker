@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1b2b">
+  <meta name="description" content="বাংলাদেশ রেল ট্র্যাকার — ট্রেন, রুট, স্টেশন ও রেলওয়ে সেবার তথ্য এক জায়গায়।">
+  <title>বাংলাদেশ রেল ট্র্যাকার</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="বাংলাদেশ রেল ট্র্যাকার হোম"><span class="brand-mark">র</span><span>বাংলাদেশ <b>রেল ট্র্যাকার</b><small>Bangladesh Rail Tracker</small></span></a>
+    <button id="langBtn" class="ghost" type="button" aria-label="ভাষা পরিবর্তন">EN</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">আপনার রেলযাত্রার সহযাত্রী</p>
+      <h1>ট্রেন খুঁজুন,<br><em>যাত্রা হোক সহজ।</em></h1>
+      <p class="sub">ট্রেন, রুট, স্টেশন ও প্রয়োজনীয় রেলওয়ে সেবার তথ্য এক জায়গায়।</p>
+      <div class="search-card">
+        <label for="trainSearch">ট্রেনের নাম বা নম্বর লিখুন</label>
+        <div class="search-row"><input id="trainSearch" type="search" placeholder="যেমন: সুবর্ণ এক্সপ্রেস" autocomplete="off"><button id="searchBtn" type="button">খুঁজুন</button></div>
+        <p class="hint">এখনকার সংস্করণে নমুনা তথ্য দেখানো হচ্ছে; এটি লাইভ ট্রেন অবস্থান নয়।</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>রেলওয়ে সেবা</h2></div></div>
+      <div class="service-grid">
+        <a class="service" href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><span>🎟️</span><b>অনলাইন টিকিট</b><small>বাংলাদেশ রেলওয়ের ই-টিকিট</small></a>
+        <a class="service" href="https://railway.gov.bd/" target="_blank" rel="noopener"><span>🚆</span><b>রেলওয়ে ওয়েবসাইট</b><small>অফিসিয়াল তথ্য ও নোটিশ</small></a>
+        <a class="service" href="sms:16318?body=TR%20 train number" ><span>📍</span><b>ট্রেন অবস্থান SMS</b><small>TTMS: 16318 — চার্জ প্রযোজ্য</small></a>
+        <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>নমুনা তালিকা থেকে খুঁজুন</small></a>
+      </div>
+    </section>
+    <section class="section" id="results">
+      <div class="section-head"><div><p class="eyebrow">TRAIN DIRECTORY</p><h2>ট্রেনের তালিকা</h2></div><span class="demo-tag">DEMO DATA</span></div>
+      <div id="trainResults" class="train-list" aria-live="polite"></div>
+    </section>
+    <section class="notice"><b>তথ্য ব্যবহারের আগে জেনে নিন</b><p>এই প্রাথমিক সংস্করণের ট্রেন তালিকা কেবল ডেমো। সময়সূচি, ভাড়া, প্ল্যাটফর্ম বা চলমান অবস্থান হিসেবে এগুলো ব্যবহার করবেন না। নির্ভরযোগ্য তথ্যের জন্য বাংলাদেশ রেলওয়ের অফিসিয়াল চ্যানেল দেখুন।</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> Bangladesh Rail Tracker</span><span>তথ্য যাচাই করে ভ্রমণ করুন</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
