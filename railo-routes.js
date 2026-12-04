@@ -7,7 +7,7 @@
   const DATA_URL="/data/verified-routes.json";
   let snapshot=null;
   const clean=value=>String(value??"").trim();
-  const norm=value=>clean(value).toLocaleLowerCase("en").replace(/\\s+/g," ");
+  const norm=value=>clean(value).toLocaleLowerCase("en").replace(/\s+/g," ");
   const ready=fetch(DATA_URL,{headers:{Accept:"application/json"}})
     .then(response=>{if(!response.ok)throw new Error("Route snapshot HTTP "+response.status);return response.json();})
     .then(data=>{
@@ -57,6 +57,8 @@
     const day=date?new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}):"";
     const matches=[];
     for(const route of snapshot.routes){
+      // A dated snapshot must not be presented as valid for a different journey date.
+      if(date && route.serviceDate!==date)continue;
       if(route.weeklyOffDay&&route.weeklyOffDay!=="No"&&route.weeklyOffDay===day)continue;
       const start=route.stops.findIndex(stop=>stop.stationId===fromId&&stop.haltVerified===true);
       const end=route.stops.findIndex((stop,index)=>index>start&&stop.stationId===toId&&stop.haltVerified===true);
