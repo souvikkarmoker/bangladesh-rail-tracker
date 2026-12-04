@@ -33,3 +33,18 @@ Schedule dataset: rail.bd Open Data (ODC-BY 1.0), with source link shown in the 
 The app now supplements the rail.bd endpoint schedule catalogue with a **partial, dated route snapshot** stored in `data/verified-routes.json`. The snapshot contains 28 complete ordered route records and 76 referenced station IDs (64 source-labelled stations plus 12 English fallback labels). It was extracted from records in the public [Railo repository](https://github.com/aashfaak/Railo) that are explicitly marked as verified Bangladesh Railway E-Ticketing Train Details, with service dates 29–30 October 2026. Railo's broader 1,696 route records include many secondary Gojatra station-pair records; those have **not** been imported as complete train routes. The app uses the snapshot for intermediate-station route matching and station-board lookups, and displays the dated source on each result. It is not a complete national timetable and is not live tracking. Train/stop data should be rechecked against current official information before travel. Seat-layout placeholders from Railo are not imported.
 
 Attribution: Railo source data repository: https://github.com/aashfaak/Railo. Primary timetable reference for each included route: Bangladesh Railway E-Ticketing Train Details (source URL retained per route in the JSON file). The dataset's Bangla station labels may be sourced from Gojatra as indicated in each station record.
+
+
+## Railo source archive integration (2026-12-04)
+
+The uploaded `Railo-main.zip` project was inspected and its original files are preserved under `reference/railo-source/` for attribution and reproducibility. The upstream repository is https://github.com/aashfaak/Railo.
+
+- Source catalogue: 347 train entities, 172 distinct train-number values, and 1,696 directional route records. These are not 1,696 unique trains or complete ordered train routes.
+- Route record composition: 74 endpoint/base records, 1,592 Gojatra-derived timetable station-pair records, and 30 Bangladesh Railway E-Ticketing Train Details records.
+- The 30 official-detail records include partial/incomplete records for 813–816; the source README documents 26 complete ordered route records. The live route-search integration remains limited to the 28 records in `data/verified-routes.json`, each with a dated source reference.
+- Station directory: 255 station IDs, 229 with Bangla labels and 26 English-only. The UI labels the directory as a source catalogue, not a complete official station register.
+- Coach data: 2 train-specific coach plans and 10 coach entries. Eight availability snapshots are for 31-Oct-2026 and are stale; they are archived only and are not shown as current availability.
+- `data/coaches.json` also contains illustrative seat layouts/placeholders. These are retained only in the source archive and are not enabled in the live tracker.
+- The source dataset contains no fare values. No fares, seat orientation, current seat availability, or live GPS have been inferred from it.
+
+See `reference/railo-source/IMPORT-NOTES.md` for the field-level audit and source limitations.

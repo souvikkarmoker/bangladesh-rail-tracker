@@ -130,3 +130,12 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:23px max(5vw,20px);dis
 .gps-latest p{margin:8px 0;color:var(--text);font-size:13px}
 .gps-latest .hint{display:block;line-height:1.7}
 @media(max-width:430px){.gps-consent{padding:11px}.tracking-actions .route-submit{width:100%}}
+
+.station-directory-card{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.station-directory-card>label{display:block;margin-bottom:8px;font-size:13px;font-weight:700}
+.station-directory-card>input{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(0,0,0,.18);color:var(--text);font:inherit}
+.station-directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin-top:12px}
+.station-directory-item{min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:4px}
+.station-directory-item strong{font-size:14px;color:var(--text)}
+.station-directory-item small{font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:430px){.station-directory-card{padding:13px}.station-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.station-directory-item{padding:9px}}
