@@ -1,0 +1,52 @@
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const json = async (path) => JSON.parse(await readFile(path, "utf8"));
+const [active, railo, stationFile, coaches, app, adapter] = await Promise.all([
+  json("data/verified-routes.json"),
+  json("reference/railo-source/data/trains.json"),
+  json("reference/railo-source/data/stations.json"),
+  json("reference/railo-source/data/coaches.json"),
+  readFile("app.js", "utf8"),
+  readFile("railo-routes.js", "utf8")
+]);
+
+const routeRows = railo.trains.reduce((sum, train) => sum + (train.routes?.length || 0), 0);
+const trainNumbers = new Set(railo.trains.flatMap(train => train.trainNumbers?.values || []));
+const officialRows = railo.trains.flatMap(train => train.routes || []).filter(route => route.sourceType === "bangladesh-railway-train-details");
+
+assert.equal(railo.trains.length, 347, "Railo source train entity count changed; review import notes");
+assert.equal(trainNumbers.size, 172, "Railo source unique train-number count changed; review import notes");
+assert.equal(routeRows, 1696, "Railo source route-row count changed; review import notes");
+assert.equal(officialRows.length, 30, "Railo official-detail row count changed; review import notes");
+assert.equal(railo.stations.length, 255, "Railo embedded station catalogue count changed");
+assert.equal(stationFile.stations.length, 243, "Railo separate station file count changed");
+assert.equal(coaches.coachPlans.length, 2, "Railo coach-plan count changed");
+assert.equal(coaches.availabilitySnapshots.length, 8, "Archived coach snapshot count changed");
+
+assert.equal(active.routes.length, 28, "Active verified route snapshot count changed; review provenance");
+assert.equal(active.stations.length, 255, "Active station directory must retain all 255 Railo station IDs");
+const activeStationIds = new Set(active.stations.map(station => station.id));
+for (const route of active.routes) {
+  assert.ok(route.sourceUrl, `Route ${route.trainNumber} is missing a source URL`);
+  assert.ok(route.serviceDate, `Route ${route.trainNumber} is missing a service date`);
+  assert.ok(Array.isArray(route.stops) && route.stops.length > 1, `Route ${route.trainNumber} has no ordered stops`);
+  for (const stop of route.stops) assert.ok(activeStationIds.has(stop.stationId), `Missing station ID ${stop.stationId}`);
+}
+assert.ok(app.includes("renderStationDirectory"), "Searchable station directory UI missing");
+assert.ok(adapter.includes("stationDirectory"), "Station directory adapter missing");
+assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Archived seat placeholders must not be shown as current UI data");
+
+console.log(JSON.stringify({
+  status: "PASS",
+  activeVerifiedRoutes: active.routes.length,
+  activeStations: active.stations.length,
+  railoTrainEntities: railo.trains.length,
+  railoUniqueTrainNumbers: trainNumbers.size,
+  railoRouteRows: routeRows,
+  railoOfficialDetailRows: officialRows.length,
+  railoStationFileRecords: stationFile.stations.length,
+  archivedCoachPlans: coaches.coachPlans.length,
+  archivedSeatSnapshots: coaches.availabilitySnapshots.length,
+  policy: "Secondary station-pair rows and stale/demo seat data remain archived, not active route/availability claims."
+}, null, 2));
