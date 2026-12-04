@@ -16,8 +16,8 @@
     })
     .catch(error=>{console.warn("Verified route snapshot unavailable:",error);return null;});
   function station(id){return snapshot?.stations.find(item=>item.id===id)||null;}
-  function enName(item){return clean(item?.name?.en)||clean(item?.id);}
-  function bnName(item){return clean(item?.name?.bn)||enName(item);}
+  function enName(item,fallback=""){const value=clean(item?.name?.en)||clean(item?.id)||clean(fallback);return value.replace(/-/g," ").replace(/\b\w/g,char=>char.toUpperCase());}
+  function bnName(item,fallback=""){return clean(item?.name?.bn)||enName(item,fallback);}
   function stationItems(){
     return (snapshot?.stations||[]).map(item=>({name:bnName(item),english:enName(item)}));
   }
@@ -32,7 +32,7 @@
   }
   function stopView(stop){
     const item=station(stop.stationId);
-    return {stationId:stop.stationId,nameBn:bnName(item),name:enName(item),arrival:stop.arrival,departure:stop.departure,haltVerified:stop.haltVerified===true};
+    return {stationId:stop.stationId,nameBn:bnName(item,stop.stationId),name:enName(item,stop.stationId),arrival:stop.arrival,departure:stop.departure,haltVerified:stop.haltVerified===true};
   }
   function cardRoute(route,stops){
     const first=stops[0],last=stops[stops.length-1];
@@ -41,8 +41,8 @@
       trainNameBn:clean(route.trainName?.bn)||clean(route.trainName?.en),
       trainName:clean(route.trainName?.en),
       trainNumber:clean(route.trainNumber),
-      origin:{nameBn:bnName(a),name:enName(a)},
-      destination:{nameBn:bnName(b),name:enName(b)},
+      origin:{nameBn:bnName(a,first.stationId),name:enName(a,first.stationId)},
+      destination:{nameBn:bnName(b,last.stationId),name:enName(b,last.stationId)},
       daysOff:route.weeklyOffDay&&route.weeklyOffDay!=="No"?[route.weeklyOffDay]:[],
       trainType:"সরকারি ই-টিকিট রুট স্ন্যাপশট",
       routeStops:stops.map(stopView),
