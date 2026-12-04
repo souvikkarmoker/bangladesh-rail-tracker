@@ -8,6 +8,8 @@ const list=document.querySelector("#trainResults");
 const message=document.querySelector("#formMessage");
 const dateInput=document.querySelector("#journeyDate");
 const dataStatus=document.querySelector("#dataStatus");
+const trainQuery=document.querySelector("#trainQuery");
+const lookupResults=document.querySelector("#lookupResults");
 let trains=[];
 let generatedAt=null;
 const today=new Date();
@@ -48,6 +50,19 @@ function makeCard(t){
  }
  return card;
 }
+function renderLookup(){
+ const query=clean(trainQuery.value).toLocaleLowerCase("bn");
+ lookupResults.replaceChildren();
+ if(!query){lookupResults.append(showEmpty("ট্রেনের নাম বা নম্বর লিখে খুঁজুন।"));return}
+ if(!trains.length){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
+ const matches=trains.filter(t=>{
+  const fields=[trainName(t),clean(t.trainName),clean(t.trainNumber),stationName(t.origin),stationName(t.destination)];
+  return fields.some(value=>value.toLocaleLowerCase("bn").includes(query));
+ }).slice(0,30);
+ if(!matches.length){lookupResults.append(showEmpty("এই নামে বা নম্বরে কোনো ট্রেন পাওয়া যায়নি।"));return}
+ const summary=document.createElement("p");summary.className="result-summary";summary.textContent="মিল পাওয়া গেছে: "+matches.length+(matches.length===30?"টির বেশি হতে পারে":"টি");lookupResults.append(summary);
+ matches.forEach(t=>lookupResults.append(makeCard(t)));
+}
 function showEmpty(text){const p=document.createElement("p");p.className="empty-state";p.textContent=text;return p}
 function renderResults(items,summary){
  list.replaceChildren();document.querySelector("#resultSummary").textContent=summary;
@@ -77,6 +92,7 @@ async function loadSchedules(){
   document.querySelector("#resultSummary").textContent="ডেটা প্রস্তুত · "+trains.length+"টি ট্রেন · সর্বশেষ ডেটা: "+updated;
   list.replaceChildren(showEmpty("শুরু ও গন্তব্য স্টেশন বেছে ট্রেন খুঁজুন।"));
   renderBoard(boardSelect.value);
+  renderLookup();
  }catch(error){
   trains=[];dataStatus.textContent="ডেটা পাওয়া যায়নি";
   document.querySelector("#resultSummary").textContent="বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
@@ -100,6 +116,9 @@ form.addEventListener("submit",event=>{
 });
 document.querySelector("#swapBtn").addEventListener("click",()=>{const v=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=v});
 boardSelect.addEventListener("change",()=>renderBoard(boardSelect.value));
+document.querySelector("#lookupBtn").addEventListener("click",renderLookup);
+trainQuery.addEventListener("input",renderLookup);
+trainQuery.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();renderLookup()}});
 document.querySelector("#year").textContent=new Date().getFullYear();
 document.querySelector("#langBtn").addEventListener("click",()=>{message.textContent="English interface is coming soon."});
 document.querySelector("#refreshBtn")?.addEventListener("click",loadSchedules);
