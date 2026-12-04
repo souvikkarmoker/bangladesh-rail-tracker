@@ -71,7 +71,8 @@
     for(const route of snapshot.routes){
       if(route.completeness==="partial")continue;
       // A dated snapshot must not be presented as valid for a different journey date.
-      if(date && route.validFrom && date<route.validFrom)continue;\n      if(date && route.serviceDate && route.serviceDate!==date)continue;
+      if(date && route.validFrom && date<route.validFrom)continue;
+      if(date && route.serviceDate && route.serviceDate!==date)continue;
       if(route.weeklyOffDay&&route.weeklyOffDay!=="No"&&route.weeklyOffDay===day)continue;
       const start=route.stops.findIndex(stop=>stop.stationId===fromId&&stop.haltVerified===true);
       const end=route.stops.findIndex((stop,index)=>index>start&&stop.stationId===toId&&stop.haltVerified===true);
