@@ -24,7 +24,9 @@ assert.equal(stationFile.stations.length, 243, "Railo separate station file coun
 assert.equal(coaches.coachPlans.length, 2, "Railo coach-plan count changed");
 assert.equal(coaches.availabilitySnapshots.length, 8, "Archived coach snapshot count changed");
 
-assert.equal(active.routes.length, 28, "Active verified route snapshot count changed; review provenance");
+assert.equal(active.routes.length, 28, "Active route snapshot count changed; review provenance");
+assert.equal(active.routes.filter(route => route.completeness === "full").length, 26, "Expected 26 full ordered routes");
+assert.equal(active.routes.filter(route => route.completeness === "partial").length, 2, "Expected 2 partial route records");
 assert.equal(active.stations.length, 255, "Active station directory must retain all 255 Railo station IDs");
 const activeStationIds = new Set(active.stations.map(station => station.id));
 for (const route of active.routes) {
@@ -35,6 +37,7 @@ for (const route of active.routes) {
 }
 assert.ok(app.includes("renderStationDirectory"), "Searchable station directory UI missing");
 assert.ok(adapter.includes("stationDirectory"), "Station directory adapter missing");
+assert.ok(adapter.includes('route.completeness==="partial"'), "Partial route records must be excluded from route search");
 assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Archived seat placeholders must not be shown as current UI data");
 
 console.log(JSON.stringify({
