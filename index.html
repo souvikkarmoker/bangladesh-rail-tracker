@@ -41,6 +41,16 @@
         <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>প্রকাশিত সময়সূচির ডেটা</small></a>
       </div>
     </section>
+    <section class="section" id="live-tracking">
+      <div class="section-head"><div><p class="eyebrow">TRAIN TRACKING · TTMS</p><h2>ট্রেনের বর্তমান অবস্থান জানুন</h2></div><span class="live-tag">SMS ট্র্যাকিং</span></div>
+      <div class="tracking-card">
+        <label for="trackQuery">ট্রেনের নাম বা নম্বর</label>
+        <div class="lookup-row"><input id="trackQuery" type="search" placeholder="যেমন: সুবর্ণ এক্সপ্রেস / 701" autocomplete="off"><button id="trackBtn" type="button">ট্রেন খুঁজুন</button></div>
+        <p id="trackStatus" class="hint" aria-live="polite">ট্রেন নির্বাচন করে 16318-এ SMS পাঠানোর বার্তা তৈরি করুন।</p>
+        <div class="tracking-actions"><a id="trackAction" class="sms-link" href="sms:16318" hidden>SMS অ্যাপে যান · 16318</a><button id="trackCopy" class="refresh-btn" type="button" hidden>বার্তা কপি করুন</button></div>
+        <p class="hint">SMS ফরম্যাট: <b>TR ট্রেন নম্বর/কোড</b>। উদাহরণ: TR 701। ফিরতি SMS-এ অবস্থান, পরবর্তী স্টেশন ও বিলম্বের তথ্য পাওয়া যেতে পারে। অপারেটরভেদে SMS চার্জ/শর্ত প্রযোজ্য; TTMS-এ সব ট্রেনের কভারেজ নিশ্চিত নয়।</p>
+      </div>
+    </section>
     <section class="section" id="train-lookup">
       <div class="section-head"><div><p class="eyebrow">TRAIN LOOKUP</p><h2>নাম বা নম্বর দিয়ে ট্রেন খুঁজুন</h2></div></div>
       <div class="lookup-card">
@@ -62,7 +72,7 @@
         <div id="stationBoardResults" class="station-board-results" aria-live="polite"><p class="empty-state">ডেটা লোড হওয়ার পর স্টেশন বেছে ট্রেন দেখুন।</p></div>
       </div>
     </section>
-    <section class="notice"><b>ডেটা ও লাইভ ট্র্যাকিং সম্পর্কে</b><p>ট্রেনের নাম, নম্বর, ধরন, যাত্রার শুরু-শেষ স্টেশন, সাপ্তাহিক বন্ধের দিন ও ক্লাস rail.bd-এর প্রকাশ্য ডেটা থেকে আসে। এটি বাংলাদেশ রেলওয়ের সরাসরি API নয়; rail.bd জানায় ডেটা বাংলাদেশ রেলওয়ের প্রকাশিত সময়সূচি থেকে নেওয়া এবং ঘণ্টায় ক্যাশ হয়। মধ্যবর্তী স্টপেজ, নির্দিষ্ট ছাড়ার সময়, ভাড়া ও আসন-প্রাপ্যতা এই API-তে নেই—তাই সেগুলো দেখানো হয় না।</p><p>লাইভ অবস্থানের জন্য ট্রেন নম্বর দিয়ে 16318-এ SMS করুন (চার্জ প্রযোজ্য)। টিকিট ও চূড়ান্ত তথ্য বাংলাদেশ রেলওয়ের অফিসিয়াল সাইটে যাচাই করুন।</p><p>ডেটা: <a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">rail.bd Open Data</a> · <a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a> · <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">ই-টিকিট</a></p></section>
+    <section class="notice"><b>ডেটা ও লাইভ ট্র্যাকিং সম্পর্কে</b><p>ট্রেনের নাম, নম্বর, ধরন, যাত্রার শুরু-শেষ স্টেশন, সাপ্তাহিক বন্ধের দিন ও ক্লাস rail.bd-এর প্রকাশ্য ডেটা থেকে আসে। এটি বাংলাদেশ রেলওয়ের সরাসরি API নয়; rail.bd জানায় ডেটা বাংলাদেশ রেলওয়ের প্রকাশিত সময়সূচি থেকে নেওয়া এবং ঘণ্টায় ক্যাশ হয়। মধ্যবর্তী স্টপেজ, নির্দিষ্ট ছাড়ার সময়, ভাড়া ও আসন-প্রাপ্যতা এই API-তে নেই—তাই সেগুলো দেখানো হয় না।</p><p>ট্রেনের নাম/নম্বর দিয়ে TTMS SMS বার্তা তৈরি করুন; TR <ট্রেন নম্বর/কোড> লিখে 16318-এ পাঠালে ফিরতি SMS-এ অবস্থান জানা যেতে পারে (চার্জ/কভারেজ প্রযোজ্য)। টিকিট ও চূড়ান্ত তথ্য বাংলাদেশ রেলওয়ের অফিসিয়াল সাইটে যাচাই করুন।</p><p>ডেটা: <a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">rail.bd Open Data</a> · <a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a> · <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">ই-টিকিট</a></p></section>
   </main>
   <footer><span>© <span id="year"></span> Bangladesh Rail Tracker</span><span>তথ্য যাচাই করে ভ্রমণ করুন</span></footer>
   <script src="/app.js" defer></script>
