@@ -21,6 +21,17 @@
   function stationItems(){
     return (snapshot?.stations||[]).map(item=>({name:bnName(item),english:enName(item)}));
   }
+  function stationDirectory(){
+    return (snapshot?.stations||[]).map(item=>({
+      id:item.id,
+      nameBn:bnName(item),
+      name:enName(item),
+      searchNames:item.searchNames||[],
+      source:item.source||"Railo combined station catalogue",
+      verified:item.verified===true,
+      lastVerified:item.lastVerified||null
+    }));
+  }
   function resolveStationId(value){
     const q=norm(value);
     if(!q)return null;
@@ -80,5 +91,5 @@
       return names.some(name=>norm(name).includes(q));
     }).map(route=>cardRoute(route,route.stops));
   }
-  window.BRT_RAILO={ready,stationItems,findRoutes,atStation,lookup,getSnapshotInfo:()=>snapshot?{routeCount:snapshot.routes.length,stationCount:snapshot.stations.length,sourceDataChecked:snapshot.sourceDataChecked}:null};
+  window.BRT_RAILO={ready,stationItems,stationDirectory,findRoutes,atStation,lookup,getSnapshotInfo:()=>snapshot?{routeCount:snapshot.routes.length,stationCount:snapshot.stations.length,sourceDataChecked:snapshot.sourceDataChecked}:null};
 })();
