@@ -164,9 +164,9 @@ async function refreshGpsLatest(){
   const r=data.report,when=new Date(r.reported_at).toLocaleString("bn-BD");
   const mapUrl="https://www.openstreetmap.org/?mlat="+encodeURIComponent(r.lat)+"&mlon="+encodeURIComponent(r.lon)+"#map=15/"+encodeURIComponent(r.lat)+"/"+encodeURIComponent(r.lon);
   gpsLatest.replaceChildren();
-  const p=document.createElement("p");p.textContent=(data.stale?"পুরোনো রিপোর্ট · ":"সর্বশেষ কমিউনিটি রিপোর্ট · ")+r.train_label+" · "+when+" · GPS accuracy প্রায় "+Math.round(r.accuracy_m)+" মিটার";
+  const p=document.createElement("p");p.textContent=(data.stale?"৩০ মিনিটের বেশি পুরোনো রিপোর্ট · ":"সর্বশেষ কমিউনিটি রিপোর্ট · ")+r.train_label+" · "+when+" · GPS accuracy প্রায় "+Math.round(r.accuracy_m)+" মিটার · গত ৩০ মিনিটে "+(data.contributor_count||1)+"টি আলাদা নেটওয়ার্ক থেকে "+(data.report_count||1)+"টি রিপোর্ট";
   const link=document.createElement("a");link.href=mapUrl;link.target="_blank";link.rel="noopener";link.className="sms-link";link.textContent="ম্যাপে রিপোর্ট দেখুন";
-  const note=document.createElement("small");note.className="hint";note.textContent="যাত্রীর স্বেচ্ছায় শেয়ার করা অবস্থান; রেলওয়ের যাচাইকৃত লাইভ GPS নয়।";
+  const note=document.createElement("small");note.className="hint";note.textContent="যাত্রীর স্বেচ্ছায় শেয়ার করা অবস্থান; নেটওয়ার্কভিত্তিক রিপোর্ট গণনা, পরিচয় যাচাই নয়। রেলওয়ের যাচাইকৃত লাইভ GPS নয়।";
   gpsLatest.append(p,link,note);
  }catch(e){gpsLatest.textContent="কমিউনিটি GPS সার্ভারে এখন সংযোগ করা যাচ্ছে না।"}
 }
@@ -178,7 +178,7 @@ async function sendGpsReport(){
   const res=await fetch(GPS_API+"/api/report",{method:"POST",headers:{"Content-Type":"application/json","Origin":location.origin},body:JSON.stringify({consent:true,train_key:gpsSelectedTrain.key,train_label:gpsSelectedTrain.label,lat:coords.latitude,lon:coords.longitude,accuracy_m:coords.accuracy})});
   const data=await res.json();
   if(!res.ok)throw new Error(data.error||"রিপোর্ট পাঠানো যায়নি");
-  gpsStatus.textContent="আপনার লোকেশন কমিউনিটি রিপোর্ট হিসেবে শেয়ার হয়েছে। পরের রিপোর্ট ১ মিনিট পর পাঠানো হবে।";
+  gpsStatus.textContent="আপনার লোকেশন কমিউনিটি রিপোর্ট হিসেবে শেয়ার হয়েছে। প্রতি ১ মিনিটে সর্বোচ্চ একটি রিপোর্ট পাঠানো হবে।";
   refreshGpsLatest();
  }catch(e){gpsStatus.textContent=e.message||"লোকেশন রিপোর্ট পাঠানো যায়নি।"}
 }
