@@ -28,6 +28,9 @@ assert.equal(active.routes.length, 28, "Active route snapshot count changed; rev
 assert.equal(active.routes.filter(route => route.completeness === "full").length, 26, "Expected 26 full ordered routes");
 assert.equal(active.routes.filter(route => route.completeness === "partial").length, 2, "Expected 2 partial route records");
 assert.equal(active.stations.length, 254, "Active station directory must contain 254 physical-station entries");
+assert.equal(active.stations.filter(station => station.name?.bn).length, 251, "Expected 251 Bangla station labels");
+assert.equal(active.stations.filter(station => !station.name?.bn).length, 3, "Expected 3 English-only station labels");
+assert.ok(active.excludedDirectoryEntries?.some(entry => entry.id === "gojatra-intercity"), "Non-station Intercity category must stay excluded from the directory");
 const activeStationIds = new Set(active.stations.map(station => station.id));
 for (const route of active.routes) {
   assert.ok(route.sourceUrl, `Route ${route.trainNumber} is missing a source URL`);
