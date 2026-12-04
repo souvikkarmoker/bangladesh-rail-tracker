@@ -19,6 +19,7 @@ on:
       - "app.js"
       - "railo-routes.js"
       - ".github/workflows/data-quality.yml"
+  workflow_dispatch:
 
 jobs:
   validate:
@@ -32,3 +33,52 @@ jobs:
           node-version: 20
       - name: Validate imported railway data and provenance
         run: node scripts/validate-data.mjs
+
+  notify:
+    name: Email workflow result
+    runs-on: ubuntu-latest
+    needs: validate
+    if: ${{ always() && (needs.validate.result == 'success' || needs.validate.result == 'failure') }}
+    steps:
+      - name: Send success or failure email
+        if: ${{ env.MAIL_SERVER != '' && env.MAIL_USERNAME != '' && env.MAIL_PASSWORD != '' && env.MAIL_TO != '' && env.MAIL_FROM != '' }}
+        uses: dawidd6/action-send-mail@v23
+        env:
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+        with:
+          server_address: ${{ env.MAIL_SERVER }}
+          server_port: ${{ env.MAIL_PORT || '465' }}
+          secure: ${{ (env.MAIL_PORT || '465') == '465' }}
+          require_tls: true
+          username: ${{ env.MAIL_USERNAME }}
+          password: ${{ env.MAIL_PASSWORD }}
+          to: ${{ env.MAIL_TO }}
+          from: ${{ env.MAIL_FROM }}
+          subject: "[Bangladesh Rail Tracker] ${{ needs.validate.result == 'success' && 'SUCCESS' || 'FAILED' }} — ${{ github.workflow }} #${{ github.run_number }}"
+          body: |
+            Bangladesh Rail Tracker — GitHub Actions report
+
+            Workflow: ${{ github.workflow }}
+            Result: ${{ needs.validate.result }}
+            Repository: ${{ github.repository }}
+            Branch: ${{ github.ref_name }}
+            Commit: ${{ github.sha }}
+            Trigger: ${{ github.event_name }}
+
+            Run details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            This is an automated notification. Do not reply to this email.
+      - name: Explain skipped email setup
+        if: ${{ env.MAIL_SERVER == '' || env.MAIL_USERNAME == '' || env.MAIL_PASSWORD == '' || env.MAIL_TO == '' || env.MAIL_FROM == '' }}
+        run: echo "Email notification skipped because one or more MAIL_* repository secrets are not configured."
+        env:
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
