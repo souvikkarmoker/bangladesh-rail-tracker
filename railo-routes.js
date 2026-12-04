@@ -58,9 +58,9 @@
       trainType:"সরকারি ই-টিকিট রুট স্ন্যাপশট",
       routeStops:stops.map(stopView),
       routeCompleteness:route.completeness||"full",
-      routeSnapshotDate:route.serviceDate,
+      routeSnapshotDate:route.serviceDate||route.validFrom,
       routeSourceUrl:route.sourceUrl,
-      routeSourceLabel:"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
+      routeSourceLabel:route.sourceType==="official-ministry-press-release"?"রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা":"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
     };
   }
   function findRoutes(from,to,date){
@@ -71,7 +71,8 @@
     for(const route of snapshot.routes){
       if(route.completeness==="partial")continue;
       // A dated snapshot must not be presented as valid for a different journey date.
-      if(date && route.serviceDate!==date)continue;
+      if(date && route.validFrom && date<route.validFrom)continue;
+      if(date && route.serviceDate && route.serviceDate!==date)continue;
       if(route.weeklyOffDay&&route.weeklyOffDay!=="No"&&route.weeklyOffDay===day)continue;
       const start=route.stops.findIndex(stop=>stop.stationId===fromId&&stop.haltVerified===true);
       const end=route.stops.findIndex((stop,index)=>index>start&&stop.stationId===toId&&stop.haltVerified===true);
