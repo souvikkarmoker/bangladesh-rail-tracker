@@ -89,6 +89,8 @@ async function loadSchedules(){
   list.replaceChildren(showEmpty("শুরু ও গন্তব্য স্টেশন বেছে ট্রেন খুঁজুন।"));
   renderBoard(boardSelect.value);
   renderLookup();
+  fillGpsTrains();
+  refreshGpsLatest();
  }catch(error){
   trains=[];dataStatus.textContent="ডেটা পাওয়া যায়নি";
   document.querySelector("#resultSummary").textContent="বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
