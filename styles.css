@@ -62,3 +62,20 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:23px max(5vw,20px);dis
 @media(max-width:760px){main{padding:18px 18px 60px}.hero{padding:48px 0 30px}.hero:after{right:-180px;top:30px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.service{min-height:140px;padding:16px}.train-list{grid-template-columns:1fr}.section{margin-top:44px}}
 @media(max-width:430px){.topbar{height:70px;padding:0 16px}.brand{font-size:14px;gap:10px}.brand-mark{width:40px;height:40px}.brand small{font-size:9px}.hero h1{font-size:clamp(39px,11vw,51px)}.search-card{padding:17px;border-radius:18px}.search-row{gap:8px}.search-row input{padding:12px 11px;font-size:14px}.search-row button{padding:0 15px;font-size:14px}.service{padding:14px;min-height:135px}.service b{font-size:14px}.service small{font-size:11px}.section-head{align-items:center}footer{padding:20px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Route search controls */
+.route-fields{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:12px;align-items:end}
+.field{min-width:0}.field label{display:block;font-size:13px;font-weight:750;margin:0 0 8px}
+.field select,.field input{width:100%;min-width:0;background:#071522;border:1px solid #35536b;border-radius:12px;padding:13px 12px;color:var(--text);font:inherit;color-scheme:dark;transition:border-color .2s,box-shadow .2s}
+.field select:focus,.field input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(112,222,213,.1)}
+.swap-btn{height:46px;width:38px;border:1px solid var(--line);border-radius:12px;background:rgba(112,222,213,.08);color:var(--cyan);font-size:23px;cursor:pointer;transition:transform .2s,background .2s}
+.swap-btn:hover{transform:rotate(180deg);background:rgba(112,222,213,.16)}
+.date-field{grid-column:1/-1}
+.route-submit{width:100%;margin-top:16px;padding:13px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffe19a,var(--gold));color:#142333;font:inherit;font-weight:850;cursor:pointer;transition:transform .2s,filter .2s}
+.route-submit:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.route-submit span{margin-left:8px}
+.form-message{color:#ffcf7d;font-size:12px;margin:7px 0 0}
+.result-summary{color:var(--muted);font-size:13px;margin:-7px 0 15px}
+.empty-state{grid-column:1/-1;color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:14px}
+@media(min-width:560px){.date-field{grid-column:auto;grid-column:1/-1}}
+@media(max-width:430px){.route-fields{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:7px}.swap-btn{width:34px}.field select,.field input{font-size:13px;padding:12px 8px}.field label{font-size:12px}}
