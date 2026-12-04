@@ -28,6 +28,8 @@ assert.equal(officialRows.length, 30, "Railo official-detail row count changed; 
 assert.equal(gojatraRows.length, 1592, "Railo Gojatra station-pair row count changed; review import notes");
 assert.ok(gojatraRows.every(route => Array.isArray(route.stops) && route.stops.length === 2), "Gojatra records must remain station pairs, not multi-stop routes");
 assert.equal(new Set(gojatraPairKeys).size, gojatraPairKeys.length, "Duplicate Gojatra directed train/station pairs found; review source data");
+assert.equal(gojatraRows.filter(route => !route.trainNumber?.value).length, 5, "Expected five Gojatra pair rows without a published train number");
+assert.ok(gojatraRows.every(route => route.stops.every(stop => stop.stationId)), "Every Gojatra pair must retain both station IDs");
 assert.ok(active.routes.every(route => ["bangladesh-railway-train-details", "official-ministry-press-release"].includes(route.sourceType)), "Only approved official sources may enter the active route snapshot");
 const ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");
 assert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");
