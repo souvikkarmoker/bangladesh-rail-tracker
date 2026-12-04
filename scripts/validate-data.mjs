@@ -14,11 +14,22 @@ const [active, railo, stationFile, coaches, app, adapter] = await Promise.all([
 const routeRows = railo.trains.reduce((sum, train) => sum + (train.routes?.length || 0), 0);
 const trainNumbers = new Set(railo.trains.flatMap(train => train.trainNumbers?.values || []));
 const officialRows = railo.trains.flatMap(train => train.routes || []).filter(route => route.sourceType === "bangladesh-railway-train-details");
+const gojatraRows = railo.trains.flatMap(train => train.routes || []).filter(route => route.sourceType === "gojatra-timetable");
+const gojatraPairKeys = gojatraRows.map(route => {
+  const [from, to] = route.stops || [];
+  return [route.trainNumber?.value, from?.stationId, to?.stationId].join("|");
+});
+
 
 assert.equal(railo.trains.length, 347, "Railo source train entity count changed; review import notes");
 assert.equal(trainNumbers.size, 172, "Railo source unique train-number count changed; review import notes");
 assert.equal(routeRows, 1696, "Railo source route-row count changed; review import notes");
 assert.equal(officialRows.length, 30, "Railo official-detail row count changed; review import notes");
+assert.equal(gojatraRows.length, 1592, "Railo Gojatra station-pair row count changed; review import notes");
+assert.ok(gojatraRows.every(route => Array.isArray(route.stops) && route.stops.length === 2), "Gojatra records must remain station pairs, not multi-stop routes");
+assert.equal(new Set(gojatraPairKeys).size, gojatraPairKeys.length, "Duplicate Gojatra directed train/station pairs found; review source data");
+assert.ok(active.routes.every(route => route.sourceType === "bangladesh-railway-train-details"), "Secondary Gojatra rows must not enter the active verified route snapshot");
+
 assert.equal(railo.stations.length, 255, "Railo embedded station catalogue count changed");
 assert.equal(stationFile.stations.length, 243, "Railo separate station file count changed");
 assert.equal(coaches.coachPlans.length, 2, "Railo coach-plan count changed");
@@ -50,7 +61,7 @@ console.log(JSON.stringify({
   railoTrainEntities: railo.trains.length,
   railoUniqueTrainNumbers: trainNumbers.size,
   railoRouteRows: routeRows,
-  railoOfficialDetailRows: officialRows.length,
+  railoOfficialDetailRows: officialRows.length,\n  gojatraStationPairRows: gojatraRows.length,\n  uniqueGojatraDirectedPairs: new Set(gojatraPairKeys).size,
   railoStationFileRecords: stationFile.stations.length,
   archivedCoachPlans: coaches.coachPlans.length,
   archivedSeatSnapshots: coaches.availabilitySnapshots.length,
