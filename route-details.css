@@ -1,0 +1,7 @@
+/* Dated, verified route snapshot details */
+.verified-route-details{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(4,16,26,.34)}
+.verified-route-details summary{cursor:pointer;color:var(--cyan);font-size:13px;font-weight:750}
+.verified-stop-list{margin:10px 0 0;padding-left:23px;color:#d5e3eb;font-size:12px}
+.verified-stop-list li{padding:3px 0;line-height:1.6}
+.route-source-note{display:block;margin-top:10px;color:var(--muted);font-size:11px}
+.route-source-link{display:inline-block;margin-top:4px;color:var(--gold);font-size:12px;text-decoration:underline;text-underline-offset:3px}

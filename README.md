@@ -26,3 +26,10 @@ Serve the repository root with any static HTTP server. The timetable endpoint re
 ## Attribution
 
 Schedule dataset: rail.bd Open Data (ODC-BY 1.0), with source link shown in the app. Always verify time-critical travel information with Bangladesh Railway.
+
+
+## Verified route snapshot integration (December 2026)
+
+The app now supplements the rail.bd endpoint schedule catalogue with a **partial, dated route snapshot** stored in `data/verified-routes.json`. The snapshot contains 28 complete ordered route records and 64 referenced stations. It was extracted from records in the public [Railo repository](https://github.com/aashfaak/Railo) that are explicitly marked as verified Bangladesh Railway E-Ticketing Train Details, with service dates 29–30 October 2026. Railo's broader 1,696 route records include many secondary Gojatra station-pair records; those have **not** been imported as complete train routes. The app uses the snapshot for intermediate-station route matching and station-board lookups, and displays the dated source on each result. It is not a complete national timetable and is not live tracking. Train/stop data should be rechecked against current official information before travel. Seat-layout placeholders from Railo are not imported.
+
+Attribution: Railo source data repository: https://github.com/aashfaak/Railo. Primary timetable reference for each included route: Bangladesh Railway E-Ticketing Train Details (source URL retained per route in the JSON file). The dataset's Bangla station labels may be sourced from Gojatra as indicated in each station record.

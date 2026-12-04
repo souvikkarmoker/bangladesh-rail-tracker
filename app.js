@@ -23,6 +23,7 @@ function publishedTrainNumber(t){const value=clean(t.trainNumber);return /^[0-9]
 function uniqueStations(data){
  const map=new Map();
  data.forEach(t=>[t.origin,t.destination].forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})}));
+ (window.BRT_RAILO?.stationItems()||[]).forEach(s=>{if(s.name&&!map.has(s.name))map.set(s.name,s)});
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
 }
 function fillStationSelect(select,items){
@@ -45,17 +46,30 @@ function makeCard(t){
  meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
  const off=document.createElement("small");off.textContent=Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই";
  card.append(h,route,meta,off);
+ if(Array.isArray(t.routeStops)&&t.routeStops.length){
+  const details=document.createElement("details");details.className="verified-route-details";
+  const summary=document.createElement("summary");summary.textContent="যাত্রাপথের স্টপেজ ও সময় ("+t.routeStops.length+")";details.append(summary);
+  const stops=document.createElement("ol");stops.className="verified-stop-list";
+  t.routeStops.forEach(stop=>{const li=document.createElement("li");const timing=[stop.arrival?"আগমন "+stop.arrival:"",stop.departure?"ছাড়ে "+stop.departure:""].filter(Boolean).join(" · ");li.textContent=stop.nameBn+(stop.haltVerified?"":" · পাস-থ্রু")+(timing?" · "+timing:"");stops.append(li)});
+  details.append(stops);card.append(details);
+  const source=document.createElement("small");source.className="route-source-note";source.textContent="তারিখভিত্তিক স্ন্যাপশট: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · লাইভ নয়";
+  const link=document.createElement("a");link.href=t.routeSourceUrl;link.target="_blank";link.rel="noopener";link.textContent="সরকারি ই-টিকিট রুট যাচাই";link.className="route-source-link";
+  card.append(source,link);
+ }
  return card;
 }
 function renderLookup(){
  const query=clean(trainQuery.value).toLocaleLowerCase("bn");
  lookupResults.replaceChildren();
  if(!query){lookupResults.append(showEmpty("ট্রেনের নাম বা নম্বর লিখে খুঁজুন।"));return}
- if(!trains.length){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
- const matches=trains.filter(t=>{
+ if(!trains.length&&!window.BRT_RAILO?.getSnapshotInfo()){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
+ const primary=trains.filter(t=>{
   const fields=[trainName(t),clean(t.trainName),publishedTrainNumber(t),stationName(t.origin),stationName(t.destination)];
   return fields.some(value=>value.toLocaleLowerCase("bn").includes(query));
- }).slice(0,30);
+ });
+ const supplemental=window.BRT_RAILO?.lookup(query)||[];
+ const seen=new Set(primary.map(t=>publishedTrainNumber(t)).filter(Boolean));
+ const matches=[...supplemental.filter(t=>!publishedTrainNumber(t)||!seen.has(publishedTrainNumber(t))),...primary].slice(0,30);
  if(!matches.length){lookupResults.append(showEmpty("এই নামে বা নম্বরে কোনো ট্রেন পাওয়া যায়নি।"));return}
  const summary=document.createElement("p");summary.className="result-summary";summary.textContent="মিল পাওয়া গেছে: "+matches.length+(matches.length===30?"টির বেশি হতে পারে":"টি");lookupResults.append(summary);
  matches.forEach(t=>lookupResults.append(makeCard(t)));
@@ -69,8 +83,11 @@ function renderResults(items,summary){
 function renderBoard(station){
  const board=document.querySelector("#stationBoardResults");board.replaceChildren();
  if(!station){board.append(showEmpty("একটি স্টেশন নির্বাচন করুন।"));return}
- const matches=trains.filter(t=>stationName(t.origin)===station||stationName(t.destination)===station);
- const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · প্রকাশিত তালিকায় "+matches.length+"টি ট্রেন";board.append(heading);
+ const detailed=window.BRT_RAILO?.atStation(station)||[];
+ const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
+ const direct=trains.filter(t=>(stationName(t.origin)===station||stationName(t.destination)===station)&&!detailedNumbers.has(publishedTrainNumber(t)));
+ const matches=[...detailed,...direct];
+ const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · প্রকাশিত/যাচাইকৃত তালিকায় "+matches.length+"টি ট্রেন";board.append(heading);
  if(!matches.length){board.append(showEmpty("এই স্টেশনের জন্য প্রকাশিত ডেটায় কোনো ট্রেন পাওয়া যায়নি।"));return}
  const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeCard(t)));board.append(grid);
 }
@@ -93,11 +110,15 @@ async function loadSchedules(){
   fillGpsTrains();
   refreshGpsLatest();
  }catch(error){
-  trains=[];dataStatus.textContent="ডেটা পাওয়া যায়নি";
-  document.querySelector("#resultSummary").textContent="বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
-  list.replaceChildren(showEmpty("ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। ডেটা পাওয়া না গেলে কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
-  document.querySelector("#stationBoardResults").replaceChildren(showEmpty("স্টেশন বোর্ডের ডেটা পাওয়া যায়নি।"));
-  message.textContent="ডেটা সার্ভারে সংযোগ করা যায়নি।";
+  trains=[];
+  const fallbackStations=uniqueStations([]);
+  fillStationSelect(fromSelect,fallbackStations);fillStationSelect(toSelect,fallbackStations);fillStationSelect(boardSelect,fallbackStations);
+  dataStatus.textContent=window.BRT_RAILO?.getSnapshotInfo()?"আংশিক রুট ডেটা":"ডেটা পাওয়া যায়নি";
+  document.querySelector("#resultSummary").textContent=window.BRT_RAILO?.getSnapshotInfo()?"মূল সময়সূচি সার্ভার অনুপলব্ধ; তারিখযুক্ত যাচাইকৃত রুট স্ন্যাপশট থেকে সীমিত অনুসন্ধান চালু আছে।":"বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
+  list.replaceChildren(showEmpty("মূল ডেটা সার্ভার অনুপলব্ধ। উপলভ্য যাচাইকৃত স্ন্যাপশট সীমিত রুটে কাজ করতে পারে; কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
+  renderBoard(boardSelect.value);
+  renderLookup();
+  message.textContent="মূল সময়সূচি সার্ভারে সংযোগ করা যায়নি; সীমিত রুট ডেটা থাকলে সেটি ব্যবহার করা যাবে।";
  }
 }
 form.addEventListener("submit",event=>{
@@ -106,11 +127,14 @@ form.addEventListener("submit",event=>{
  if(!from||!to||!date){message.textContent="শুরু, গন্তব্য ও তারিখ নির্বাচন করুন।";return}
  if(from===to){message.textContent="শুরু ও গন্তব্য স্টেশন আলাদা হতে হবে।";return}
  if(date<localToday){message.textContent="অতীতের তারিখ নির্বাচন করা যাবে না।";return}
- if(!trains.length){message.textContent="প্রকাশিত ডেটা এখনো পাওয়া যায়নি।";return}
+ if(!trains.length&&!window.BRT_RAILO?.getSnapshotInfo()){message.textContent="প্রকাশিত ডেটা এখনো পাওয়া যায়নি।";return}
  message.textContent="";
- const matches=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date));
+ const detailed=window.BRT_RAILO?.findRoutes(from,to,date)||[];
+ const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
+ const direct=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date)&&!detailedNumbers.has(publishedTrainNumber(t)));
+ const matches=[...detailed,...direct];
  const dateText=new Date(date+"T12:00:00").toLocaleDateString("bn-BD");
- renderResults(matches,from+" → "+to+" · "+dateText+" · "+matches.length+"টি ট্রেন");
+ renderResults(matches,from+" → "+to+" · "+dateText+" · "+matches.length+"টি ট্রেন (যাচাইকৃত রুট স্ন্যাপশটসহ)");
  document.querySelector("#results").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.querySelector("#swapBtn").addEventListener("click",()=>{const v=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=v});
@@ -122,7 +146,7 @@ document.querySelector("#year").textContent=new Date().getFullYear();
 document.querySelector("#langBtn").addEventListener("click",()=>{message.textContent="English interface is coming soon."});
 document.querySelector("#refreshBtn")?.addEventListener("click",loadSchedules);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-loadSchedules();
+Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).finally(loadSchedules);
 
 
 /* Opt-in community GPS reports — never presented as official railway GPS */
