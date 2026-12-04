@@ -42,7 +42,7 @@ The uploaded `Railo-main.zip` project was inspected and its original files are p
 - Source catalogue: 347 train entities, 172 distinct train-number values, and 1,696 directional route records. These are not 1,696 unique trains or complete ordered train routes.
 - Route record composition: 74 endpoint/base records, 1,592 Gojatra-derived timetable station-pair records, and 30 Bangladesh Railway E-Ticketing Train Details records.
 - The 30 official-detail records include partial/incomplete records for 813–816; the source README documents 26 complete ordered route records. The active snapshot has 28 records: 26 full routes plus partial 813 and 815. Date-matched route search excludes the two partial records.
-- Station directory: 255 station IDs, 229 with Bangla labels and 26 English-only. The UI labels the directory as a source catalogue, not a complete official station register.
+- Station directory: 254 physical-station entries, 251 with Bangla labels and 3 English-only. One non-station category entry (“Intercity”) is retained in the source archive but excluded from the live directory. Twenty-two Bangla labels were cross-matched from a separate third-party station-name catalogue and are explicitly source-attributed.
 - Coach data: 2 train-specific coach plans and 10 coach entries. Eight availability snapshots are for 31-Oct-2026 and are stale; they are archived only and are not shown as current availability.
 - `data/coaches.json` also contains illustrative seat layouts/placeholders. These are retained only in the source archive and are not enabled in the live tracker.
 - The source dataset contains no fare values. No fares, seat orientation, current seat availability, or live GPS have been inferred from it.
