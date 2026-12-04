@@ -124,3 +124,37 @@ document.querySelector("#langBtn").addEventListener("click",()=>{message.textCon
 document.querySelector("#refreshBtn")?.addEventListener("click",loadSchedules);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 loadSchedules();
+
+
+/* SMS-based Bangladesh Railway TTMS tracking */
+const trackQuery=document.querySelector("#trackQuery");
+const trackStatus=document.querySelector("#trackStatus");
+const trackAction=document.querySelector("#trackAction");
+const trackCopy=document.querySelector("#trackCopy");
+let activeTrackCommand="";
+function findTrackTrain(raw){
+ const q=clean(raw).toLocaleLowerCase("bn");
+ if(!q)return null;
+ return trains.find(t=>[trainName(t),clean(t.trainName),clean(t.trainNumber)].some(v=>v.toLocaleLowerCase("bn")===q))
+  ||trains.find(t=>[trainName(t),clean(t.trainName),clean(t.trainNumber)].some(v=>v.toLocaleLowerCase("bn").includes(q)));
+}
+function prepareTracking(){
+ const raw=clean(trackQuery.value);
+ const t=findTrackTrain(raw);
+ if(!raw){trackStatus.textContent="ট্রেনের নাম বা নম্বর লিখুন।";trackAction.hidden=true;trackCopy.hidden=true;return}
+ if(!t){trackStatus.textContent="এই নামে/নম্বরে প্রকাশিত তালিকায় ট্রেন পাওয়া যায়নি।";trackAction.hidden=true;trackCopy.hidden=true;return}
+ const identifier=clean(t.trainNumber)||clean(t.trainName)||trainName(t);
+ if(!identifier){trackStatus.textContent="এই ট্রেনের TTMS কোড পাওয়া যায়নি।";trackAction.hidden=true;trackCopy.hidden=true;return}
+ activeTrackCommand="TR "+identifier;
+ trackStatus.textContent=trainName(t)+" · "+stationName(t.origin)+" → "+stationName(t.destination)+" · SMS লিখুন: "+activeTrackCommand+" · 16318। TTMS-এ সব ট্রেনের কভারেজ নিশ্চিত নয়।";
+ trackAction.href="sms:16318?body="+encodeURIComponent(activeTrackCommand);
+ trackAction.hidden=false;trackCopy.hidden=false;
+}
+trackQuery.addEventListener("input",prepareTracking);
+document.querySelector("#trackBtn").addEventListener("click",prepareTracking);
+trackQuery.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();prepareTracking()}});
+trackCopy.addEventListener("click",async()=>{
+ if(!activeTrackCommand)return;
+ try{await navigator.clipboard.writeText(activeTrackCommand);trackStatus.textContent="কপি হয়েছে: "+activeTrackCommand+" — 16318 নম্বরে SMS পাঠান।"}
+ catch{trackStatus.textContent="SMS বার্তা: "+activeTrackCommand+" — মেসেজ অ্যাপে লিখে 16318-এ পাঠান।"}
+});
