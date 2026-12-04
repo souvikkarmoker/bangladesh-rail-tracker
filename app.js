@@ -10,6 +10,9 @@ const dateInput=document.querySelector("#journeyDate");
 const dataStatus=document.querySelector("#dataStatus");
 const trainQuery=document.querySelector("#trainQuery");
 const lookupResults=document.querySelector("#lookupResults");
+const stationDirectorySearch=document.querySelector("#stationDirectorySearch");
+const stationDirectoryList=document.querySelector("#stationDirectoryList");
+const stationDirectorySummary=document.querySelector("#stationDirectorySummary");
 let trains=[];
 let generatedAt=null;
 const today=new Date();
@@ -74,6 +77,24 @@ function renderLookup(){
  const summary=document.createElement("p");summary.className="result-summary";summary.textContent="মিল পাওয়া গেছে: "+matches.length+(matches.length===30?"টির বেশি হতে পারে":"টি");lookupResults.append(summary);
  matches.forEach(t=>lookupResults.append(makeCard(t)));
 }
+function renderStationDirectory(){
+ if(!stationDirectoryList)return;
+ const all=window.BRT_RAILO?.stationDirectory?.()||[];
+ const query=clean(stationDirectorySearch?.value).toLocaleLowerCase("bn");
+ const matches=all.filter(item=>[item.nameBn,item.name,item.id,...(item.searchNames||[])].some(value=>clean(value).toLocaleLowerCase("bn").includes(query)));
+ stationDirectoryList.replaceChildren();
+ const banglaCount=all.filter(item=>item.nameBn&&item.nameBn!==item.name).length;
+ stationDirectorySummary.textContent="মোট "+all.length+"টি স্টেশন · "+banglaCount+"টির বাংলা নাম আছে · "+(all.length-banglaCount)+"টির ক্ষেত্রে ইংরেজি নাম দেখানো হচ্ছে · দেখাচ্ছে "+Math.min(matches.length,120)+"টি";
+ if(!all.length){stationDirectoryList.append(showEmpty("স্টেশন ডেটা পাওয়া যায়নি।"));return}
+ if(!matches.length){stationDirectoryList.append(showEmpty("এই নামে কোনো স্টেশন পাওয়া যায়নি।"));return}
+ matches.slice(0,120).forEach(item=>{
+  const card=document.createElement("article");card.className="station-directory-item";
+  const title=document.createElement("strong");title.textContent=item.nameBn;
+  const english=document.createElement("small");english.textContent=item.name;
+  const source=document.createElement("small");source.textContent=(item.verified?"উৎস-চিহ্নিত":"যাচাই বাকি")+" · "+(item.lastVerified||"তারিখ উল্লেখ নেই");
+  card.append(title,english,source);stationDirectoryList.append(card);
+ });
+}
 function showEmpty(text){const p=document.createElement("p");p.className="empty-state";p.textContent=text;return p}
 function renderResults(items,summary){
  list.replaceChildren();document.querySelector("#resultSummary").textContent=summary;
@@ -101,6 +122,7 @@ async function loadSchedules(){
   trains=payload.trains.filter(t=>t&&t.origin&&t.destination);
   generatedAt=payload.generatedAt||null;
   const stations=uniqueStations(trains);fillStationSelect(fromSelect,stations);fillStationSelect(toSelect,stations);fillStationSelect(boardSelect,stations);
+  renderStationDirectory();
   dataStatus.textContent=trains.length+"টি প্রকাশিত ট্রেন";
   const updated=generatedAt?new Date(generatedAt).toLocaleString("bn-BD"):"সময় অজানা";
   document.querySelector("#resultSummary").textContent="ডেটা প্রস্তুত · "+trains.length+"টি ট্রেন · সর্বশেষ ডেটা: "+updated;
@@ -113,6 +135,7 @@ async function loadSchedules(){
   trains=[];
   const fallbackStations=uniqueStations([]);
   fillStationSelect(fromSelect,fallbackStations);fillStationSelect(toSelect,fallbackStations);fillStationSelect(boardSelect,fallbackStations);
+  renderStationDirectory();
   dataStatus.textContent=window.BRT_RAILO?.getSnapshotInfo()?"আংশিক রুট ডেটা":"ডেটা পাওয়া যায়নি";
   document.querySelector("#resultSummary").textContent=window.BRT_RAILO?.getSnapshotInfo()?"মূল সময়সূচি সার্ভার অনুপলব্ধ; তারিখযুক্ত যাচাইকৃত রুট স্ন্যাপশট থেকে সীমিত অনুসন্ধান চালু আছে।":"বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
   list.replaceChildren(showEmpty("মূল ডেটা সার্ভার অনুপলব্ধ। উপলভ্য যাচাইকৃত স্ন্যাপশট সীমিত রুটে কাজ করতে পারে; কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
@@ -139,6 +162,7 @@ form.addEventListener("submit",event=>{
 });
 document.querySelector("#swapBtn").addEventListener("click",()=>{const v=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=v});
 boardSelect.addEventListener("change",()=>renderBoard(boardSelect.value));
+stationDirectorySearch?.addEventListener("input",renderStationDirectory);
 document.querySelector("#lookupBtn").addEventListener("click",renderLookup);
 trainQuery.addEventListener("input",renderLookup);
 trainQuery.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();renderLookup()}});
