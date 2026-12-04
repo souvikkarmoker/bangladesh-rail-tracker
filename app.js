@@ -44,10 +44,6 @@ function makeCard(t){
  meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
  const off=document.createElement("small");off.textContent=Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই";
  card.append(h,route,meta,off);
- const number=clean(t.trainNumber);
- if(number&&/^\d+$/.test(number)){
-  const sms=document.createElement("a");sms.className="sms-link";sms.href="sms:16318?body="+encodeURIComponent("TR "+number);sms.textContent="SMS দিয়ে অবস্থান জানুন · 16318";card.append(sms);
- }
  return card;
 }
 function renderLookup(){
@@ -126,35 +122,86 @@ if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serv
 loadSchedules();
 
 
-/* SMS-based Bangladesh Railway TTMS tracking */
-const trackQuery=document.querySelector("#trackQuery");
-const trackStatus=document.querySelector("#trackStatus");
-const trackAction=document.querySelector("#trackAction");
-const trackCopy=document.querySelector("#trackCopy");
-let activeTrackCommand="";
-function findTrackTrain(raw){
- const q=clean(raw).toLocaleLowerCase("bn");
- if(!q)return null;
- return trains.find(t=>[trainName(t),clean(t.trainName),clean(t.trainNumber)].some(v=>v.toLocaleLowerCase("bn")===q))
-  ||trains.find(t=>[trainName(t),clean(t.trainName),clean(t.trainNumber)].some(v=>v.toLocaleLowerCase("bn").includes(q)));
+/* Opt-in community GPS reports — never presented as official railway GPS */
+const GPS_API="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev";
+const gpsTrainSelect=document.querySelector("#gpsTrainSelect");
+const gpsConsent=document.querySelector("#gpsConsent");
+const gpsStart=document.querySelector("#gpsStart");
+const gpsStop=document.querySelector("#gpsStop");
+const gpsStatus=document.querySelector("#gpsStatus");
+const gpsLatest=document.querySelector("#gpsLatest");
+let gpsWatchId=null,gpsShareInterval=null,lastGpsPosition=null,gpsSelectedTrain=null;
+function gpsKey(t){
+ const number=clean(t.trainNumber);
+ if(number&&/^\d+$/.test(number))return number;
+ return clean(t.trainName).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
 }
-function prepareTracking(){
- const raw=clean(trackQuery.value);
- const t=findTrackTrain(raw);
- if(!raw){trackStatus.textContent="ট্রেনের নাম বা নম্বর লিখুন।";trackAction.hidden=true;trackCopy.hidden=true;return}
- if(!t){trackStatus.textContent="এই নামে/নম্বরে প্রকাশিত তালিকায় ট্রেন পাওয়া যায়নি।";trackAction.hidden=true;trackCopy.hidden=true;return}
- const identifier=clean(t.trainNumber)||clean(t.trainName)||trainName(t);
- if(!identifier){trackStatus.textContent="এই ট্রেনের TTMS কোড পাওয়া যায়নি।";trackAction.hidden=true;trackCopy.hidden=true;return}
- activeTrackCommand="TR "+identifier;
- trackStatus.textContent=trainName(t)+" · "+stationName(t.origin)+" → "+stationName(t.destination)+" · SMS লিখুন: "+activeTrackCommand+" · 16318। TTMS-এ সব ট্রেনের কভারেজ নিশ্চিত নয়।";
- trackAction.href="sms:16318?body="+encodeURIComponent(activeTrackCommand);
- trackAction.hidden=false;trackCopy.hidden=false;
+function fillGpsTrains(){
+ if(!gpsTrainSelect)return;
+ const previous=gpsTrainSelect.value;
+ gpsTrainSelect.replaceChildren(new Option("ট্রেন নির্বাচন করুন",""));
+ trains.forEach(t=>{
+  const key=gpsKey(t); if(!key)return;
+  const option=new Option(trainName(t)+" · "+stationName(t.origin)+" → "+stationName(t.destination),key);
+  option.dataset.label=trainName(t);gpsTrainSelect.append(option);
+ });
+ if([...gpsTrainSelect.options].some(o=>o.value===previous))gpsTrainSelect.value=previous;
 }
-trackQuery.addEventListener("input",prepareTracking);
-document.querySelector("#trackBtn").addEventListener("click",prepareTracking);
-trackQuery.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();prepareTracking()}});
-trackCopy.addEventListener("click",async()=>{
- if(!activeTrackCommand)return;
- try{await navigator.clipboard.writeText(activeTrackCommand);trackStatus.textContent="কপি হয়েছে: "+activeTrackCommand+" — 16318 নম্বরে SMS পাঠান।"}
- catch{trackStatus.textContent="SMS বার্তা: "+activeTrackCommand+" — মেসেজ অ্যাপে লিখে 16318-এ পাঠান।"}
+function selectedGpsTrain(){
+ const option=gpsTrainSelect.selectedOptions[0];
+ return option&&option.value?{key:option.value,label:option.dataset.label||option.textContent}:null;
+}
+async function refreshGpsLatest(){
+ const train=selectedGpsTrain();
+ if(!train){gpsLatest.textContent="ট্রেন নির্বাচন করলে কমিউনিটি রিপোর্ট দেখা যাবে।";return}
+ try{
+  const res=await fetch(GPS_API+"/api/latest?train="+encodeURIComponent(train.key),{headers:{Origin:location.origin},cache:"no-store"});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||"API unavailable");
+  if(!data.available){gpsLatest.textContent="এখনো কোনো যাত্রীর লোকেশন রিপোর্ট নেই।";return}
+  const r=data.report,when=new Date(r.reported_at).toLocaleString("bn-BD");
+  const mapUrl="https://www.openstreetmap.org/?mlat="+encodeURIComponent(r.lat)+"&mlon="+encodeURIComponent(r.lon)+"#map=15/"+encodeURIComponent(r.lat)+"/"+encodeURIComponent(r.lon);
+  gpsLatest.replaceChildren();
+  const p=document.createElement("p");p.textContent=(data.stale?"পুরোনো রিপোর্ট · ":"সর্বশেষ কমিউনিটি রিপোর্ট · ")+r.train_label+" · "+when+" · GPS accuracy প্রায় "+Math.round(r.accuracy_m)+" মিটার";
+  const link=document.createElement("a");link.href=mapUrl;link.target="_blank";link.rel="noopener";link.className="sms-link";link.textContent="ম্যাপে রিপোর্ট দেখুন";
+  const note=document.createElement("small");note.className="hint";note.textContent="যাত্রীর স্বেচ্ছায় শেয়ার করা অবস্থান; রেলওয়ের যাচাইকৃত লাইভ GPS নয়।";
+  gpsLatest.append(p,link,note);
+ }catch(e){gpsLatest.textContent="কমিউনিটি GPS সার্ভারে এখন সংযোগ করা যাচ্ছে না।"}
+}
+async function sendGpsReport(){
+ if(!lastGpsPosition||!gpsSelectedTrain)return;
+ const coords=lastGpsPosition.coords;
+ if(!Number.isFinite(coords.accuracy)||coords.accuracy>1000){gpsStatus.textContent="GPS accuracy ১,০০০ মিটারের বেশি। ভালো সিগন্যাল পেলে আবার চেষ্টা হবে।";return}
+ try{
+  const res=await fetch(GPS_API+"/api/report",{method:"POST",headers:{"Content-Type":"application/json","Origin":location.origin},body:JSON.stringify({consent:true,train_key:gpsSelectedTrain.key,train_label:gpsSelectedTrain.label,lat:coords.latitude,lon:coords.longitude,accuracy_m:coords.accuracy})});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||"রিপোর্ট পাঠানো যায়নি");
+  gpsStatus.textContent="আপনার লোকেশন কমিউনিটি রিপোর্ট হিসেবে শেয়ার হয়েছে। পরের রিপোর্ট ১ মিনিট পর পাঠানো হবে।";
+  refreshGpsLatest();
+ }catch(e){gpsStatus.textContent=e.message||"লোকেশন রিপোর্ট পাঠানো যায়নি।"}
+}
+function stopGpsSharing(){
+ if(gpsWatchId!==null)navigator.geolocation.clearWatch(gpsWatchId);
+ if(gpsShareInterval!==null)clearInterval(gpsShareInterval);
+ gpsWatchId=null;gpsShareInterval=null;lastGpsPosition=null;gpsSelectedTrain=null;
+ gpsStart.disabled=false;gpsStop.disabled=true;
+ gpsStatus.textContent="লোকেশন শেয়ার বন্ধ করা হয়েছে।";
+}
+gpsStart?.addEventListener("click",()=>{
+ const train=selectedGpsTrain();
+ if(!train){gpsStatus.textContent="আগে একটি ট্রেন নির্বাচন করুন।";return}
+ if(!gpsConsent.checked){gpsStatus.textContent="লোকেশন শেয়ারের সম্মতি দিতে হবে।";return}
+ if(!navigator.geolocation){gpsStatus.textContent="এই ডিভাইসে GPS location পাওয়া যাচ্ছে না।";return}
+ gpsSelectedTrain=train;gpsStatus.textContent="GPS অবস্থান নেওয়া হচ্ছে…";
+ gpsStart.disabled=true;gpsStop.disabled=false;
+ gpsWatchId=navigator.geolocation.watchPosition(position=>{
+  lastGpsPosition=position;
+  if(gpsShareInterval===null){sendGpsReport();gpsShareInterval=setInterval(sendGpsReport,60000)}
+ },error=>{gpsStatus.textContent=error.message||"GPS লোকেশন পাওয়া যায়নি।";stopGpsSharing()},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
 });
+gpsStop?.addEventListener("click",stopGpsSharing);
+gpsTrainSelect?.addEventListener("change",()=>{refreshGpsLatest();if(gpsWatchId!==null)stopGpsSharing()});
+gpsConsent?.addEventListener("change",()=>{if(!gpsConsent.checked&&gpsWatchId!==null)stopGpsSharing()});
+fillGpsTrains();
+refreshGpsLatest();
+setInterval(refreshGpsLatest,30000);
