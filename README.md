@@ -8,7 +8,9 @@ A Bengali-first, mobile-friendly railway information website and installable And
 - Dataset information and attribution: https://app.rail.bd/open-data
 - The dataset publisher says the schedule data is derived from Bangladesh Railway's published timetable and is cached hourly. It is **not a direct Bangladesh Railway API**.
 - This endpoint does not provide intermediate stops, departure/arrival times, seat availability or live GPS position. The app does not invent or display those fields.
-- Live position lookup is linked through the Bangladesh Railway TTMS SMS flow: send `TR TRAIN_NUMBER` to `16318` (carrier charges may apply). This is an SMS service, not in-app live GPS.
+- SMS tracking has been removed from the app interface at the project owner's request.
+- Community GPS is available as an opt-in passenger report: a person must confirm they are currently riding the selected train and explicitly consent before the browser requests/shares location. Reports are labelled community/unverified, expire after 24 hours, and are limited to one report per IP hash per minute. This is not official Railway GPS and can be inaccurate or spoofed.
+- Community API: https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev (Cloudflare Worker + D1). GET /health, GET /api/latest?train=TRAIN_KEY, POST /api/report.
 - Official verification and ticketing: https://railway.gov.bd/ and https://eticket.railway.gov.bd/
 
 If the public dataset is unavailable, the app shows an error/empty state. It never falls back to fabricated sample trains.
