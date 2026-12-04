@@ -41,6 +41,15 @@
         <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>প্রকাশিত সময়সূচির ডেটা</small></a>
       </div>
     </section>
+    <section class="section" id="train-lookup">
+      <div class="section-head"><div><p class="eyebrow">TRAIN LOOKUP</p><h2>নাম বা নম্বর দিয়ে ট্রেন খুঁজুন</h2></div></div>
+      <div class="lookup-card">
+        <label for="trainQuery">ট্রেনের নাম অথবা নম্বর লিখুন</label>
+        <div class="lookup-row"><input id="trainQuery" type="search" placeholder="যেমন: সুবর্ণ এক্সপ্রেস / 701" autocomplete="off"><button id="lookupBtn" type="button">খুঁজুন</button></div>
+        <p class="hint">প্রকাশিত ডেটাবেসে থাকা ট্রেনের নাম ও নম্বর দিয়ে অনুসন্ধান করুন।</p>
+        <div id="lookupResults" class="train-list lookup-results" aria-live="polite"><p class="empty-state">ট্রেনের নাম বা নম্বর লিখে খুঁজুন।</p></div>
+      </div>
+    </section>
     <section class="section" id="results">
       <div class="section-head"><div><p class="eyebrow">TRAIN DIRECTORY</p><h2>ট্রেনের তালিকা</h2></div><span id="dataStatus" class="live-tag">ডেটা লোড হচ্ছে</span></div>
       <p id="resultSummary" class="result-summary">ডেটা লোড হলে এখানে ট্রেনের তালিকা দেখাবে।</p>
