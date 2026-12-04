@@ -6458,8 +6458,10 @@
       "id": "gojatra-goaland-ghat",
       "name": {
         "en": "Goaland Ghat",
-        "bn": null
+        "bn": "গোয়ালন্দ ঘাট"
       },
+      "nameBnSource": "Rajbari District Administration district branding PDF; Bangladesh Railway Information Book 2016 cross-reference",
+      "nameBnChecked": "2026-12-04"
       "searchNames": [
         "Goaland Ghat"
       ],
@@ -6593,8 +6595,10 @@
       "id": "netrokona-court",
       "name": {
         "en": "Netrokona Court",
-        "bn": null
+        "bn": "নেত্রকোনা কোর্ট"
       },
+      "nameBnSource": "BD Train Info station directory; Mapcarta Netrokona Court Railway Station entry",
+      "nameBnChecked": "2026-12-04"
       "searchNames": [
         "Netrokona Court",
         "netrokona court"
@@ -6803,8 +6807,10 @@
       "id": "sreenagar",
       "name": {
         "en": "Sreenagar",
-        "bn": null
+        "bn": "শ্রীনগর"
       },
+      "nameBnSource": "Rail.bd Sreenagar station page; TrainKothay station directory",
+      "nameBnChecked": "2026-12-04"
       "searchNames": [
         "Sreenagar",
         "sreenagar"
