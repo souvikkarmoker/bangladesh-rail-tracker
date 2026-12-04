@@ -88,3 +88,12 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:23px max(5vw,20px);dis
 .stop-title{color:var(--cyan)!important;font-weight:750;margin-top:13px!important}
 .stop-list{line-height:1.9;color:#d4e1e9!important;font-size:12px!important;overflow-wrap:anywhere}
 @media(max-width:430px){.station-board-card{padding:15px}}
+
+/* Published-data status and source links */
+.live-tag{font-size:10px;color:#83e2c4;border:1px solid rgba(112,222,180,.35);background:rgba(112,222,180,.07);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.refresh-btn{margin-top:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cyan);padding:8px 12px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+.refresh-btn:hover{border-color:var(--line-hover);background:rgba(112,222,213,.08)}
+.sms-link{display:inline-flex;margin-top:14px;padding:9px 12px;border-radius:10px;background:rgba(112,222,213,.09);border:1px solid rgba(112,222,213,.22);color:var(--cyan);font-size:12px;text-decoration:none;font-weight:750}
+.sms-link:hover{background:rgba(112,222,213,.16)}
+.notice a{color:var(--cyan)}
+.notice p+p{margin-top:10px}
