@@ -28,7 +28,11 @@ assert.equal(officialRows.length, 30, "Railo official-detail row count changed; 
 assert.equal(gojatraRows.length, 1592, "Railo Gojatra station-pair row count changed; review import notes");
 assert.ok(gojatraRows.every(route => Array.isArray(route.stops) && route.stops.length === 2), "Gojatra records must remain station pairs, not multi-stop routes");
 assert.equal(new Set(gojatraPairKeys).size, gojatraPairKeys.length, "Duplicate Gojatra directed train/station pairs found; review source data");
-assert.ok(active.routes.every(route => ["bangladesh-railway-train-details", "official-ministry-press-release"].includes(route.sourceType)), "Only approved official sources may enter the active route snapshot");\nconst ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");\nassert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");\nassert.deepEqual(ministryRoutes.map(route => route.trainNumber).sort(), ["807", "808"], "Expected Pabna Godhuli 807 and Pabna Provati 808");\nassert.ok(ministryRoutes.every(route => route.validFrom === "2026-11-19" && route.stops.length === 10), "Pabna service routes must retain effective date and complete ordered stop list");
+assert.ok(active.routes.every(route => ["bangladesh-railway-train-details", "official-ministry-press-release"].includes(route.sourceType)), "Only approved official sources may enter the active route snapshot");
+const ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");
+assert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");
+assert.deepEqual(ministryRoutes.map(route => route.trainNumber).sort(), ["807", "808"], "Expected Pabna Godhuli 807 and Pabna Provati 808");
+assert.ok(ministryRoutes.every(route => route.validFrom === "2026-11-19" && route.stops.length === 10), "Pabna service routes must retain effective date and complete ordered stop list");
 
 assert.equal(railo.stations.length, 255, "Railo embedded station catalogue count changed");
 assert.equal(stationFile.stations.length, 243, "Railo separate station file count changed");
@@ -56,12 +60,15 @@ assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Arch
 
 console.log(JSON.stringify({
   status: "PASS",
-  activeVerifiedRoutes: active.routes.length,\n  officialMinistryServiceRoutes: ministryRoutes.length,
+  activeVerifiedRoutes: active.routes.length,
+  officialMinistryServiceRoutes: ministryRoutes.length,
   activeStations: active.stations.length,
   railoTrainEntities: railo.trains.length,
   railoUniqueTrainNumbers: trainNumbers.size,
   railoRouteRows: routeRows,
-  railoOfficialDetailRows: officialRows.length,\n  gojatraStationPairRows: gojatraRows.length,\n  uniqueGojatraDirectedPairs: new Set(gojatraPairKeys).size,
+  railoOfficialDetailRows: officialRows.length,
+  gojatraStationPairRows: gojatraRows.length,
+  uniqueGojatraDirectedPairs: new Set(gojatraPairKeys).size,
   railoStationFileRecords: stationFile.stations.length,
   archivedCoachPlans: coaches.coachPlans.length,
   archivedSeatSnapshots: coaches.availabilitySnapshots.length,
