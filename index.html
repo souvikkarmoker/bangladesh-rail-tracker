@@ -19,7 +19,7 @@
     <section class="hero">
       <p class="eyebrow">আপনার রেলযাত্রার সহযাত্রী</p>
       <h1>ট্রেন খুঁজুন,<br><em>যাত্রা হোক সহজ।</em></h1>
-      <p class="sub">শুরু ও গন্তব্য স্টেশন বেছে আপনার যাত্রার ট্রেন খুঁজুন।</p>
+      <p class="sub">বাংলাদেশের প্রকাশিত ট্রেন-তালিকা থেকে রুট ও ট্রেনের তথ্য খুঁজুন।</p>
       <form id="routeForm" class="search-card">
         <div class="route-fields">
           <div class="field"><label for="fromStation">কোথা থেকে</label><select id="fromStation" required><option value="">শুরু স্টেশন বাছুন</option></select></div>
@@ -28,8 +28,8 @@
           <div class="field date-field"><label for="journeyDate">যাত্রার তারিখ</label><input id="journeyDate" type="date" required></div>
         </div>
         <button id="searchBtn" class="route-submit" type="submit">ট্রেন খুঁজুন <span>→</span></button>
-        <p class="hint">এই সংস্করণে রুটের ফলাফল ডেমো। লাইভ আসন, ভাড়া বা সময়সূচি নয়।</p>
-        <p id="formMessage" class="form-message" role="status"></p>
+        <p class="hint">ডেটা উৎস: rail.bd-এর প্রকাশ্য সময়সূচি; যাত্রার আগে অফিসিয়াল তথ্য যাচাই করুন।</p>
+        <p id="formMessage" class="form-message" role="status"></p><button id="refreshBtn" class="refresh-btn" type="button">ডেটা রিফ্রেশ করুন</button>
       </form>
     </section>
     <section class="section">
@@ -38,22 +38,22 @@
         <a class="service" href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><span>🎟️</span><b>অনলাইন টিকিট</b><small>বাংলাদেশ রেলওয়ের ই-টিকিট</small></a>
         <a class="service" href="https://railway.gov.bd/" target="_blank" rel="noopener"><span>🚆</span><b>রেলওয়ে ওয়েবসাইট</b><small>অফিসিয়াল তথ্য ও নোটিশ</small></a>
         <a class="service" href="sms:16318?body=TR%20train%20number"><span>📍</span><b>ট্রেন অবস্থান SMS</b><small>TTMS: 16318 — চার্জ প্রযোজ্য</small></a>
-        <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>ডেমো রুটের ফলাফল</small></a>
+        <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>প্রকাশিত সময়সূচির ডেটা</small></a>
       </div>
     </section>
     <section class="section" id="results">
-      <div class="section-head"><div><p class="eyebrow">TRAIN DIRECTORY</p><h2>ট্রেনের তালিকা</h2></div><span class="demo-tag">DEMO DATA</span></div>
-      <p id="resultSummary" class="result-summary">রুট নির্বাচন করে ট্রেন খুঁজুন।</p>
+      <div class="section-head"><div><p class="eyebrow">TRAIN DIRECTORY</p><h2>ট্রেনের তালিকা</h2></div><span id="dataStatus" class="live-tag">ডেটা লোড হচ্ছে</span></div>
+      <p id="resultSummary" class="result-summary">ডেটা লোড হলে এখানে ট্রেনের তালিকা দেখাবে।</p>
       <div id="trainResults" class="train-list" aria-live="polite"></div>
     </section>
     <section class="section" id="station-board">
-      <div class="section-head"><div><p class="eyebrow">STATION BOARD</p><h2>স্টেশন বোর্ড</h2></div><span class="demo-tag">DEMO DIRECTORY</span></div>
+      <div class="section-head"><div><p class="eyebrow">STATION BOARD</p><h2>স্টেশন বোর্ড</h2></div><span class="live-tag">প্রকাশিত ডেটা</span></div>
       <div class="station-board-card">
         <div class="field"><label for="boardStation">স্টেশন নির্বাচন করুন</label><select id="boardStation"><option value="">স্টেশন বাছুন</option></select></div>
-        <div id="stationBoardResults" class="station-board-results" aria-live="polite"><p class="empty-state">একটি স্টেশন নির্বাচন করলে ডেমো ট্রেন তালিকা দেখা যাবে।</p></div>
+        <div id="stationBoardResults" class="station-board-results" aria-live="polite"><p class="empty-state">ডেটা লোড হওয়ার পর স্টেশন বেছে ট্রেন দেখুন।</p></div>
       </div>
     </section>
-    <section class="notice"><b>তথ্য ব্যবহারের আগে জেনে নিন</b><p>এই প্রাথমিক সংস্করণের ট্রেন ও রুটের তালিকা কেবল ডেমো। সময়সূচি, ভাড়া, প্ল্যাটফর্ম বা চলমান অবস্থান হিসেবে এগুলো ব্যবহার করবেন না। নির্ভরযোগ্য তথ্যের জন্য বাংলাদেশ রেলওয়ের অফিসিয়াল চ্যানেল দেখুন।</p></section>
+    <section class="notice"><b>ডেটা ও লাইভ ট্র্যাকিং সম্পর্কে</b><p>ট্রেনের নাম, নম্বর, ধরন, যাত্রার শুরু-শেষ স্টেশন, সাপ্তাহিক বন্ধের দিন ও ক্লাস rail.bd-এর প্রকাশ্য ডেটা থেকে আসে। এটি বাংলাদেশ রেলওয়ের সরাসরি API নয়; rail.bd জানায় ডেটা বাংলাদেশ রেলওয়ের প্রকাশিত সময়সূচি থেকে নেওয়া এবং ঘণ্টায় ক্যাশ হয়। মধ্যবর্তী স্টপেজ, নির্দিষ্ট ছাড়ার সময়, ভাড়া ও আসন-প্রাপ্যতা এই API-তে নেই—তাই সেগুলো দেখানো হয় না।</p><p>লাইভ অবস্থানের জন্য ট্রেন নম্বর দিয়ে 16318-এ SMS করুন (চার্জ প্রযোজ্য)। টিকিট ও চূড়ান্ত তথ্য বাংলাদেশ রেলওয়ের অফিসিয়াল সাইটে যাচাই করুন।</p><p>ডেটা: <a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">rail.bd Open Data</a> · <a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a> · <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">ই-টিকিট</a></p></section>
   </main>
   <footer><span>© <span id="year"></span> Bangladesh Rail Tracker</span><span>তথ্য যাচাই করে ভ্রমণ করুন</span></footer>
   <script src="/app.js" defer></script>
