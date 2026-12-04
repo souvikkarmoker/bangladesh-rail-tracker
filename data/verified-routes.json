@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "Partial verified route snapshot only. Not a complete national timetable and not live data. Route details are dated 29–30 October 2026; source dataset checked 23 October 2026. Verify current schedules before travel.",
+  "notice": "Partial verified route snapshot only. Not a complete national timetable and not live data. Route details are dated 29–30 October 2026; source dataset checked 23 October 2026. 64 station labels are carried from Railo; 12 additional stop IDs use unverified English fallback labels. Verify current schedules before travel.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
@@ -3351,6 +3351,174 @@
       ],
       "source": "Gojatra public train-place index",
       "lastVerified": "2026-10-23"
+    },
+    {
+      "id": "shaistaganj",
+      "name": {
+        "en": "Shaistaganj",
+        "bn": null
+      },
+      "searchNames": [
+        "Shaistaganj",
+        "shaistaganj"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "sreemangal",
+      "name": {
+        "en": "Sreemangal",
+        "bn": null
+      },
+      "searchNames": [
+        "Sreemangal",
+        "sreemangal"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "mukundapur",
+      "name": {
+        "en": "Mukundapur",
+        "bn": null
+      },
+      "searchNames": [
+        "Mukundapur",
+        "mukundapur"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "shahaji-bazar",
+      "name": {
+        "en": "Shahaji Bazar",
+        "bn": null
+      },
+      "searchNames": [
+        "Shahaji Bazar",
+        "shahaji bazar"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "nangolkot",
+      "name": {
+        "en": "Nangolkot",
+        "bn": null
+      },
+      "searchNames": [
+        "Nangolkot",
+        "nangolkot"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "cumilla",
+      "name": {
+        "en": "Cumilla",
+        "bn": null
+      },
+      "searchNames": [
+        "Cumilla",
+        "cumilla"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "quasba",
+      "name": {
+        "en": "Quasba",
+        "bn": null
+      },
+      "searchNames": [
+        "Quasba",
+        "quasba"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "shamshernagar",
+      "name": {
+        "en": "Shamshernagar",
+        "bn": null
+      },
+      "searchNames": [
+        "Shamshernagar",
+        "shamshernagar"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "sh-m-monsur-ali",
+      "name": {
+        "en": "Shaheed M Monsur Ali",
+        "bn": null
+      },
+      "searchNames": [
+        "Shaheed M Monsur Ali",
+        "sh m monsur ali"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "jamtail",
+      "name": {
+        "en": "Jamtoil",
+        "bn": null
+      },
+      "searchNames": [
+        "Jamtoil",
+        "jamtail"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "sreenagar",
+      "name": {
+        "en": "Sreenagar",
+        "bn": null
+      },
+      "searchNames": [
+        "Sreenagar",
+        "sreenagar"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
+    },
+    {
+      "id": "paksey",
+      "name": {
+        "en": "Paksey",
+        "bn": null
+      },
+      "searchNames": [
+        "Paksey",
+        "paksey"
+      ],
+      "source": "Railo route stop identifier; English fallback label, not independently verified",
+      "lastVerified": null,
+      "verified": false
     }
   ]
 }
