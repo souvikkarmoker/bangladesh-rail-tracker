@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "notice": "Partial route snapshot: 26 full ordered routes and 2 partial records (813, 815). Station directory: 254 physical-station entries from Railo; the non-station 'Intercity' category entry is excluded. 251 station labels are Bangla and 3 remain English-only. Not a complete official national register or live timetable.",
+  "notice": "Official dated route snapshots and published service notices; not live train positions. Route records include source-specific validity dates. Intermediate stop times are shown only when the source publishes them.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
     "data/stations.json"
   ],
-  "sourceDataChecked": "2026-10-23",
+  "sourceDataChecked": "2026-12-04",
   "officialSource": "Bangladesh Railway E-Ticketing Train Details",
   "routes": [
     {
@@ -2536,6 +2536,164 @@
         }
       ],
       "completeness": "full"
+    },
+    {
+      "trainId": "train-808-pabna-dhaka",
+      "trainName": {
+        "en": "Pabna Provati Express",
+        "bn": "পাবনা প্রভাতী এক্সপ্রেস"
+      },
+      "trainNumber": "808",
+      "validFrom": "2026-11-19",
+      "serviceDate": null,
+      "weeklyOffDay": null,
+      "sourceUrl": "https://mor.gov.bd/pages/press-releases/6aec6f75cfe2bdd2cad9bc0e",
+      "sourceType": "official-ministry-press-release",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "pabna",
+          "arrival": null,
+          "departure": "08:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaheed-m-monsur-ali",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "02:10 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ],
+      "completeness": "full",
+      "notes": "Official ministry release confirms the ordered stopping stations and endpoint departure/arrival times. Intermediate station times and weekly off-day were not stated in the release."
+    },
+    {
+      "trainId": "train-807-dhaka-pabna",
+      "trainName": {
+        "en": "Pabna Godhuli Express",
+        "bn": "পাবনা গোধূলি এক্সপ্রেস"
+      },
+      "trainNumber": "807",
+      "validFrom": "2026-11-19",
+      "serviceDate": null,
+      "weeklyOffDay": null,
+      "sourceUrl": "https://mor.gov.bd/pages/press-releases/6aec6f75cfe2bdd2cad9bc0e",
+      "sourceType": "official-ministry-press-release",
+      "verified": true,
+      "scheduleVerified": true,
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "03:25 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "shaheed-m-monsur-ali",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "ullapara",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "boral-bridge",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi",
+          "arrival": null,
+          "departure": null,
+          "haltVerified": true
+        },
+        {
+          "stationId": "pabna",
+          "arrival": "09:20 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ],
+      "completeness": "full",
+      "notes": "Official ministry release confirms the ordered stopping stations and endpoint departure/arrival times. Intermediate station times and weekly off-day were not stated in the release."
     }
   ],
   "stations": [
@@ -2791,8 +2949,8 @@
         "ishwardi"
       ],
       "verified": true,
-      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
-      "lastVerified": "2026-10-23",
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -2822,9 +2980,9 @@
         "Ullapara",
         "ullapara"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -3473,9 +3631,9 @@
         "Chatmohar",
         "chatmohar"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -3604,8 +3762,8 @@
         "joydebpur"
       ],
       "verified": true,
-      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
-      "lastVerified": "2026-10-23",
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -3763,9 +3921,9 @@
         "Tangail",
         "tangail"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -3878,8 +4036,8 @@
         "dhaka"
       ],
       "verified": true,
-      "source": "Bangladesh Railway E-Ticketing feed for endpoint; Gojatra for Bangla label",
-      "lastVerified": "2026-10-23",
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -4473,9 +4631,9 @@
         "Pabna",
         "pabna"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -4714,9 +4872,9 @@
         "boral bridge",
         "Boral_Bridge"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -4946,16 +5104,16 @@
       "id": "biman-bandar",
       "name": {
         "en": "Biman Bandar",
-        "bn": "বিমানবন্দর"
+        "bn": "ঢাকা বিমানবন্দর"
       },
       "searchNames": [
         "Biman Bandar",
         "biman bandar",
         "Biman_Bandar"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
@@ -5725,9 +5883,9 @@
         "Shaheed M Monsur Ali",
         "shaheed m monsur ali"
       ],
-      "verified": false,
-      "source": "Gojatra station timetable pages",
-      "lastVerified": "2026-10-23",
+      "verified": true,
+      "source": "Ministry of Railways official press release, 2026-11-05",
+      "lastVerified": "2026-12-04",
       "sourceDataset": "Railo source archive",
       "sourceDatasetChecked": "2026-10-23"
     },
