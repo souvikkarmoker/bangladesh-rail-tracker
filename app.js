@@ -87,7 +87,7 @@ function renderBoard(station){
  const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
  const direct=trains.filter(t=>(stationName(t.origin)===station||stationName(t.destination)===station)&&!detailedNumbers.has(publishedTrainNumber(t)));
  const matches=[...detailed,...direct];
- const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · প্রকাশিত/যাচাইকৃত তালিকায় "+matches.length+"টি ট্রেন";board.append(heading);
+ const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · তারিখযুক্ত রুট স্ন্যাপশটে "+matches.length+"টি ট্রেন (লাইভ স্টেশন বোর্ড নয়)";board.append(heading);
  if(!matches.length){board.append(showEmpty("এই স্টেশনের জন্য প্রকাশিত ডেটায় কোনো ট্রেন পাওয়া যায়নি।"));return}
  const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeCard(t)));board.append(grid);
 }
