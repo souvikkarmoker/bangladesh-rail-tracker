@@ -1,4 +1,4 @@
-const API_URL="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev/api/schedules";
+const API_URL="https://app.rail.bd/api/public/schedules";
 const API_SOURCE="https://app.rail.bd/open-data";
 const fromSelect=document.querySelector("#fromStation");
 const toSelect=document.querySelector("#toStation");
