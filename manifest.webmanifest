@@ -1,1 +1,19 @@
-{"name":"Bangladesh Rail Tracker","short_name":"Rail Tracker","lang":"bn","start_url":"/","display":"standalone","background_color":"#081522","theme_color":"#0b1b2b","description":"বাংলাদেশের ট্রেন ও রেলওয়ে সেবার তথ্য"}
+{
+  "name": "Bangladesh Rail Tracker",
+  "short_name": "Rail Tracker",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#081522",
+  "theme_color": "#0b1b2b",
+  "description": "বাংলাদেশের প্রকাশিত ট্রেনের সময়সূচি ও রেলওয়ে সেবার তথ্য",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
