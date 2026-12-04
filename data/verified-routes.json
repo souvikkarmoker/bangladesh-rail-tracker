@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "Partial verified route snapshot only: 26 full ordered routes and 2 partial route records (813, 815). Not a complete national timetable and not live data. Route details are dated 29–30 October 2026; source dataset checked 23 October 2026. Station directory has 255 Railo station IDs; source labels and verification levels vary. Some station names are English-only. Partial records are excluded from date-specific route search and labelled in station/train lookup. Verify current schedules before travel.",
+  "notice": "Partial route snapshot: 26 full ordered routes and 2 partial records (813, 815). Station directory: 254 physical-station entries from Railo; the non-station 'Intercity' category entry is excluded. 251 station labels are Bangla and 3 remain English-only. Not a complete official national register or live timetable.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
@@ -6232,7 +6232,8 @@
       "id": "bhairab-bazar",
       "name": {
         "en": "Bhairab Bazar",
-        "bn": null
+        "bn": "ভৈরব বাজার",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Bhairab Bazar",
@@ -6249,7 +6250,8 @@
       "id": "bhuapur",
       "name": {
         "en": "Bhuapur",
-        "bn": null
+        "bn": "ভূঞাপুর",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Bhuapur"
@@ -6264,7 +6266,8 @@
       "id": "cumilla",
       "name": {
         "en": "Cumilla",
-        "bn": null
+        "bn": "কুমিল্লা",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Cumilla",
@@ -6281,7 +6284,8 @@
       "id": "dewanganj-bazar",
       "name": {
         "en": "Dewanganj Bazar",
-        "bn": null
+        "bn": "দেওয়ানগঞ্জ বাজার",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Dewanganj_Bazar"
@@ -6308,25 +6312,11 @@
       "sourceDatasetChecked": "2026-10-23"
     },
     {
-      "id": "gojatra-intercity",
-      "name": {
-        "en": "Intercity",
-        "bn": null
-      },
-      "searchNames": [
-        "Intercity"
-      ],
-      "verified": false,
-      "source": "Gojatra station timetable page",
-      "lastVerified": "2026-10-23",
-      "sourceDataset": "Railo source archive",
-      "sourceDatasetChecked": "2026-10-23"
-    },
-    {
       "id": "jamalpur-town",
       "name": {
         "en": "Jamalpur Town",
-        "bn": null
+        "bn": "জামালপুর টাউন",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Jamalpur_Town"
@@ -6341,7 +6331,8 @@
       "id": "jamtail",
       "name": {
         "en": "Jamtoil",
-        "bn": null
+        "bn": "জামতৈল",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Jamtail",
@@ -6359,7 +6350,8 @@
       "id": "kishorganj",
       "name": {
         "en": "Kishorganj",
-        "bn": null
+        "bn": "কিশোরগঞ্জ",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Kishorganj"
@@ -6374,7 +6366,8 @@
       "id": "mantala",
       "name": {
         "en": "Mantala",
-        "bn": null
+        "bn": "মনটোলা",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Mantala",
@@ -6390,7 +6383,8 @@
       "id": "mohanganj",
       "name": {
         "en": "Mohanganj",
-        "bn": null
+        "bn": "মোহনগঞ্জ",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Mohanganj"
@@ -6405,7 +6399,8 @@
       "id": "mukundapur",
       "name": {
         "en": "Mukundapur",
-        "bn": null
+        "bn": "মুকুন্দপুর",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Mukundapur",
@@ -6422,7 +6417,8 @@
       "id": "nangolkot",
       "name": {
         "en": "Nangolkot",
-        "bn": null
+        "bn": "নাঙ্গলকোট",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Nangolkot",
@@ -6455,7 +6451,8 @@
       "id": "paksey",
       "name": {
         "en": "Paksey",
-        "bn": null
+        "bn": "পাকশি",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Paksey",
@@ -6472,7 +6469,8 @@
       "id": "quasba",
       "name": {
         "en": "Quasba",
-        "bn": null
+        "bn": "কসবা",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Quasba",
@@ -6489,7 +6487,8 @@
       "id": "rohanpur",
       "name": {
         "en": "Rohanpur",
-        "bn": null
+        "bn": "রহনপুর",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Rohanpur"
@@ -6504,7 +6503,8 @@
       "id": "saidpur-railway",
       "name": {
         "en": "Saidpur Railway",
-        "bn": null
+        "bn": "সৈয়দপুর",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Saidpur Railway",
@@ -6520,7 +6520,8 @@
       "id": "shahaji-bazar",
       "name": {
         "en": "Shahaji Bazar",
-        "bn": null
+        "bn": "শাহজী বাজার",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Shahaji_Bazar",
@@ -6538,7 +6539,8 @@
       "id": "sh-m-monsur-ali",
       "name": {
         "en": "Shaheed M Monsur Ali",
-        "bn": null
+        "bn": "এসএইচ এম মনসুর আলী",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "SH M Monsur Ali",
@@ -6556,7 +6558,8 @@
       "id": "shaistaganj",
       "name": {
         "en": "Shaistaganj",
-        "bn": null
+        "bn": "শায়েস্তাগঞ্জ",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Shaistaganj",
@@ -6573,7 +6576,8 @@
       "id": "shamshernagar",
       "name": {
         "en": "Shamshernagar",
-        "bn": null
+        "bn": "শমশেরনগর",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Shamshernagar",
@@ -6590,7 +6594,8 @@
       "id": "shyamganj-junction",
       "name": {
         "en": "Shyamganj Junction",
-        "bn": null
+        "bn": "শ্যামগঞ্জ",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Shyamganj Junction",
@@ -6606,7 +6611,8 @@
       "id": "sirajganj-bazar",
       "name": {
         "en": "Sirajganj Bazar",
-        "bn": null
+        "bn": "সিরাজগঞ্জ বাজার",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Sirajganj_Bazar"
@@ -6621,7 +6627,8 @@
       "id": "sreemangal",
       "name": {
         "en": "Sreemangal",
-        "bn": null
+        "bn": "শ্রীমঙ্গল",
+        "bnSource": "Third-party Bangla station-name catalogue (ishohanul/Bangladesh-Railway-Trains-Stations-Coaches-Classes-Info), matched by English station name"
       },
       "searchNames": [
         "Sreemangal",
@@ -6652,5 +6659,13 @@
       "railoSourceVerified": true
     }
   ],
-  "stationDirectorySource": "Railo data/trains.json embedded station catalogue (255 IDs) and data/stations.json (243 IDs), checked 23 October 2026"
+  "stationDirectorySource": "Railo source archive (255 embedded IDs) plus secondary Bangla station-name cross-reference; checked 2026-12-04",
+  "excludedDirectoryEntries": [
+    {
+      "id": "gojatra-intercity",
+      "name": "Intercity",
+      "reason": "Category/index page, not a physical railway station; excluded from the public station directory.",
+      "source": "Gojatra station timetable page"
+    }
+  ]
 }

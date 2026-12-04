@@ -21,7 +21,7 @@ The complete project source files are kept under this directory: data JSON files
 
 ## Live app integration policy
 
-- The active station directory now includes all 255 Railo station IDs, retaining source and verification metadata where available.
+- The active station directory includes 254 physical-station entries. One Railo ID labelled “Intercity” was excluded because it is a category/index page, not a physical station. 22 missing Bangla labels were filled from a separate third-party Bangla station-name catalogue and explicitly source-attributed; three entries remain English-only.
 - The active route snapshot contains 28 records: 26 full ordered routes and 2 partial records (813 and 815). Date-matched route search uses only the 26 full routes; partial records are labelled if shown in train lookup or station-board results. The 1,592 secondary route-pair records are not treated as complete itineraries.
 - Archived seat maps and seat-availability snapshots are not presented as live, and the illustrative preview is not activated.
 - No live GPS position, fare, current seat inventory, or train-running status is inferred from this archive.
