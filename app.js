@@ -1,55 +1,107 @@
-const trains=[
- {name:"সুবর্ণ এক্সপ্রেস",from:"ঢাকা",to:"চট্টগ্রাম",number:"701 / 702",stops:["ঢাকা","বিমানবন্দর","ভৈরব বাজার","কুমিল্লা","ফেনী","চট্টগ্রাম"]},
- {name:"উপবন এক্সপ্রেস",from:"ঢাকা",to:"সিলেট",number:"739 / 740",stops:["ঢাকা","বিমানবন্দর","ভৈরব বাজার","শায়েস্তাগঞ্জ","মৌলভীবাজার","সিলেট"]},
- {name:"একতা এক্সপ্রেস",from:"ঢাকা",to:"পঞ্চগড়",number:"705 / 706",stops:["ঢাকা","বিমানবন্দর","জয়দেবপুর","ঈশ্বরদী","নাটোর","দিনাজপুর","পঞ্চগড়"]},
- {name:"পদ্মা এক্সপ্রেস",from:"ঢাকা",to:"রাজশাহী",number:"759 / 760",stops:["ঢাকা","বিমানবন্দর","টাঙ্গাইল","ঈশ্বরদী","আব্দুলপুর","রাজশাহী"]},
- {name:"তিস্তা এক্সপ্রেস",from:"ঢাকা",to:"দেওয়ানগঞ্জ",number:"707 / 708",stops:["ঢাকা","বিমানবন্দর","জয়দেবপুর","ময়মনসিংহ","জামালপুর","দেওয়ানগঞ্জ"]}
-];
-const stations=["ঢাকা","চট্টগ্রাম","সিলেট","পঞ্চগড়","রাজশাহী","দেওয়ানগঞ্জ"];
+const API_URL="https://app.rail.bd/api/public/schedules";
+const API_SOURCE="https://app.rail.bd/open-data";
 const fromSelect=document.querySelector("#fromStation");
 const toSelect=document.querySelector("#toStation");
+const boardSelect=document.querySelector("#boardStation");
 const form=document.querySelector("#routeForm");
 const list=document.querySelector("#trainResults");
 const message=document.querySelector("#formMessage");
 const dateInput=document.querySelector("#journeyDate");
-function fillStations(select,names){names.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;select.append(option)})}
-fillStations(fromSelect,stations);fillStations(toSelect,stations);
-const boardSelect=document.querySelector("#boardStation");
-fillStations(boardSelect,stations);
-const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);dateInput.min=localToday;dateInput.value=localToday;
-function makeTrainCard(t,includeStops=false){
+const dataStatus=document.querySelector("#dataStatus");
+let trains=[];
+let generatedAt=null;
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateInput.min=localToday;
+dateInput.value=localToday;
+function clean(value){return String(value??"").trim()}
+function trainName(t){return clean(t.trainNameBn)||clean(t.trainName)||"নাম পাওয়া যায়নি"}
+function stationName(s){return clean(s?.nameBn)||clean(s?.name)||""}
+function uniqueStations(data){
+ const map=new Map();
+ data.forEach(t=>[t.origin,t.destination].forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})}));
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
+}
+function fillStationSelect(select,items){
+ const previous=select.value;select.replaceChildren();
+ const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="স্টেশন বাছুন";select.append(placeholder);
+ items.forEach(s=>{const o=document.createElement("option");o.value=s.name;o.textContent=s.name;select.append(o)});
+ if(items.some(s=>s.name===previous))select.value=previous;
+}
+function selectedDay(date){return new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})}
+function runsOn(t,date){return !(Array.isArray(t.daysOff)&&t.daysOff.includes(selectedDay(date)))}
+function directMatch(t,from,to){const a=stationName(t.origin),b=stationName(t.destination);return a===from&&b===to}
+function makeCard(t){
  const card=document.createElement("article");card.className="train-card";
- const h=document.createElement("h3");h.textContent=t.name;
- const route=document.createElement("p");route.textContent=t.from+" ⇄ "+t.to;
- const num=document.createElement("small");num.textContent="নম্বর: "+t.number+" · ডেমো তথ্য — সময়সূচি নয়";
- card.append(h,route,num);
- if(includeStops){const stopTitle=document.createElement("p");stopTitle.className="stop-title";stopTitle.textContent="ডেমো স্টপেজ";const stops=document.createElement("p");stops.className="stop-list";stops.textContent=t.stops.join("  →  ");card.append(stopTitle,stops)}
+ const h=document.createElement("h3");h.textContent=trainName(t);
+ const route=document.createElement("p");route.textContent=stationName(t.origin)+" → "+stationName(t.destination);
+ const meta=document.createElement("p");const parts=[];
+ if(clean(t.trainNumber)&&clean(t.trainNumber)!=="-")parts.push("ট্রেন নম্বর: "+t.trainNumber);
+ if(clean(t.trainType))parts.push("ধরন: "+t.trainType);
+ if(Array.isArray(t.classes)&&t.classes.length)parts.push("ক্লাস: "+t.classes.join(", "));
+ meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
+ const off=document.createElement("small");off.textContent=Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই";
+ card.append(h,route,meta,off);
+ const number=clean(t.trainNumber);
+ if(number&&/^\d+$/.test(number)){
+  const sms=document.createElement("a");sms.className="sms-link";sms.href="sms:16318?body="+encodeURIComponent("TR "+number);sms.textContent="SMS দিয়ে অবস্থান জানুন · 16318";card.append(sms);
+ }
  return card;
 }
-function render(items,from,to,date){
- list.replaceChildren();
- document.querySelector("#resultSummary").textContent=items.length?from+" → "+to+" · "+date+" · "+items.length+"টি ডেমো ফলাফল":"এই রুটে ডেমো তালিকায় কোনো ট্রেন নেই।";
- if(!items.length){const p=document.createElement("p");p.className="empty-state";p.textContent="অন্য রুট নির্বাচন করে আবার চেষ্টা করুন। অফিসিয়াল সময়সূচি জানতে বাংলাদেশ রেলওয়ের ওয়েবসাইট দেখুন।";list.append(p);return}
- items.forEach(t=>list.append(makeTrainCard(t,true)));
+function showEmpty(text){const p=document.createElement("p");p.className="empty-state";p.textContent=text;return p}
+function renderResults(items,summary){
+ list.replaceChildren();document.querySelector("#resultSummary").textContent=summary;
+ if(!items.length){list.append(showEmpty("এই রুটে প্রকাশিত ডেটায় কোনো সরাসরি ট্রেন পাওয়া যায়নি।"));return}
+ items.forEach(t=>list.append(makeCard(t)));
+}
+function renderBoard(station){
+ const board=document.querySelector("#stationBoardResults");board.replaceChildren();
+ if(!station){board.append(showEmpty("একটি স্টেশন নির্বাচন করুন।"));return}
+ const matches=trains.filter(t=>stationName(t.origin)===station||stationName(t.destination)===station);
+ const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · প্রকাশিত তালিকায় "+matches.length+"টি ট্রেন";board.append(heading);
+ if(!matches.length){board.append(showEmpty("এই স্টেশনের জন্য প্রকাশিত ডেটায় কোনো ট্রেন পাওয়া যায়নি।"));return}
+ const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeCard(t)));board.append(grid);
+}
+async function loadSchedules(){
+ dataStatus.textContent="ডেটা লোড হচ্ছে…";
+ try{
+  const response=await fetch(API_URL,{headers:{Accept:"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const payload=await response.json();
+  if(!Array.isArray(payload.trains))throw new Error("Invalid schedule format");
+  trains=payload.trains.filter(t=>t&&t.origin&&t.destination);
+  generatedAt=payload.generatedAt||null;
+  const stations=uniqueStations(trains);fillStationSelect(fromSelect,stations);fillStationSelect(toSelect,stations);fillStationSelect(boardSelect,stations);
+  dataStatus.textContent=trains.length+"টি প্রকাশিত ট্রেন";
+  const updated=generatedAt?new Date(generatedAt).toLocaleString("bn-BD"):"সময় অজানা";
+  document.querySelector("#resultSummary").textContent="ডেটা প্রস্তুত · "+trains.length+"টি ট্রেন · সর্বশেষ ডেটা: "+updated;
+  list.replaceChildren(showEmpty("শুরু ও গন্তব্য স্টেশন বেছে ট্রেন খুঁজুন।"));
+  renderBoard(boardSelect.value);
+ }catch(error){
+  trains=[];dataStatus.textContent="ডেটা পাওয়া যায়নি";
+  document.querySelector("#resultSummary").textContent="বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
+  list.replaceChildren(showEmpty("ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। ডেটা পাওয়া না গেলে কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
+  document.querySelector("#stationBoardResults").replaceChildren(showEmpty("স্টেশন বোর্ডের ডেটা পাওয়া যায়নি।"));
+  message.textContent="ডেটা সার্ভারে সংযোগ করা যায়নি।";
+ }
 }
 form.addEventListener("submit",event=>{
- event.preventDefault();const from=fromSelect.value,to=toSelect.value,date=dateInput.value;
+ event.preventDefault();
+ const from=fromSelect.value,to=toSelect.value,date=dateInput.value;
  if(!from||!to||!date){message.textContent="শুরু, গন্তব্য ও তারিখ নির্বাচন করুন।";return}
  if(from===to){message.textContent="শুরু ও গন্তব্য স্টেশন আলাদা হতে হবে।";return}
  if(date<localToday){message.textContent="অতীতের তারিখ নির্বাচন করা যাবে না।";return}
+ if(!trains.length){message.textContent="প্রকাশিত ডেটা এখনো পাওয়া যায়নি।";return}
  message.textContent="";
- const matches=trains.filter(t=>(t.from===from&&t.to===to)||(t.from===to&&t.to===from));
- render(matches,from,to,date);document.querySelector("#results").scrollIntoView({behavior:"smooth",block:"start"});
+ const matches=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date));
+ const dateText=new Date(date+"T12:00:00").toLocaleDateString("bn-BD");
+ renderResults(matches,from+" → "+to+" · "+dateText+" · "+matches.length+"টি ট্রেন");
+ document.querySelector("#results").scrollIntoView({behavior:"smooth",block:"start"});
 });
-document.querySelector("#swapBtn").addEventListener("click",()=>{const value=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=value});
-boardSelect.addEventListener("change",()=>{
- const station=boardSelect.value;const board=document.querySelector("#stationBoardResults");board.replaceChildren();
- if(!station){const p=document.createElement("p");p.className="empty-state";p.textContent="একটি স্টেশন নির্বাচন করুন।";board.append(p);return}
- const matches=trains.filter(t=>t.stops.includes(station));
- const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" স্টেশনের ডেমো ট্রেন তালিকা · "+matches.length+"টি";board.append(heading);
- if(!matches.length){const p=document.createElement("p");p.className="empty-state";p.textContent="এই স্টেশনের জন্য ডেমো তালিকায় কোনো ট্রেন নেই।";board.append(p);return}
- const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeTrainCard(t,true)));board.append(grid);
-});
+document.querySelector("#swapBtn").addEventListener("click",()=>{const v=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=v});
+boardSelect.addEventListener("change",()=>renderBoard(boardSelect.value));
 document.querySelector("#year").textContent=new Date().getFullYear();
 document.querySelector("#langBtn").addEventListener("click",()=>{message.textContent="English interface is coming soon."});
+document.querySelector("#refreshBtn")?.addEventListener("click",loadSchedules);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+loadSchedules();
