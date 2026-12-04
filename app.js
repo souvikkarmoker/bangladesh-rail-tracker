@@ -135,7 +135,7 @@ const gpsLatest=document.querySelector("#gpsLatest");
 let gpsWatchId=null,gpsShareInterval=null,lastGpsPosition=null,gpsSelectedTrain=null;
 function gpsKey(t){
  const number=clean(t.trainNumber);
- if(number&&/^\d+$/.test(number))return number;
+ if(number&&number!=="-")return "n-"+number.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,70);
  return clean(t.trainName).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
 }
 function fillGpsTrains(){
