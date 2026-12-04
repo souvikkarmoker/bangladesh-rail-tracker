@@ -43,8 +43,14 @@ assert.equal(active.routes.length, 30, "Active route snapshot count changed; rev
 assert.equal(active.routes.filter(route => route.completeness === "full").length, 28, "Expected 28 full ordered routes");
 assert.equal(active.routes.filter(route => route.completeness === "partial").length, 2, "Expected 2 partial route records");
 assert.equal(active.stations.length, 254, "Active station directory must contain 254 physical-station entries");
-assert.equal(active.stations.filter(station => station.name?.bn).length, 251, "Expected 251 Bangla station labels");
-assert.equal(active.stations.filter(station => !station.name?.bn).length, 3, "Expected 3 English-only station labels");
+assert.equal(active.stations.filter(station => station.name?.bn).length, 254, "Expected Bangla display labels for all 254 active stations");
+assert.equal(active.stations.filter(station => !station.name?.bn).length, 0, "Every active station must have a Bangla display label");
+for (const id of ["gojatra-goaland-ghat", "netrokona-court", "sreenagar"]) {
+  const station = active.stations.find(item => item.id === id);
+  assert.ok(station?.name?.bn, `Missing Bangla display label for ${id}`);
+  assert.ok(station.nameBnChecked === "2026-12-04", `Missing Bangla-label check date for ${id}`);
+  assert.ok(station.nameBnSource, `Missing Bangla-label provenance for ${id}`);
+}
 assert.ok(active.excludedDirectoryEntries?.some(entry => entry.id === "gojatra-intercity"), "Non-station Intercity category must stay excluded from the directory");
 const activeStationIds = new Set(active.stations.map(station => station.id));
 for (const route of active.routes) {
@@ -62,7 +68,7 @@ console.log(JSON.stringify({
   status: "PASS",
   activeVerifiedRoutes: active.routes.length,
   officialMinistryServiceRoutes: ministryRoutes.length,
-  activeStations: active.stations.length,
+  activeStations: active.stations.length,\n  activeStationsWithBanglaLabels: active.stations.filter(station => station.name?.bn).length,
   railoTrainEntities: railo.trains.length,
   railoUniqueTrainNumbers: trainNumbers.size,
   railoRouteRows: routeRows,
