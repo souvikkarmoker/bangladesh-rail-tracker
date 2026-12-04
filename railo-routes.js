@@ -60,7 +60,7 @@
       routeCompleteness:route.completeness||"full",
       routeSnapshotDate:route.serviceDate||route.validFrom,
       routeSourceUrl:route.sourceUrl,
-      routeSourceLabel:"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
+      routeSourceLabel:route.sourceType==="official-ministry-press-release"?"রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা":"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
     };
   }
   function findRoutes(from,to,date){
