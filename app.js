@@ -19,6 +19,7 @@ dateInput.value=localToday;
 function clean(value){return String(value??"").trim()}
 function trainName(t){return clean(t.trainNameBn)||clean(t.trainName)||"নাম পাওয়া যায়নি"}
 function stationName(s){return clean(s?.nameBn)||clean(s?.name)||""}
+function publishedTrainNumber(t){const value=clean(t.trainNumber);return /^[0-9]{1,5}$/.test(value)&&Number(value)>0?value:""}
 function uniqueStations(data){
  const map=new Map();
  data.forEach(t=>[t.origin,t.destination].forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})}));
@@ -38,7 +39,7 @@ function makeCard(t){
  const h=document.createElement("h3");h.textContent=trainName(t);
  const route=document.createElement("p");route.textContent=stationName(t.origin)+" → "+stationName(t.destination);
  const meta=document.createElement("p");const parts=[];
- if(clean(t.trainNumber)&&clean(t.trainNumber)!=="-")parts.push("ট্রেন নম্বর: "+t.trainNumber);
+ const number=publishedTrainNumber(t);if(number)parts.push("প্রকাশিত ট্রেন নম্বর: "+number);else parts.push("প্রকাশিত ট্রেন নম্বর পাওয়া যায়নি");
  if(clean(t.trainType))parts.push("ধরন: "+t.trainType);
  if(Array.isArray(t.classes)&&t.classes.length)parts.push("ক্লাস: "+t.classes.join(", "));
  meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
@@ -52,7 +53,7 @@ function renderLookup(){
  if(!query){lookupResults.append(showEmpty("ট্রেনের নাম বা নম্বর লিখে খুঁজুন।"));return}
  if(!trains.length){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
  const matches=trains.filter(t=>{
-  const fields=[trainName(t),clean(t.trainName),clean(t.trainNumber),stationName(t.origin),stationName(t.destination)];
+  const fields=[trainName(t),clean(t.trainName),publishedTrainNumber(t),stationName(t.origin),stationName(t.destination)];
   return fields.some(value=>value.toLocaleLowerCase("bn").includes(query));
  }).slice(0,30);
  if(!matches.length){lookupResults.append(showEmpty("এই নামে বা নম্বরে কোনো ট্রেন পাওয়া যায়নি।"));return}
@@ -134,9 +135,12 @@ const gpsStatus=document.querySelector("#gpsStatus");
 const gpsLatest=document.querySelector("#gpsLatest");
 let gpsWatchId=null,gpsShareInterval=null,lastGpsPosition=null,gpsSelectedTrain=null;
 function gpsKey(t){
- const number=clean(t.trainNumber);
- if(number&&number!=="-")return "n-"+number.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,70);
- return clean(t.trainName).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
+ const number=publishedTrainNumber(t);
+ if(number)return "n-"+number;
+ const name=clean(t.trainName).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const origin=clean(t.origin?.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const destination=clean(t.destination?.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ return [name,origin,destination].filter(Boolean).join("-").slice(0,80);
 }
 function fillGpsTrains(){
  if(!gpsTrainSelect)return;
