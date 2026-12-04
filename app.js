@@ -62,7 +62,7 @@ function renderLookup(){
  const query=clean(trainQuery.value).toLocaleLowerCase("bn");
  lookupResults.replaceChildren();
  if(!query){lookupResults.append(showEmpty("ট্রেনের নাম বা নম্বর লিখে খুঁজুন।"));return}
- if(!trains.length){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
+ if(!trains.length&&!window.BRT_RAILO?.getSnapshotInfo()){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
  const primary=trains.filter(t=>{
   const fields=[trainName(t),clean(t.trainName),publishedTrainNumber(t),stationName(t.origin),stationName(t.destination)];
   return fields.some(value=>value.toLocaleLowerCase("bn").includes(query));
@@ -110,11 +110,15 @@ async function loadSchedules(){
   fillGpsTrains();
   refreshGpsLatest();
  }catch(error){
-  trains=[];dataStatus.textContent="ডেটা পাওয়া যায়নি";
-  document.querySelector("#resultSummary").textContent="বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
-  list.replaceChildren(showEmpty("ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। ডেটা পাওয়া না গেলে কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
-  document.querySelector("#stationBoardResults").replaceChildren(showEmpty("স্টেশন বোর্ডের ডেটা পাওয়া যায়নি।"));
-  message.textContent="ডেটা সার্ভারে সংযোগ করা যায়নি।";
+  trains=[];
+  const fallbackStations=uniqueStations([]);
+  fillStationSelect(fromSelect,fallbackStations);fillStationSelect(toSelect,fallbackStations);fillStationSelect(boardSelect,fallbackStations);
+  dataStatus.textContent=window.BRT_RAILO?.getSnapshotInfo()?"আংশিক রুট ডেটা":"ডেটা পাওয়া যায়নি";
+  document.querySelector("#resultSummary").textContent=window.BRT_RAILO?.getSnapshotInfo()?"মূল সময়সূচি সার্ভার অনুপলব্ধ; তারিখযুক্ত যাচাইকৃত রুট স্ন্যাপশট থেকে সীমিত অনুসন্ধান চালু আছে।":"বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
+  list.replaceChildren(showEmpty("মূল ডেটা সার্ভার অনুপলব্ধ। উপলভ্য যাচাইকৃত স্ন্যাপশট সীমিত রুটে কাজ করতে পারে; কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
+  renderBoard(boardSelect.value);
+  renderLookup();
+  message.textContent="মূল সময়সূচি সার্ভারে সংযোগ করা যায়নি; সীমিত রুট ডেটা থাকলে সেটি ব্যবহার করা যাবে।";
  }
 }
 form.addEventListener("submit",event=>{
@@ -123,7 +127,7 @@ form.addEventListener("submit",event=>{
  if(!from||!to||!date){message.textContent="শুরু, গন্তব্য ও তারিখ নির্বাচন করুন।";return}
  if(from===to){message.textContent="শুরু ও গন্তব্য স্টেশন আলাদা হতে হবে।";return}
  if(date<localToday){message.textContent="অতীতের তারিখ নির্বাচন করা যাবে না।";return}
- if(!trains.length){message.textContent="প্রকাশিত ডেটা এখনো পাওয়া যায়নি।";return}
+ if(!trains.length&&!window.BRT_RAILO?.getSnapshotInfo()){message.textContent="প্রকাশিত ডেটা এখনো পাওয়া যায়নি।";return}
  message.textContent="";
  const detailed=window.BRT_RAILO?.findRoutes(from,to,date)||[];
  const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
