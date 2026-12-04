@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "Partial verified route snapshot only. Not a complete national timetable and not live data. Route details are dated 29–30 October 2026; source dataset checked 23 October 2026. Station directory expanded from the Railo source archive to 255 station IDs; source labels and verification levels vary. Some station names are English-only. Verify current schedules before travel.",
+  "notice": "Partial verified route snapshot only: 26 full ordered routes and 2 partial route records (813, 815). Not a complete national timetable and not live data. Route details are dated 29–30 October 2026; source dataset checked 23 October 2026. Station directory has 255 Railo station IDs; source labels and verification levels vary. Some station names are English-only. Partial records are excluded from date-specific route search and labelled in station/train lookup. Verify current schedules before travel.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
@@ -95,7 +95,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-710-sylhet-dhaka",
@@ -183,7 +184,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-717-dhaka-sylhet",
@@ -295,7 +297,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-718-sylhet-dhaka",
@@ -407,7 +410,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-719-chattogram-sylhet",
@@ -525,7 +529,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-720-sylhet-chattogram",
@@ -637,7 +642,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-723-chattogram-sylhet",
@@ -719,7 +725,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-724-sylhet-chattogram",
@@ -807,7 +814,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-739-dhaka-sylhet",
@@ -895,7 +903,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-740-sylhet-dhaka",
@@ -983,7 +992,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-773-dhaka-sylhet",
@@ -1065,7 +1075,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-774-sylhet-dhaka",
@@ -1159,7 +1170,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-813-cox-s-bazar-dhaka",
@@ -1193,7 +1205,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "partial"
     },
     {
       "trainId": "train-815-cox-s-bazar-dhaka",
@@ -1227,7 +1240,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "partial"
     },
     {
       "trainId": "train-821-chattogram-cox-s-bazar",
@@ -1309,7 +1323,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-822-cox-s-bazar-chattogram",
@@ -1403,7 +1418,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-823-chattogram-cox-s-bazar",
@@ -1497,7 +1513,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-824-cox-s-bazar-chattogram",
@@ -1573,7 +1590,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-753-dhaka-rajshahi",
@@ -1673,7 +1691,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-754-rajshahi-dhaka",
@@ -1767,7 +1786,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-755-dhaka-rajshahi",
@@ -1921,7 +1941,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-756-rajshahi-dhaka",
@@ -2075,7 +2096,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-759-dhaka-rajshahi",
@@ -2169,7 +2191,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-760-rajshahi-dhaka",
@@ -2257,7 +2280,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-769-dhaka-rajshahi",
@@ -2357,7 +2381,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-770-rajshahi-dhaka",
@@ -2433,7 +2458,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-791-dhaka-chapainawabganj",
@@ -2473,7 +2499,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     },
     {
       "trainId": "train-792-chapainawabganj-dhaka",
@@ -2507,7 +2534,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "completeness": "full"
     }
   ],
   "stations": [

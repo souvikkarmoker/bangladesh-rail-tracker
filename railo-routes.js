@@ -57,6 +57,7 @@
       daysOff:route.weeklyOffDay&&route.weeklyOffDay!=="No"?[route.weeklyOffDay]:[],
       trainType:"সরকারি ই-টিকিট রুট স্ন্যাপশট",
       routeStops:stops.map(stopView),
+      routeCompleteness:route.completeness||"full",
       routeSnapshotDate:route.serviceDate,
       routeSourceUrl:route.sourceUrl,
       routeSourceLabel:"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
@@ -68,6 +69,7 @@
     const day=date?new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}):"";
     const matches=[];
     for(const route of snapshot.routes){
+      if(route.completeness==="partial")continue;
       // A dated snapshot must not be presented as valid for a different journey date.
       if(date && route.serviceDate!==date)continue;
       if(route.weeklyOffDay&&route.weeklyOffDay!=="No"&&route.weeklyOffDay===day)continue;

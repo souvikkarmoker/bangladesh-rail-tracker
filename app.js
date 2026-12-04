@@ -49,6 +49,9 @@ function makeCard(t){
  meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
  const off=document.createElement("small");off.textContent=Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই";
  card.append(h,route,meta,off);
+ if(t.routeCompleteness==="partial"){
+  const partial=document.createElement("small");partial.className="route-source-note";partial.textContent="আংশিক রুট তথ্য — সব মধ্যবর্তী স্টপেজ এই স্ন্যাপশটে নেই; রুট সার্চে ব্যবহার করা হয় না।";card.append(partial);
+ }
  if(Array.isArray(t.routeStops)&&t.routeStops.length){
   const details=document.createElement("details");details.className="verified-route-details";
   const summary=document.createElement("summary");summary.textContent="যাত্রাপথের স্টপেজ ও সময় ("+t.routeStops.length+")";details.append(summary);
