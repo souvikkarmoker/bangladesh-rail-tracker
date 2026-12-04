@@ -107,3 +107,14 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:23px max(5vw,20px);dis
 .lookup-row button{border:0;border-radius:12px;padding:0 20px;background:linear-gradient(135deg,#ffe19a,var(--gold));color:#142333;font-weight:850;cursor:pointer}
 .lookup-results{margin-top:17px}
 @media(max-width:430px){.lookup-card{padding:15px}.lookup-row button{padding:0 14px}}
+
+
+/* TTMS SMS tracking panel */
+.tracking-card{background:linear-gradient(145deg,rgba(19,46,66,.88),rgba(10,29,44,.9));border:1px solid rgba(112,222,213,.24);border-radius:18px;padding:20px;box-shadow:0 16px 42px rgba(0,0,0,.14)}
+.tracking-card>label{display:block;font-weight:750;margin-bottom:9px}
+.tracking-card .hint{line-height:1.8}
+.tracking-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tracking-actions [hidden]{display:none}
+.tracking-actions .refresh-btn{margin:14px 0 0}
+.tracking-card b{color:var(--gold)}
+@media(max-width:430px){.tracking-card{padding:15px}}
