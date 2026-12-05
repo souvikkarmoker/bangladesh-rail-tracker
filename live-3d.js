@@ -264,18 +264,34 @@
     if(!Number.isFinite(lat)||!Number.isFinite(lon))return null;
     return {type:"Feature",geometry:{type:"Point",coordinates:[lon,lat]},properties:{name:tags.name||tags["name:en"]||"Railway station",name_en:tags["name:en"]||"",name_bn:tags["name:bn"]||tags["name:local"]||"",alt_name:tags.alt_name||tags["alt_name:en"]||"",railway:tags.railway||"station"}};
   }
+  function validStationCollection(data){
+    return data?.type==="FeatureCollection"&&Array.isArray(data.features)&&data.features.some(feature=>{
+      const coordinates=feature?.geometry?.coordinates;
+      if(feature?.type!=="Feature"||feature.geometry?.type!=="Point"||!Array.isArray(coordinates)||coordinates.length!==2)return false;
+      const [lon,lat]=coordinates;
+      return Number.isFinite(lon)&&Number.isFinite(lat)&&Math.abs(lon)<=180&&Math.abs(lat)<=90;
+    });
+  }
   async function loadStations(){
-    const cached=(()=>{try{const v=JSON.parse(localStorage.getItem("brt-osm-stations-v2")||"null");return v&&Date.now()-v.savedAt<7*86400000?v.data:null}catch{return null}})();
+    const cached=(()=>{try{const v=JSON.parse(localStorage.getItem("brt-osm-stations-v2")||"null");return v&&Date.now()-v.savedAt<7*86400000&&validStationCollection(v.data)?v.data:null}catch{return null}})();
     try{
       let data=cached;
       if(!data){
         const response=await fetch("/data/osm-railway-stations-2026-11.geojson",{headers:{Accept:"application/geo+json,application/json"}});
         if(!response.ok)throw new Error("OSM station dataset HTTP "+response.status);
         data=await response.json();
-        if(data.type!=="FeatureCollection"||!Array.isArray(data.features)||data.features.length!==444)throw new Error("Invalid OSM station feature collection");
+        if(!validStationCollection(data))throw new Error("Invalid OSM station feature collection");
         try{localStorage.setItem("brt-osm-stations-v2",JSON.stringify({savedAt:Date.now(),data}))}catch{}
       }
-      stationFeatures=data.features||[];stationCount=stationFeatures.length;
+      const features=data.features.filter(feature=>{
+        const coordinates=feature?.geometry?.coordinates;
+        if(feature?.type!=="Feature"||feature.geometry?.type!=="Point"||!Array.isArray(coordinates)||coordinates.length!==2)return false;
+        const [lon,lat]=coordinates;
+        return Number.isFinite(lon)&&Number.isFinite(lat)&&Math.abs(lon)<=180&&Math.abs(lat)<=90;
+      });
+      if(!features.length)throw new Error("OSM station dataset contains no valid point features");
+      data={...data,features};
+      stationFeatures=features;stationCount=features.length;
       addStationLayer(data);updateStationCount();loadRailwayNetwork();applyCurrentSelection();
     }catch(error){
       console.warn("OSM station dataset unavailable:",error);
