@@ -172,7 +172,7 @@ function renderBoard(station){
  if(!station){board.append(showEmpty("একটি স্টেশন নির্বাচন করুন।"));return}
  const detailed=window.BRT_RAILO?.atStation(station)||[];
  const detailedNumbers=new Set(detailed.map(t=>trainNumberKey(publishedTrainNumber(t))).filter(Boolean));
- const direct=trains.filter(t=>(stationName(t.origin)===station||stationName(t.destination)===station)&&!detailedNumbers.has(trainNumberKey(publishedTrainNumber(t))));
+ const direct=trains.filter(t=>(stationName(t.origin)===station||stationName(t.destination)===station||(t.routeStops||[]).some(s=>stationName(s)===station))&&!detailedNumbers.has(trainNumberKey(publishedTrainNumber(t))));
  const known=new Set([...detailed,...direct].map(t=>trainNumberKey(publishedTrainNumber(t))).filter(Boolean));
  const entry=stationPairEntry(station),groups=new Map();
  (entry?.r||[]).forEach(record=>{const key=trainNumberKey(record.n);if(!key||known.has(key))return;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(record)});
@@ -241,7 +241,7 @@ form.addEventListener("submit",event=>{
  const direct=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date)&&!detailedNumbers.has(publishedTrainNumber(t)));
  const matches=[...detailed,...direct];
  const dateText=new Date(date+"T12:00:00").toLocaleDateString("bn-BD");
- renderResults(matches,from+" → "+to+" · "+dateText+" · "+matches.length+"টি ট্রেন (যাচাইকৃত রুট স্ন্যাপশটসহ)");
+ renderResults(matches,from+" → "+to+" · "+dateText+" · "+matches.length+"টি ট্রেন (প্রকাশিত রুট তথ্য; উৎসভেদে যাচাইয়ের অবস্থা আলাদা)");
  document.querySelector("#results").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.querySelector("#swapBtn").addEventListener("click",()=>{const v=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=v});
