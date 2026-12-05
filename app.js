@@ -96,7 +96,7 @@ function renderStationDirectory(){
   const title=document.createElement("strong");title.textContent=item.nameBn;
   const english=document.createElement("small");english.textContent=item.name;
   const source=document.createElement("small");source.textContent=(item.verified?"উৎস-চিহ্নিত":"যাচাই বাকি")+" · "+(item.lastVerified||"তারিখ উল্লেখ নেই");
-  card.append(title,english,source);stationDirectoryList.append(card);
+  card.append(title,english,source);card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",item.nameBn+" স্টেশনটি ম্যাপে দেখুন");card.addEventListener("click",()=>{document.dispatchEvent(new CustomEvent("brt:select-station",{detail:{name:item.nameBn,english:item.name,id:item.id,searchNames:item.searchNames||[]}}));document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});});card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();card.click()}});stationDirectoryList.append(card);
  });
 }
 function showEmpty(text){const p=document.createElement("p");p.className="empty-state";p.textContent=text;return p}
