@@ -55,12 +55,13 @@
       origin:{nameBn:bnName(a,first.stationId),name:enName(a,first.stationId)},
       destination:{nameBn:bnName(b,last.stationId),name:enName(b,last.stationId)},
       daysOff:route.weeklyOffDay&&route.weeklyOffDay!=="No"?[route.weeklyOffDay]:[],
-      trainType:"সরকারি ই-টিকিট রুট স্ন্যাপশট",
+      weeklyOffDay:route.weeklyOffDay||null,
+      trainType:clean(route.trainType)||"সরকারি ই-টিকিট রুট স্ন্যাপশট",
       routeStops:stops.map(stopView),
       routeCompleteness:route.completeness||"full",
-      routeSnapshotDate:route.serviceDate||route.validFrom,
+      routeSnapshotDate:route.checkedOn||route.serviceDate||route.validFrom,
       routeSourceUrl:route.sourceUrl,
-      routeSourceLabel:route.sourceType==="official-ministry-press-release"?"রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা":"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
+      routeSourceLabel:route.sourceType==="official-ministry-press-release"?"রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা":route.sourceType==="third-party-schedule-crosscheck"?"তৃতীয় পক্ষের প্রকাশিত সময়সূচি · অফিসিয়ালভাবে পুনরায় যাচাই করুন":"Bangladesh Railway E-Ticketing Train Details · Railo-তে সংরক্ষিত যাচাইকৃত ট্রান্সক্রিপশন"
     };
   }
   function findRoutes(from,to,date){

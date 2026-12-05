@@ -55,3 +55,16 @@ See `reference/railo-source/IMPORT-NOTES.md` for the field-level audit and sourc
 The active directory now contains 254 physical stations and 254 Bangla display labels. Three labels added/checked in this update are Goaland Ghat (গোয়ালন্দ ঘাট), Netrokona Court (নেত্রকোনা কোর্ট), and Sreenagar (শ্রীনগর). The active JSON stores a source note and check date on each of these entries. Sources include a Rajbari District Administration PDF / Bangladesh Railway Information Book cross-reference for Goaland Ghat, BD Train Info / Mapcarta for Netrokona Court, and Rail.bd / TrainKothay for Sreenagar. These are cross-source display-name checks; they are not represented as an official Bangladesh Railway master station-name list. The source catalogue's verified status remains separate from whether a Bangla display label is available.
 
 The active route snapshot contains 30 records: 28 full ordered records and 2 partial records (813 and 815). Two full Pabna service routes (807 Pabna Godhuli Express and 808 Pabna Provati Express) are sourced to a Railpath Ministry press release and carry an effective date of 2026-11-19. The 26 older E-Ticketing route snapshots remain dated 29–30 October 2026. Do not treat any of these dated records as a current live train position or a guaranteed up-to-date timetable.
+
+
+## Drutojan Express route update (2026-12-05)
+
+Added both directions of Drutojan Express to the searchable route snapshot:
+- 757: Dhaka → Panchagarh, 24 listed stations, scheduled departure 20:45 and arrival 07:10.
+- 758: Panchagarh → Dhaka, 24 listed stations, scheduled departure 07:20 and arrival 18:55.
+- The published timetable pages state no weekly off day.
+- Station-by-station arrival/departure times are transcribed from TrainJatri (page last updated 2026-08-24) and cross-checked against RailMate pages and Rail.bd for train 758 on 2026-12-05.
+- These records are explicitly marked as third-party timetable cross-checks, not official Bangladesh Railway data. The app labels their provenance and does not call them live or officially verified. Confirm travel-critical information with Bangladesh Railway (hotline 131 / official notices).
+- No fare, coach composition, seat availability, GPS position, speed, or live ETA has been invented or added.
+
+Sources: https://www.trainjatri.com/trains/drutojan-express ; https://railmatebd.com/en/trains/757 ; https://railmatebd.com/en/trains/758 ; https://app.rail.bd/trains/drutojan-express-758
