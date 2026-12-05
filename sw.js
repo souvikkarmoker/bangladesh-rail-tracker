@@ -1,4 +1,4 @@
-const CACHE="bd-rail-tracker-v20";
+const CACHE="bd-rail-tracker-v21";
 const FILES=["/","/index.html","/styles.css","/app.js","/live-3d.js","/railo-routes.js","/route-details.css","/data/verified-routes.json","/data/station-train-index.json","/manifest.webmanifest","/icons/icon.svg","/robots.txt","/sitemap.xml"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("bd-rail-tracker-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
