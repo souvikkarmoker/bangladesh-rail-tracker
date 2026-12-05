@@ -7,7 +7,7 @@
   "display": "standalone",
   "background_color": "#081522",
   "theme_color": "#0b1b2b",
-  "description": "বাংলাদেশের প্রকাশিত ট্রেনের সময়সূচি ও রেলওয়ে সেবার তথ্য",
+  "description": "বাংলাদেশের ট্রেনের সময়সূচি, কমিউনিটি GPS ট্র্যাকিং, স্টেশন তথ্য ও যাত্রী রিভিউ — SMS ছাড়াই এক অ্যাপে।",
   "icons": [
     {
       "src": "/icons/icon.svg",

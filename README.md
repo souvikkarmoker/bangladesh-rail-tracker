@@ -8,7 +8,7 @@ A Bengali-first, mobile-friendly railway information website and installable And
 - Dataset information and attribution: https://app.rail.bd/open-data
 - The dataset publisher says the schedule data is derived from Bangladesh Railway's published timetable and is cached hourly. It is **not a direct Bangladesh Railway API**.
 - This endpoint does not provide intermediate stops, departure/arrival times, seat availability or live GPS position. The app does not invent or display those fields.
-- SMS tracking has been removed from the app interface at the project owner's request.
+- SMS tracking is not required by the app interface. Passengers can use browser GPS with explicit consent; where no community report exists, no live position is fabricated.
 - Community GPS is available as an opt-in passenger report: a person must confirm they are currently riding the selected train and explicitly consent before the browser requests/shares location. Reports are labelled community/unverified, expire after 24 hours, and are limited to one report per IP hash per minute. This is not official Railway GPS and can be inaccurate or spoofed.
 - Community API: https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev (Cloudflare Worker + D1). GET /health, GET /api/latest?train=TRAIN_KEY, POST /api/report.
 - Official verification and ticketing: https://railway.gov.bd/ and https://eticket.railway.gov.bd/
@@ -17,7 +17,7 @@ If the public dataset is unavailable, the app shows an error/empty state. It nev
 
 ## Website and Android
 
-The same responsive site is installable on Android as a PWA using the browser's **Install app / Add to Home screen** action. Static app files are cached for offline launch; live timetable requests require an internet connection. This repository does not yet contain a native APK or Play Store package.
+The same responsive website is an installable Android Progressive Web App (PWA). Use the in-app Install app button when offered, or the browser menu's Install app / Add to Home screen action. On iPhone use Share → Add to Home Screen. Static app files are cached for offline launch; live timetable, GPS and review requests require internet. This repository does not contain a native APK or Play Store package.
 
 ## Run locally
 
@@ -68,3 +68,12 @@ Added both directions of Drutojan Express to the searchable route snapshot:
 - No fare, coach composition, seat availability, GPS position, speed, or live ETA has been invented or added.
 
 Sources: https://www.trainjatri.com/trains/drutojan-express ; https://railmatebd.com/en/trains/757 ; https://railmatebd.com/en/trains/758 ; https://app.rail.bd/trains/drutojan-express-758
+
+
+## Passenger reviews (December 2026)
+
+- Passengers can submit a 1–5 star rating and an optional train/route label with a text review; no phone number, email, account, or SMS is required.
+- Reviews are stored in the existing Cloudflare D1 database and remain pending until manually moderated. Only approved reviews are returned by GET /api/reviews and shown publicly.
+- POST /api/reviews validates ratings and text length, rejects phone numbers/email addresses/URLs, and rate-limits submissions by a hashed network identifier. The app renders review text with textContent (not HTML).
+- No review is presented as verified ticket purchase or verified passenger identity. The interface labels them community reviews.
+- The same PWA provides schedule search, train lookup, station directory/board, community GPS sharing, 3D map, official ticketing links, and passenger reviews in one place.

@@ -271,3 +271,68 @@ gpsConsent?.addEventListener("change",()=>{if(!gpsConsent.checked&&gpsWatchId!==
 fillGpsTrains();
 refreshGpsLatest();
 setInterval(refreshGpsLatest,30000);
+
+/* Passenger reviews — SMS-free, moderated, privacy-minimal */
+const REVIEW_API=GPS_API;
+const reviewForm=document.querySelector("#reviewForm");
+const reviewStatus=document.querySelector("#reviewStatus");
+const reviewList=document.querySelector("#reviewList");
+function renderPublicReviews(data){
+ if(!reviewList)return;
+ reviewList.replaceChildren();
+ const reviews=Array.isArray(data.reviews)?data.reviews:[];
+ const average=document.querySelector("#reviewAverage"),stars=document.querySelector("#reviewStars"),count=document.querySelector("#reviewCount");
+ if(average)average.textContent=data.average_rating==null?"—":Number(data.average_rating).toFixed(1);
+ if(stars)stars.textContent=data.average_rating==null?"☆☆☆☆☆":"★".repeat(Math.round(Number(data.average_rating)))+"☆".repeat(5-Math.round(Number(data.average_rating)));
+ if(count)count.textContent=(data.review_count||0)+"টি প্রকাশিত রিভিউ";
+ if(!reviews.length){reviewList.append(showEmpty("এখনো কোনো অনুমোদিত রিভিউ প্রকাশিত হয়নি। আপনার অভিজ্ঞতা জমা দিতে পারেন।"));return}
+ reviews.forEach(item=>{
+  const card=document.createElement("article");card.className="review-item";
+  const top=document.createElement("div");top.className="review-item-top";
+  const rating=document.createElement("strong");rating.className="review-rating";rating.textContent="★".repeat(Math.max(0,Math.min(5,Number(item.rating)||0)))+"☆".repeat(5-Math.max(0,Math.min(5,Number(item.rating)||0)));
+  const date=document.createElement("small");date.textContent=new Date(item.created_at).toLocaleDateString("bn-BD");
+  top.append(rating,date);
+  const text=document.createElement("p");text.textContent=item.review_text;
+  card.append(top);
+  if(item.train_label||item.journey_route){const meta=document.createElement("small");meta.className="review-meta";meta.textContent=[item.train_label,item.journey_route].filter(Boolean).join(" · ");card.append(meta)}
+  card.append(text);reviewList.append(card);
+ });
+}
+async function loadPublicReviews(){
+ if(!reviewList)return;
+ try{const response=await fetch(REVIEW_API+"/api/reviews",{headers:{Accept:"application/json"},cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"রিভিউ লোড হয়নি");renderPublicReviews(data)}
+ catch{reviewList.replaceChildren(showEmpty("রিভিউ সার্ভারে সংযোগ করা যাচ্ছে না। পরে আবার চেষ্টা করুন।"))}
+}
+reviewForm?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const rating=reviewForm.querySelector('input[name="reviewRating"]:checked')?.value;
+ const text=document.querySelector("#reviewText").value.trim();
+ if(!rating){reviewStatus.textContent="১ থেকে ৫ স্টারের মধ্যে রেটিং নির্বাচন করুন।";return}
+ if(text.length<15||text.length>800){reviewStatus.textContent="রিভিউ ১৫ থেকে ৮০০ অক্ষরের মধ্যে লিখুন।";return}
+ const button=document.querySelector("#reviewSubmit");button.disabled=true;reviewStatus.textContent="রিভিউ জমা হচ্ছে…";
+ try{
+  const response=await fetch(REVIEW_API+"/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rating:Number(rating),review_text:text,train_label:document.querySelector("#reviewTrain").value.trim(),journey_route:document.querySelector("#reviewRoute").value.trim()})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"রিভিউ জমা দেওয়া যায়নি");
+  reviewForm.reset();reviewStatus.textContent="ধন্যবাদ! রিভিউ জমা হয়েছে। যাচাইয়ের পর প্রকাশ করা হবে।";
+ }catch(error){reviewStatus.textContent=error.message||"রিভিউ জমা দেওয়া যায়নি।"}
+ finally{button.disabled=false}
+});
+loadPublicReviews();
+
+/* Installable PWA: same website can be added to Android home screen */
+let pendingInstallPrompt=null;
+const installAppBtn=document.querySelector("#installAppBtn");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();pendingInstallPrompt=event;
+ if(installAppBtn)installAppBtn.hidden=false;
+});
+installAppBtn?.addEventListener("click",async()=>{
+ if(!pendingInstallPrompt){
+  alert("Android Chrome: ⋮ মেনু → Add to Home screen / Install app নির্বাচন করুন। iPhone: Share → Add to Home Screen।");
+  return;
+ }
+ pendingInstallPrompt.prompt();
+ await pendingInstallPrompt.userChoice;
+ pendingInstallPrompt=null;installAppBtn.hidden=true;
+});
+window.addEventListener("appinstalled",()=>{if(installAppBtn)installAppBtn.hidden=true});
