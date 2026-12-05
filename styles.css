@@ -226,3 +226,5 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
  .live3d-panel.is-fullscreen .live3d-journey-card{padding-left:15px;padding-right:15px}
  .live3d-panel.is-fullscreen .live3d-journey-top strong{font-size:19px}
 }
+
+.live3d-panel.is-fullscreen #brt3dExpand[hidden],.live3d-panel.is-fullscreen #brt3dExit[hidden]{display:none!important}
