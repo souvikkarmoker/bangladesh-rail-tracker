@@ -44,6 +44,8 @@ jobs:
           node --check railo-routes.js
       - name: Validate imported railway data and provenance
         run: node scripts/validate-data.mjs
+      - name: Validate station train index
+        run: node scripts/validate-station-train-index.mjs
 
   notify:
     name: Email workflow result
