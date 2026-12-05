@@ -236,7 +236,7 @@ function fillGpsTrains(){
  catalog.forEach(t=>{
   const key=gpsKey(t); if(!key)return;
   const option=new Option(trainName(t)+" · "+stationName(t.origin)+" → "+stationName(t.destination),key);
-  option.dataset.label=trainName(t);gpsTrainSelect.append(option);
+  option.dataset.label=trainName(t);option.dataset.origin=stationName(t.origin);option.dataset.destination=stationName(t.destination);option.dataset.routeStops=JSON.stringify(Array.isArray(t.routeStops)?t.routeStops:[]);gpsTrainSelect.append(option);
  });
  if([...gpsTrainSelect.options].some(o=>o.value===previous))gpsTrainSelect.value=previous;
 }
