@@ -223,17 +223,10 @@
   }
   async function loadStations(){
     const cached=(()=>{try{const v=JSON.parse(localStorage.getItem("brt-osm-stations")||"null");return v&&Date.now()-v.savedAt<86400000?v.data:null}catch{return null}})();
-    if(cached){stationFeatures=cached.features;stationCount=cached.features.length;addStationLayer(cached);updateStationCount();applyCurrentSelection();return}
-    try{
-      const query='[out:json][timeout:25];(node["railway"~"station|halt"]('+BOUNDS+'););out body;';
-      const response=await fetch(OVERPASS,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query),signal:AbortSignal.timeout(30000)});
-      if(!response.ok)throw new Error("OSM "+response.status);
-      const data=await response.json();
-      const features=(data.elements||[]).map(stationFeature).filter(Boolean);
-      if(!features.length)throw new Error("No station features");
-      const geojson={type:"FeatureCollection",features};stationFeatures=features;stationCount=features.length;addStationLayer(geojson);updateStationCount();applyCurrentSelection();
-      try{localStorage.setItem("brt-osm-stations",JSON.stringify({savedAt:Date.now(),data:geojson}))}catch{}
-    }catch(e){const label=$("#brt3dStationCount");if(label)label.textContent="স্টেশন তালিকা লোড হয়নি · সার্চে অবস্থান খোঁজা যাবে";const sub=$("#brt3dMapSubtitle");if(sub)sub.textContent="স্টেশন সার্চ করলে OpenStreetMap থেকে অবস্থান খোঁজা হবে"}
+    if(cached){stationFeatures=cached.features||[];stationCount=stationFeatures.length;addStationLayer(cached);updateStationCount();applyCurrentSelection();return}
+    const label=$("#brt3dStationCount"),sub=$("#brt3dMapSubtitle");
+    if(label)label.textContent="স্টেশন সার্চে অবস্থান খোঁজা হবে";
+    if(sub)sub.textContent="স্টেশন নির্বাচন করলে OpenStreetMap থেকে অবস্থান খোঁজা হবে";
   }
   function applyCurrentSelection(){
     if(lastSelectedTrain){showTrainRoute(lastSelectedTrain);return}
