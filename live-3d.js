@@ -104,6 +104,7 @@
     if(!map.getLayer("brt-selection-point"))map.addLayer({id:"brt-selection-point",type:"circle",source:"brt-selection",paint:{"circle-radius":7,"circle-color":"#f5bd42","circle-stroke-color":"#fff","circle-stroke-width":2.5}});
     if(!map.getLayer("brt-selection-label"))map.addLayer({id:"brt-selection-label",type:"symbol",source:"brt-selection",layout:{"text-field":["coalesce",["get","name_bn"],["get","name"],"Selected"],"text-size":12,"text-offset":[0,1.7],"text-anchor":"top","text-allow-overlap":true},paint:{"text-color":"#fff","text-halo-color":"#17394b","text-halo-width":2}});
   }
+  function focusMap(){const node=$("#brt3dMap");if(node){node.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>map?.resize(),220)}}
   function showSelection(features,label){
     if(!mapReady)return;
     ensureSelectionLayer();
@@ -114,11 +115,11 @@
     if(subtitle)subtitle.textContent=valid.length?valid.length+"টি নির্বাচিত স্টেশন ম্যাপে দেখানো হচ্ছে":"নির্বাচিত স্থানের অবস্থান পাওয়া যায়নি";
     if(valid.length===1){
       const [lon,lat]=valid[0].geometry.coordinates,p=valid[0].properties||{};
-      map.flyTo({center:[lon,lat],zoom:Math.max(12,map.getZoom()),pitch:58,bearing:-12,duration:900});
+      focusMap();map.flyTo({center:[lon,lat],zoom:13,pitch:0,bearing:0,padding:{top:90,bottom:90,left:70,right:70},duration:850});
       new maplibregl.Popup({offset:14,closeButton:false}).setLngLat([lon,lat]).setHTML("<strong>"+esc(p.name_bn||p.name||label)+"</strong><br><small>স্টেশন অবস্থান · OpenStreetMap</small>").addTo(map);
     }else if(valid.length>1){
       const bounds=new maplibregl.LngLatBounds();valid.forEach(f=>bounds.extend(f.geometry.coordinates));
-      map.fitBounds(bounds,{padding:70,maxZoom:11,duration:1000,pitch:48});
+      focusMap();map.fitBounds(bounds,{padding:{top:100,bottom:100,left:90,right:90},maxZoom:10,duration:850});
     }
   }
   async function geocodeStation(name,requestId){
@@ -158,7 +159,7 @@
   }
   function showTrainRoute(train){
     if(!mapReady||!train)return;
-    const names=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false).map(s=>s.nameBn||s.name).filter(Boolean);
+    const names=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false).map(s=>s.nameBn||s.name||s.stationNameBn||s.stationName||s.stationId).filter(Boolean);
     if(!names.length)names.push(train.origin,train.destination);
     const features=[...new Map(names.map(name=>matchStation(name)).filter(Boolean).map(f=>[f.properties.name+"|"+f.geometry.coordinates.join(","),f])).values()];
     if(features.length){showSelection(features,train.label+" · রুট স্টেশন");setStatus("নির্বাচিত ট্রেনের পরিচিত স্টেশনগুলো ম্যাপে হাইলাইট করা হয়েছে · এটি GPS অবস্থান নয়")}
@@ -224,7 +225,7 @@
       el.innerHTML='<svg viewBox="0 0 160 76" role="img" aria-hidden="true"><path d="M7 51 95 5 153 28 64 73Z" fill="#c8d8dd"/><path d="M7 51 64 73 64 76 7 55Z" fill="#31566b"/><path d="M64 73 153 28 153 33 64 76Z" fill="#17394b"/><path d="M15 49 48 31 64 38 31 56Z" fill="#f7f8f5"/><path d="M51 30 83 13 99 20 67 37Z" fill="#f7f8f5"/><path d="M86 12 116 8 142 19 110 35Z" fill="#f7f8f5"/><path d="M20 47 31 41 40 45 29 51Z" fill="#4a8395"/><path d="M36 38 47 32 56 36 45 42Z" fill="#4a8395"/><path d="M57 27 69 21 78 25 66 32Z" fill="#4a8395"/><path d="M74 18 86 12 95 16 83 23Z" fill="#4a8395"/><path d="M100 17 112 12 121 16 109 23Z" fill="#4a8395"/><path d="M119 24 131 18 140 22 128 29Z" fill="#4a8395"/><path d="M13 52 64 71 148 29" fill="none" stroke="#d94c3d" stroke-width="3"/><path d="M28 57 40 62 40 66 28 61ZM70 56 82 61 82 65 70 60ZM112 36 124 41 124 45 112 40Z" fill="#142b39"/></svg>';
       const popup=new maplibregl.Popup({offset:24,closeButton:false}).setHTML("<strong>"+esc(r.train_label||train.label)+"</strong><br><span>"+(stale?"পুরোনো কমিউনিটি রিপোর্ট":"সর্বশেষ কমিউনিটি GPS")+"</span><br><small>"+esc(age)+"</small>");
       if(!marker)marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([lon,lat]).setPopup(popup).addTo(map);else marker.setLngLat([lon,lat]).setPopup(popup);
-      map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),11),pitch:58,bearing:-12,duration:1100});
+      focusMap();map.flyTo({center:[lon,lat],zoom:13,pitch:0,bearing:0,padding:{top:90,bottom:90,left:70,right:70},duration:900});
       $("#brt3dUpdated").textContent=(stale?"পুরোনো রিপোর্ট · ":"রিপোর্ট সময় · ")+age+" · accuracy "+Math.round(Number(r.accuracy_m)||0)+"m";
       $("#brt3dSpeed").textContent="—";
       setStatus(stale?"রিপোর্টটি পুরোনো — অবস্থান বর্তমান নাও হতে পারে":"বাস্তব কমিউনিটি GPS পাওয়া গেছে · অফিসিয়াল রেলওয়ে GPS নয়",!stale);
@@ -241,6 +242,7 @@
     $("#brt3dRefresh")?.addEventListener("click",()=>{loadStations();refresh()});
     $("#gpsTrainSelect")?.addEventListener("change",()=>{const selected=getSelected();if(selected)showTrainRoute(selected);else showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");setTimeout(refresh,100)});
     ["#fromStation","#toStation","#boardStation"].forEach(selector=>$(selector)?.addEventListener("change",event=>selectStationOnMap(event.target.value)));
+    document.addEventListener("brt:select-station",event=>{const d=event.detail||{};selectStationOnMap(d.name||d.english||"")});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     window.addEventListener("hashchange",()=>{if(location.hash!=="#live-map"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     setInterval(()=>{if($("#gpsTrainSelect")?.value)refresh()},30000);
