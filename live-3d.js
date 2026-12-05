@@ -8,7 +8,7 @@
   const $=s=>document.querySelector(s);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function buildPanel(){
-    const host=$("#live-tracking .tracking-card");
+    const host=$(".hero");
     if(!host||$("#brt3dPanel"))return;
     const panel=document.createElement("section");
     panel.className="live3d-panel";panel.id="brt3dPanel";panel.setAttribute("aria-label","লাইভ ট্রেন ও স্টেশন ম্যাপ");
@@ -243,6 +243,7 @@
     $("#gpsTrainSelect")?.addEventListener("change",()=>{const selected=getSelected();if(selected)showTrainRoute(selected);else showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");setTimeout(refresh,100)});
     ["#fromStation","#toStation","#boardStation"].forEach(selector=>$(selector)?.addEventListener("change",event=>selectStationOnMap(event.target.value)));
     document.addEventListener("brt:select-station",event=>{const d=event.detail||{};selectStationOnMap(d.name||d.english||"")});
+    document.addEventListener("brt:select-train",event=>{const d=event.detail||{};showTrainRoute({label:d.label||"নির্বাচিত ট্রেন",origin:d.origin||"",destination:d.destination||"",routeStops:d.routeStops||[]});focusMap();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     window.addEventListener("hashchange",()=>{if(location.hash!=="#live-map"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     setInterval(()=>{if($("#gpsTrainSelect")?.value)refresh()},30000);
