@@ -79,7 +79,7 @@ function renderLookup(){
  const matches=[...supplemental.filter(t=>!publishedTrainNumber(t)||!seen.has(publishedTrainNumber(t))),...primary].slice(0,30);
  if(!matches.length){lookupResults.append(showEmpty("এই নামে বা নম্বরে কোনো ট্রেন পাওয়া যায়নি।"));return}
  const summary=document.createElement("p");summary.className="result-summary";summary.textContent="মিল পাওয়া গেছে: "+matches.length+(matches.length===30?"টির বেশি হতে পারে":"টি");lookupResults.append(summary);
- matches.forEach(t=>lookupResults.append(makeCard(t)));
+ matches.forEach(t=>{const card=makeCard(t);card.addEventListener("click",()=>{const label=trainName(t);const origin=stationName(t.origin);const destination=stationName(t.destination);document.dispatchEvent(new CustomEvent("brt:select-train",{detail:{label,origin,destination,routeStops:t.routeStops||t.stops||[]}}));document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});});lookupResults.append(card)});
 }
 function renderStationDirectory(){
  if(!stationDirectoryList)return;
