@@ -112,6 +112,17 @@ function makeCard(t){
  }
  return card;
 }
+function connectTrainCardToMap(card,t){
+ const select=()=>{
+  const label=trainName(t),origin=stationName(t.origin),destination=stationName(t.destination);
+  document.dispatchEvent(new CustomEvent("brt:select-train",{detail:{label,origin,destination,routeStops:t.routeStops||t.stops||[]}}));
+  document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});
+ };
+ card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",trainName(t)+" · রুট ম্যাপে দেখুন");
+ card.addEventListener("click",select);
+ card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();select()}});
+ return card;
+}
 function renderLookup(){
  const query=clean(trainQuery.value).toLocaleLowerCase("bn");
  lookupResults.replaceChildren();
@@ -126,7 +137,7 @@ function renderLookup(){
  const matches=[...supplemental.filter(t=>!publishedTrainNumber(t)||!seen.has(publishedTrainNumber(t))),...primary].slice(0,30);
  if(!matches.length){lookupResults.append(showEmpty("এই নামে বা নম্বরে কোনো ট্রেন পাওয়া যায়নি।"));return}
  const summary=document.createElement("p");summary.className="result-summary";summary.textContent="মিল পাওয়া গেছে: "+matches.length+(matches.length===30?"টির বেশি হতে পারে":"টি");lookupResults.append(summary);
- matches.forEach(t=>{const card=makeCard(t);card.addEventListener("click",()=>{const label=trainName(t);const origin=stationName(t.origin);const destination=stationName(t.destination);document.dispatchEvent(new CustomEvent("brt:select-train",{detail:{label,origin,destination,routeStops:t.routeStops||t.stops||[]}}));document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});});lookupResults.append(card)});
+ matches.forEach(t=>lookupResults.append(connectTrainCardToMap(makeCard(t),t)));
 }
 function renderStationDirectory(){
  if(!stationDirectoryList)return;
@@ -152,7 +163,7 @@ function showEmpty(text){const p=document.createElement("p");p.className="empty-
 function renderResults(items,summary){
  list.replaceChildren();document.querySelector("#resultSummary").textContent=summary;
  if(!items.length){list.append(showEmpty("এই রুটে প্রকাশিত ডেটায় কোনো সরাসরি ট্রেন পাওয়া যায়নি।"));return}
- items.forEach(t=>list.append(makeCard(t)));
+ items.forEach(t=>list.append(connectTrainCardToMap(makeCard(t),t)));
 }
 let stationTrainIndex=null;
 const stationTrainIndexReady=fetch("/data/station-train-index.json",{headers:{Accept:"application/json"}})
@@ -184,7 +195,7 @@ function renderBoard(station){
  (entry?.r||[]).forEach(record=>{const key=trainNumberKey(record.n);if(!key||known.has(key))return;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(record)});
  const pairGroups=[...groups.values()],matches=[...detailed,...direct],total=matches.length+pairGroups.length;
  const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · "+total+"টি ট্রেনের তথ্য পাওয়া গেছে (তারিখযুক্ত প্রকাশিত রেকর্ড; লাইভ বোর্ড নয়)";board.append(heading);
- if(matches.length){const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeCard(t)));board.append(grid)}
+ if(matches.length){const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(connectTrainCardToMap(makeCard(t),t)));board.append(grid)}
  if(pairGroups.length){
   const note=document.createElement("p");note.className="station-data-notice";note.textContent="নিচের তথ্যগুলো Gojatra-র প্রকাশিত দুই-স্টেশনের সময়সূচি রেকর্ড। এগুলো পূর্ণাঙ্গ রুট বা বাংলাদেশ রেলওয়ের লাইভ/সরকারি স্টেশন বোর্ড নয়। যাত্রার আগে অফিসিয়াল সময়সূচি যাচাই করুন।";board.append(note);
   const grid=document.createElement("div");grid.className="station-pair-list";pairGroups.forEach(group=>grid.append(makeStationPairCard(group,station)));board.append(grid);
