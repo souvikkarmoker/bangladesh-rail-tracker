@@ -48,7 +48,7 @@ function makeCard(t){
  if(clean(t.trainType))parts.push("ধরন: "+t.trainType);
  if(Array.isArray(t.classes)&&t.classes.length)parts.push("ক্লাস: "+t.classes.join(", "));
  meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
- const off=document.createElement("small");off.textContent=Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই";
+ const off=document.createElement("small");off.textContent=t.weeklyOffDay==="No"?"সাপ্তাহিক বন্ধ: নেই":(Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই");
  card.append(h,route,meta,off);
  if(t.routeCompleteness==="partial"){
   const partial=document.createElement("small");partial.className="route-source-note";partial.textContent="আংশিক রুট তথ্য — সব মধ্যবর্তী স্টপেজ এই স্ন্যাপশটে নেই; রুট সার্চে ব্যবহার করা হয় না।";card.append(partial);
@@ -59,7 +59,7 @@ function makeCard(t){
   const stops=document.createElement("ol");stops.className="verified-stop-list";
   t.routeStops.forEach(stop=>{const li=document.createElement("li");const timing=[stop.arrival?"আগমন "+stop.arrival:"",stop.departure?"ছাড়ে "+stop.departure:""].filter(Boolean).join(" · ");li.textContent=stop.nameBn+(stop.haltVerified?"":" · পাস-থ্রু")+(timing?" · "+timing:"");stops.append(li)});
   details.append(stops);card.append(details);
-  const source=document.createElement("small");source.className="route-source-note";source.textContent=(t.routeSourceLabel==="রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা"?"সরকারি ঘোষণায় কার্যকর: ":"তারিখভিত্তিক স্ন্যাপশট: ")+(t.routeSnapshotDate||"তারিখ অজানা")+(t.routeSourceLabel==="রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা"?" · মধ্যবর্তী সময় প্রকাশিত নয় · লাইভ নয়":" · লাইভ নয়");
+  const source=document.createElement("small");source.className="route-source-note";source.textContent=t.routeSourceLabel==="রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা"?"সরকারি ঘোষণায় কার্যকর: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · মধ্যবর্তী সময় প্রকাশিত নয় · লাইভ নয়":(t.routeSourceLabel||"তারিখভিত্তিক রুট স্ন্যাপশট")+" · তথ্য যাচাই: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · লাইভ নয়";
   const link=document.createElement("a");link.href=t.routeSourceUrl;link.target="_blank";link.rel="noopener";link.textContent=t.routeSourceLabel||"সরকারি রুট যাচাই";link.className="route-source-link";
   card.append(source,link);
  }
