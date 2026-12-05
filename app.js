@@ -171,7 +171,7 @@ document.querySelector("#lookupBtn").addEventListener("click",renderLookup);
 trainQuery.addEventListener("input",renderLookup);
 trainQuery.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();renderLookup()}});
 document.querySelector("#year").textContent=new Date().getFullYear();
-document.querySelector("#langBtn").addEventListener("click",()=>{message.textContent="English interface is coming soon."});
+// Removed obsolete #langBtn handler: the interface now uses #themeBtn.
 document.querySelector("#refreshBtn")?.addEventListener("click",loadSchedules);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).finally(loadSchedules);
