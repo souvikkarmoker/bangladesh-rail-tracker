@@ -113,7 +113,7 @@ function renderStationDirectory(){
  const matches=all.filter(item=>[item.nameBn,item.name,item.id,...(item.searchNames||[])].some(value=>clean(value).toLocaleLowerCase("bn").includes(query)));
  stationDirectoryList.replaceChildren();
  const banglaCount=all.filter(item=>item.nameBn&&item.nameBn!==item.name).length;
- stationDirectorySummary.textContent="মোট "+all.length+"টি স্টেশন · "+banglaCount+"টির বাংলা নাম আছে · "+(all.length-banglaCount)+"টির ক্ষেত্রে ইংরেজি নাম দেখানো হচ্ছে · দেখাচ্ছে "+Math.min(matches.length,120)+"টি";
+ stationDirectorySummary.textContent="মোট "+all.length+"টি স্টেশন/হল্ট · "+banglaCount+"টির বাংলা নাম আছে · "+(all.length-banglaCount)+"টির ক্ষেত্রে ইংরেজি নাম দেখানো হচ্ছে · OSM ম্যাপ-প্রার্থী: "+osmStationFeatures.length+"টি · দেখাচ্ছে "+Math.min(matches.length,120)+"টি";
  if(!all.length){stationDirectoryList.append(showEmpty("স্টেশন ডেটা পাওয়া যায়নি।"));return}
  if(!matches.length){stationDirectoryList.append(showEmpty("এই নামে কোনো স্টেশন পাওয়া যায়নি।"));return}
  matches.slice(0,120).forEach(item=>{
