@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "dataset": "Bangladesh OSM Railway Infrastructure",
+  "datasetVersion": "GISGeeks v1.0.0",
+  "sourceUrl": "https://gisgeeks.com/datasets/bangladesh-osm-railways",
+  "sourceExtract": "Geofabrik Bangladesh extract 2026-11-03T21:24:23Z",
+  "downloadedOn": "2026-12-05",
+  "archiveSha256": "a0cbf69ec18b2af415ee9bb97cd67a29fd25624e83ace4dcdd281ccf2980af10",
+  "licence": "ODbL-1.0",
+  "attribution": "Bangladesh Railways (OpenStreetMap, ODbL) v1.0.0 by GISGeeks. © OpenStreetMap contributors. Contains information from OpenStreetMap under ODbL 1.0. Processed by GISGeeks (gisgeeks.com).",
+  "counts": {
+    "stationsAndHalts": 444,
+    "allRailwayLineFeatures": 3176,
+    "operatingRailwayInfrastructureFeatures": 2875,
+    "inactiveRailwayFeatures": 193,
+    "otherRailwayFeatures": 108
+  },
+  "stationFile": "/data/osm-railway-stations-2026-11.geojson",
+  "railwayLineFiles": [
+    "/data/osm-railway-lines/part-01.geojson",
+    "/data/osm-railway-lines/part-02.geojson",
+    "/data/osm-railway-lines/part-03.geojson",
+    "/data/osm-railway-lines/part-04.geojson",
+    "/data/osm-railway-lines/part-05.geojson",
+    "/data/osm-railway-lines/part-06.geojson",
+    "/data/osm-railway-lines/part-07.geojson",
+    "/data/osm-railway-lines/part-08.geojson",
+    "/data/osm-railway-lines/part-09.geojson",
+    "/data/osm-railway-lines/part-10.geojson"
+  ],
+  "lineChunkCounts": [
+    300,
+    300,
+    300,
+    300,
+    300,
+    300,
+    300,
+    300,
+    300,
+    175
+  ],
+  "inclusionPolicy": "Only OSM features classified by GISGeeks as railway_group=operating are included in the map overlay. This is mapped infrastructure, not an official passenger route or proof of current service. Station locations are candidate mapped points, not official platform/entrance survey coordinates.",
+  "excluded": {
+    "inactive": 193,
+    "other": 108
+  },
+  "stationAttributes": {
+    "banglaNameCount": 77,
+    "englishNameCount": 309,
+    "osmIdUnique": true
+  },
+  "verification": {
+    "archiveChecksumVerified": true,
+    "zipIntegrityVerified": true,
+    "featureCountsVerified": true,
+    "geometryTypeVerified": true,
+    "officialRailwayValidation": false
+  },
+  "mapLayerName": "OpenStreetMap mapped railway infrastructure",
+  "sourceAttributionUrl": "https://www.openstreetmap.org/copyright"
+}
