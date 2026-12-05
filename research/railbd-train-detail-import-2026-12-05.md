@@ -9,6 +9,7 @@ Collected 40 individual train-detail pages from the independent rail.bd train di
 - 40 route records were extracted.
 - 38 records have a positive numeric train number; 2 pages do not publish a usable positive number.
 - 588 station-stop rows were extracted.
+- Published weekly off-days were extracted for all 40 pages: 20 pages say no weekly off-day; 20 specify a weekly off-day.
 - 34 records contain 3 or more listed stops and are marked `secondary-detailed`.
 - 6 records contain 1–2 listed stops and remain `partial`.
 - Source checked date: 2026-12-05.
@@ -16,7 +17,7 @@ Collected 40 individual train-detail pages from the independent rail.bd train di
 ## Repository data
 
 - `data/railbd-train-details-candidates.json`
-- Each record retains train name, published number where available, ordered stops, Bangla/English names where shown, station code, arrival/departure times, source URL, checked date, source type and completeness.
+- Each record retains train name, published number where available, weekly off-day, ordered stops, Bangla/English names where shown, station code, arrival/departure times, source URL, checked date, source type and completeness.
 - These records are candidate secondary timetable details; `officiallyVerified=false` and `scheduleVerified=false` are explicit.
 
 ## Application behavior
@@ -28,7 +29,7 @@ Collected 40 individual train-detail pages from the independent rail.bd train di
 - Partial records remain visible as partial and are excluded from intermediate-station route matching.
 - Station board search can include stations listed in these candidate routes.
 - The source link and independent-verification warning appear on route cards.
-- Missing intermediate times, station names and train numbers remain missing; they are not inferred.
+- Missing intermediate times, station names and train numbers remain missing; they are not inferred. A route with an unknown weekly off-day is not assumed to run on every day.
 
 ## Important limits
 
