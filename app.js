@@ -16,6 +16,31 @@ const stationDirectoryList=document.querySelector("#stationDirectoryList");
 const stationDirectorySummary=document.querySelector("#stationDirectorySummary");
 let trains=[];
 let generatedAt=null;
+let osmStationFeatures=[];
+let osmStationDirectory=[];
+const osmStationsReady=Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).then(async()=>{
+ const response=await fetch("/data/osm-railway-stations-2026-11.geojson",{headers:{Accept:"application/geo+json,application/json"}});
+ if(!response.ok)throw new Error("OSM station dataset HTTP "+response.status);
+ const data=await response.json();
+ if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw new Error("Invalid OSM station dataset");
+ osmStationFeatures=data.features;
+ window.BRT_OSM_STATIONS=osmStationFeatures;
+ osmStationDirectory=osmStationFeatures.map(feature=>{
+  const p=feature.properties||{};
+  const names=[p.name_bn,p.name,p.name_en].filter(Boolean).map(String);
+  const name=String(p.name_en||p.name||p.name_bn||"").trim();
+  const nameBn=String(p.name_bn||p.name||p.name_en||"").trim();
+  return {id:"osm-"+String(p.osm_id||feature.id||""),name,nameBn,searchNames:[...new Set(names)],verified:false,source:"OpenStreetMap",lastVerified:"OSM snapshot 2026-11-03"};
+ }).filter(item=>item.name||item.nameBn);
+ return osmStationFeatures;
+}).catch(error=>{console.warn("OSM station dataset unavailable:",error);return []});
+function stationDirectoryItems(){
+ const base=window.BRT_RAILO?.stationDirectory?.()||[];
+ const norm=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("bn").replace(/[ঃ,.;:()\\[\\]{}'"]/g," ").replace(/[–—-]/g," ").replace(/\\s+/g," ").trim();
+ const seen=new Set(base.flatMap(item=>[item.nameBn,item.name,...(item.searchNames||[])]).map(norm).filter(Boolean));
+ const extra=osmStationDirectory.filter(item=>![item.nameBn,item.name,...item.searchNames].map(norm).filter(Boolean).some(value=>seen.has(value)));
+ return [...base,...extra];
+}
 const today=new Date();
 const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 dateInput.min=localToday;
@@ -27,7 +52,7 @@ function publishedTrainNumber(t){const value=clean(t.trainNumber);return /^[0-9]
 function uniqueStations(data){
  const map=new Map();
  data.forEach(t=>[t.origin,t.destination].forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})}));
- (window.BRT_RAILO?.stationItems()||[]).forEach(s=>{if(s.name&&!map.has(s.name))map.set(s.name,s)});
+ stationDirectoryItems().forEach(s=>{const name=s.nameBn||s.name;if(name&&!map.has(name))map.set(name,{name,english:s.name||""})});
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
 }
 function fillStationSelect(select,items){
@@ -83,7 +108,7 @@ function renderLookup(){
 }
 function renderStationDirectory(){
  if(!stationDirectoryList)return;
- const all=window.BRT_RAILO?.stationDirectory?.()||[];
+ const all=stationDirectoryItems();
  const query=clean(stationDirectorySearch?.value).toLocaleLowerCase("bn");
  const matches=all.filter(item=>[item.nameBn,item.name,item.id,...(item.searchNames||[])].some(value=>clean(value).toLocaleLowerCase("bn").includes(query)));
  stationDirectoryList.replaceChildren();
@@ -95,12 +120,12 @@ function renderStationDirectory(){
   const card=document.createElement("article");card.className="station-directory-item";
   const title=document.createElement("strong");title.textContent=item.nameBn;
   const english=document.createElement("small");english.textContent=item.name;
-  const source=document.createElement("small");source.textContent=(item.verified?"উৎস-চিহ্নিত":"যাচাই বাকি")+" · "+(item.lastVerified||"তারিখ উল্লেখ নেই");
+  const source=document.createElement("small");source.textContent=item.source==="OpenStreetMap"?"OSM মানচিত্র-চিহ্নিত · অফিসিয়াল স্টেশন রেজিস্টার নয় · "+item.lastVerified:(item.verified?"উৎস-চিহ্নিত":"যাচাই বাকি")+" · "+(item.lastVerified||"তারিখ উল্লেখ নেই");
   card.append(title,english,source);card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",item.nameBn+" স্টেশনটি ম্যাপে দেখুন");card.addEventListener("click",()=>{document.dispatchEvent(new CustomEvent("brt:select-station",{detail:{name:item.nameBn,english:item.name,id:item.id,searchNames:item.searchNames||[]}}));document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});});card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();card.click()}});stationDirectoryList.append(card);
  });
 }
 // Re-render the directory when the asynchronous Railo station snapshot becomes ready.
-window.BRT_RAILO?.ready?.then(()=>renderStationDirectory()).catch(()=>renderStationDirectory());
+Promise.all([Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null),osmStationsReady]).then(()=>renderStationDirectory());
 function showEmpty(text){const p=document.createElement("p");p.className="empty-state";p.textContent=text;return p}
 function renderResults(items,summary){
  list.replaceChildren();document.querySelector("#resultSummary").textContent=summary;
@@ -148,6 +173,7 @@ stationTrainIndexReady.then(()=>{if(boardSelect?.value)renderBoard(boardSelect.v
 async function loadSchedules(){
  dataStatus.textContent="ডেটা লোড হচ্ছে…";
  try{
+  await osmStationsReady;
   const response=await fetch(API_URL,{headers:{Accept:"application/json"},cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const payload=await response.json();
