@@ -42,15 +42,22 @@
         <p id="formMessage" class="form-message" role="status"></p><button id="refreshBtn" class="refresh-btn" type="button">ডেটা রিফ্রেশ করুন</button>
       </form>
     </section>
-    <section class="section">
-      <div class="section-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>রেলওয়ে সেবা</h2></div></div>
-      <div class="service-grid">
-        <a class="service" href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><span>🎟️</span><b>অনলাইন টিকিট</b><small>বাংলাদেশ রেলওয়ের ই-টিকিট</small></a>
-        <a class="service" href="https://railway.gov.bd/" target="_blank" rel="noopener"><span>🚆</span><b>রেলওয়ে ওয়েবসাইট</b><small>অফিসিয়াল তথ্য ও নোটিশ</small></a>
-        <a class="service" href="#live-tracking"><span>📍</span><b>কমিউনিটি GPS</b><small>যাত্রীর স্বেচ্ছা-শেয়ার করা লোকেশন</small></a>
-        <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>প্রকাশিত সময়সূচির ডেটা</small></a>
-        <a class="service" href="#reviews"><span>⭐</span><b>যাত্রী রিভিউ</b><small>অভিজ্ঞতা পড়ুন ও মতামত দিন</small></a>
-        <a class="service" href="#rewards"><span>🎁</span><b>পয়েন্ট ও রেফারেল</b><small>অবদান রাখুন, বন্ধু আমন্ত্রণ করুন</small></a>
+    <section class="section" id="train-lookup">
+      <div class="section-head"><div><p class="eyebrow">TRAIN LOOKUP</p><h2>নাম বা নম্বর দিয়ে ট্রেন খুঁজুন</h2></div></div>
+      <div class="lookup-card">
+        <label for="trainQuery">ট্রেনের নাম অথবা নম্বর লিখুন</label>
+        <div class="lookup-row"><input id="trainQuery" type="search" placeholder="যেমন: সুবর্ণ এক্সপ্রেস / 701" autocomplete="off"><button id="lookupBtn" type="button">খুঁজুন</button></div>
+        <p class="hint">প্রকাশিত ডেটাবেসে থাকা ট্রেনের নাম ও নম্বর দিয়ে অনুসন্ধান করুন।</p>
+        <div id="lookupResults" class="train-list lookup-results" aria-live="polite"><p class="empty-state">ট্রেনের নাম বা নম্বর লিখে খুঁজুন।</p></div>
+      </div>
+    </section>
+    <section class="section" id="station-directory">
+      <div class="section-head"><div><p class="eyebrow">STATION DIRECTORY</p><h2>সম্পূর্ণ স্টেশন ডিরেক্টরি</h2></div><span class="live-tag">Railo source</span></div>
+      <div class="station-directory-card">
+        <label for="stationDirectorySearch">স্টেশনের নাম দিয়ে খুঁজুন</label>
+        <input id="stationDirectorySearch" type="search" placeholder="বাংলা বা ইংরেজি নাম লিখুন" autocomplete="off">
+        <p id="stationDirectorySummary" class="result-summary">স্টেশন ডেটা লোড হচ্ছে…</p>
+        <div id="stationDirectoryList" class="station-directory-grid" aria-live="polite"><p class="empty-state">স্টেশন ডেটা লোড হচ্ছে…</p></div>
       </div>
     </section>
     <section class="section" id="live-tracking">
@@ -83,24 +90,27 @@
       </div>
       <div class="rewards-rules"><b>রিওয়ার্ড নীতিমালা</b><p>পয়েন্টের হার, রেফারেল বোনাস, রিডিম করার নিয়ম এবং মাসিক সীমা আনুষ্ঠানিকভাবে ঘোষণা করা হবে। একই ব্যক্তি একাধিক অ্যাকাউন্ট, GPS spoofing, কৃত্রিম লোকেশন, স্প্যাম বা জাল তথ্য দিয়ে পয়েন্ট নিতে পারবেন না। পয়েন্টের কোনো নগদ মূল্য আছে—এমন প্রতিশ্রুতি এখন দেওয়া হচ্ছে না।</p></div>
     </section>
-    <section class="section" id="train-lookup">
-      <div class="section-head"><div><p class="eyebrow">TRAIN LOOKUP</p><h2>নাম বা নম্বর দিয়ে ট্রেন খুঁজুন</h2></div></div>
-      <div class="lookup-card">
-        <label for="trainQuery">ট্রেনের নাম অথবা নম্বর লিখুন</label>
-        <div class="lookup-row"><input id="trainQuery" type="search" placeholder="যেমন: সুবর্ণ এক্সপ্রেস / 701" autocomplete="off"><button id="lookupBtn" type="button">খুঁজুন</button></div>
-        <p class="hint">প্রকাশিত ডেটাবেসে থাকা ট্রেনের নাম ও নম্বর দিয়ে অনুসন্ধান করুন।</p>
-        <div id="lookupResults" class="train-list lookup-results" aria-live="polite"><p class="empty-state">ট্রেনের নাম বা নম্বর লিখে খুঁজুন।</p></div>
+    <section class="section">
+      <div class="section-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>রেলওয়ে সেবা</h2></div></div>
+      <div class="service-grid">
+        <a class="service" href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener"><span>🎟️</span><b>অনলাইন টিকিট</b><small>বাংলাদেশ রেলওয়ের ই-টিকিট</small></a>
+        <a class="service" href="https://railway.gov.bd/" target="_blank" rel="noopener"><span>🚆</span><b>রেলওয়ে ওয়েবসাইট</b><small>অফিসিয়াল তথ্য ও নোটিশ</small></a>
+        <a class="service" href="#live-tracking"><span>📍</span><b>কমিউনিটি GPS</b><small>যাত্রীর স্বেচ্ছা-শেয়ার করা লোকেশন</small></a>
+        <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>প্রকাশিত সময়সূচির ডেটা</small></a>
+        <a class="service" href="#reviews"><span>⭐</span><b>যাত্রী রিভিউ</b><small>অভিজ্ঞতা পড়ুন ও মতামত দিন</small></a>
+        <a class="service" href="#rewards"><span>🎁</span><b>পয়েন্ট ও রেফারেল</b><small>অবদান রাখুন, বন্ধু আমন্ত্রণ করুন</small></a>
       </div>
     </section>
-    <section class="section" id="results">
-      <div class="section-head"><div><p class="eyebrow">TRAIN DIRECTORY</p><h2>ট্রেনের তালিকা</h2></div><span id="dataStatus" class="live-tag">ডেটা লোড হচ্ছে</span></div>
-      <p id="resultSummary" class="result-summary">ডেটা লোড হলে এখানে ট্রেনের তালিকা দেখাবে।</p>
-      <div id="trainResults" class="train-list" aria-live="polite"></div>
-    </section>
-    <section class="section" id="station-board">
-      <div class="section-head"><div><p class="eyebrow">STATION BOARD</p><h2>স্টেশন বোর্ড</h2></div><span class="live-tag">প্রকাশিত ডেটা</span></div>
-      <div class="station-board-card">
-        <div class="field"><label for="boardStation">স্টেশন নির্বাচন করুন</label><select id="boardStation"><option value="">স্টেশন বাছুন</option></select></div>
+    <section class="section" id="rewards">
+      <div class="section-head"><div><p class="eyebrow">COMMUNITY REWARDS</p><h2>পয়েন্ট, রেফারেল ও রিওয়ার্ড</h2></div><span class="live-tag">নতুন উদ্যোগ</span></div>
+      <div class="rewards-hero">
+        <div class="rewards-copy"><span class="rewards-icon">🏆</span><div><h3>রেল কমিউনিটির অংশ হোন</h3><p>যাচাইকৃত তথ্য, সম্মতিভিত্তিক GPS এবং নতুন যাত্রী আমন্ত্রণের মাধ্যমে অবদান রাখুন। যোগ্য অবদানের পয়েন্ট ও রিওয়ার্ড চালুর প্রস্তুতি চলছে।</p></div></div>
+        <div class="rewards-stats"><div><b>০</b><small>যাচাইকৃত পয়েন্ট</small></div><div><b>—</b><small>আপনার র‍্যাঙ্ক</small></div><div><b>—</b><small>সফল রেফারেল</small></div></div>
+      </div>
+      <div class="rewards-grid">
+        <article class="reward-card"><span>📍</span><h3>GPS Contribution</h3><p>ট্রেনে থাকা অবস্থায় সম্মতি দিয়ে GPS শেয়ার করুন। রিপোর্টের মান, সময় ও যাচাইয়ের পর পয়েন্ট নির্ধারিত হবে।</p><small>শুধু যাচাইকৃত রিপোর্ট যোগ্য</small></article>
+        <article class="reward-card"><span>🧭</span><h3>তথ্য যাচাই</h3><p>স্টেশন, রুট, সময়সূচি বা ভুল তথ্যের প্রমাণসহ সংশোধন জমা দিন। অনুমোদিত অবদান পুরস্কারের যোগ্য হতে পারে।</p><small>প্রমাণ ও মডারেশন প্রয়োজন</small></article>
+        <article class="reward-card"><span>👥</span><h3>Referral Rewards</h3><p>নিজের আমন্ত্রণ লিংক বন্ধুদের পাঠান। বন্ধু অ্যাকাউন্ট খুলে নির্দিষ্ট যোগ্য কাজ সম্পন্ন করলে রেফারেল সফল হিসেবে গণ্য হবld"><label for="boardStation">স্টেশন নির্বাচন করুন</label><select id="boardStation"><option value="">স্টেশন বাছুন</option></select></div>
         <div id="stationBoardResults" class="station-board-results" aria-live="polite"><p class="empty-state">ডেটা লোড হওয়ার পর স্টেশন বেছে ট্রেন দেখুন।</p></div>
       </div>
     </section>
@@ -129,22 +139,5 @@
               <label><input type="radio" name="reviewRating" value="2"><span>★</span><small>২</small></label>
               <label><input type="radio" name="reviewRating" value="1"><span>★</span><small>১</small></label>
             </div></fieldset>
-            <div class="field"><label for="reviewText">আপনার অভিজ্ঞতা</label><textarea id="reviewText" minlength="15" maxlength="800" rows="4" required placeholder="ট্রেনের সময়, পরিষ্কার-পরিচ্ছন্নতা, স্টেশন বা যাত্রার অভিজ্ঞতা লিখুন (১৫–৮০০ অক্ষর)"></textarea></div>
-            <button class="route-submit" id="reviewSubmit" type="submit">রিভিউ জমা দিন →</button>
-            <p class="hint" id="reviewStatus" role="status" aria-live="polite">ফোন নম্বর, ইমেইল বা ব্যক্তিগত তথ্য লিখবেন না। নাম দেওয়া বাধ্যতামূলক নয়।</p>
-          </form>
-        </div>
-        <div class="review-list-card">
-          <div class="review-summary"><div><strong id="reviewAverage">—</strong><span id="reviewStars">☆☆☆☆☆</span><small id="reviewCount">এখনো কোনো প্রকাশিত রিভিউ নেই</small></div><span class="live-tag">যাচাইকৃত প্রকাশনা</span></div>
-          <div id="reviewList" class="review-list" aria-live="polite"><p class="empty-state">প্রকাশিত রিভিউ লোড হচ্ছে…</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="notice"><b>ডেটা ও লাইভ ট্র্যাকিং সম্পর্কে</b><p>ট্রেনের নাম, নম্বর, ধরন, যাত্রার শুরু-শেষ স্টেশন, সাপ্তাহিক বন্ধের দিন ও ক্লাস rail.bd-এর প্রকাশ্য ডেটা থেকে আসে। এটি বাংলাদেশ রেলওয়ের সরাসরি API নয়; rail.bd জানায় ডেটা বাংলাদেশ রেলওয়ের প্রকাশিত সময়সূচি থেকে নেওয়া এবং ঘণ্টায় ক্যাশ হয়।</p><p>স্টেশন ডিরেক্টরিতে ২৫৪টি ভৌত স্টেশন রয়েছে এবং সবগুলোর বাংলা প্রদর্শন-নাম সংরক্ষিত আছে। নামের উৎস ও যাচাইয়ের তারিখ ডেটাসেটে রাখা হয়েছে; সব নাম বাংলাদেশ রেলওয়ের একক অফিসিয়াল মাস্টার-তালিকা দিয়ে নিশ্চিত করা হয়নি।</p><p>রুট snapshot-এ ৩২টি রেকর্ড রয়েছে: ২৬টি বাংলাদেশ রেলওয়ের E-Ticketing Train Details capture, ২টি Ministry press release-ভিত্তিক Pabna service (807/808), এবং Drutojan Express-এর ২টি তৃতীয়-পক্ষ সময়সূচি (757/758)। এর মধ্যে ৩০টি পূর্ণাঙ্গ ordered route এবং ২টি আংশিক route (813/815)। Drutojan-এর সময়সূচি TrainJatri থেকে নেওয়া এবং RailMate/Rail.bd দিয়ে cross-check করা; এগুলো অফিসিয়ালভাবে যাচাইকৃত নয়। উৎস ও তারিখ প্রতিটি রুটে সংরক্ষিত। কোনো snapshot-ই সম্পূর্ণ জাতীয় সময়সূচি বা লাইভ ট্রেন অবস্থান নয়। কিছু স্টপেজ pass-through হতে পারে, তাই boarding/destination হিসেবে শুধু থামার তথ্য-যাচাইকৃত স্টেশন গ্রহণ করা হয়। উৎস: <a href="https://github.com/aashfaak/Railo" target="_blank" rel="noopener">Railo dataset</a>, <a href="https://www.trainjatri.com/trains/drutojan-express" target="_blank" rel="noopener">TrainJatri Drutojan timetable</a>, <a href="https://railmatebd.com/en/trains/757" target="_blank" rel="noopener">RailMate 757</a>, <a href="https://railmatebd.com/en/trains/758" target="_blank" rel="noopener">RailMate 758</a>।</p><p>কমিউনিটি GPS-এ কেবল যাত্রীর স্পষ্ট সম্মতিতে লোকেশন রিপোর্ট নেওয়া হয়। এটি অফিসিয়াল TTMS অবস্থান নয়। GPS রিপোর্ট না থাকলে ম্যাপে কোনো ট্রেনের অবস্থান অনুমান করে দেখানো হয় না। টিকিট ও চূড়ান্ত তথ্য বাংলাদেশ রেলওয়ের অফিসিয়াল সাইটে যাচাই করুন।</p><p>ডেটা: <a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">rail.bd Open Data</a> · <a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a> · <a href="https://eticket.railway.gov.bd/" target="_blank" rel="noopener">ই-টিকিট</a></p></section>
-  </main>
-  <footer><span>© <span id="year"></span> Bangladesh Rail Tracker</span><span>তথ্য যাচাই করে ভ্রমণ করুন</span></footer>
-  <script src="/railo-routes.js" defer></script>
-  <script src="/app.js" defer></script>
-  <script src="/live-3d.js" defer></script>
-</body>
-</html>
+            <div class="field"><label for="reviewText">আপনার অভিজ্ঞতা</label><textarea id="reviewText" minlength="15" maxlength="800" rows="4" required placeholder="ট্রেনের সময়, পরিষ্কার-পরিচ্ছন্নতা, স্টেশন বা যাত্রার অভিজ্ঞতা লিখুন (১৫–৮০০ অক্ষর)"></tex/section>
+    <section class="notice"><b>ডেটা ও লাইভ ট্র্যাকিং সম্পর্কে</b><p>ট্রেনের নাম, নম্বর, ধরন, যাত্রার শুরু-শেষ স্টেশন, সাপ্তাহিক বন্ধের দিন ও ক্লাস rail.bd-এর প্রকাশ্য ডেটা থেকে আসে। এটি বাংলাদেশ রেলওয়ের সরাসরি API নয়; rail.bd জানায় ডেটা বাংলাদেশ রেলওয়ের প্রকাশিত সময়সূচি থেকে নেওয়া এবং ঘণ্টায় ক্যাশ হয়।</p><p>স্টেশন ডিরেক্টরিতে ২৫৪টি ভৌত স্টেশন রয়েছে এবং সবগুলোর বাংলা প্রদর্শন-নাম সংরক্ষিত আছে। নামের উৎস ও যাচাইয়ের তারিখ ডেটাসেটে রাখা হয়েছে; সব নাম বাংলাদেশ রেলওয়ের একক অফিসিয়াল মাস্টার-তালিকা দিয়ে নিশ্চিত করা হয়নি।</p><p>রুট snapshot-এ ৩২টি রেকর্ড রয়েছে: ২৬টি বাংলাদেশ রেলওয়ের E-Ticketing Train Details capture, ২টি Ministry press release-ভিত্তিক Pabna service (807/808), এবং Drutojan Express-এর ২টি তৃতীয়-পক্ষ সময়সূচি (757/758)। এর মধ্যে ৩০টি পূর্ণাঙ্গ ordered route এবং ২টি আংশিক route (813/815)। Drutojan-এর সময়সূচি TrainJatri থেকে নেওয়া এবং RailMate/Rail.bd দিয়ে cross-check করা; এগুলো অফিসিয়ালভাবে যাচাইকৃত নয়। উৎস ও তারিখ প্রতিটি রুটে সংরক্ষিত। কোনো snapshot-ই সম্পূর্ণ জাতীয় সময়সূচি বা লাইভ ট্রেন অবস্থান নয়। কিছু স্টপেজ pass-through হতে পারে, তাই boarding/destination হিসেবে শুধু থামার তথ্য-যাচাইকৃত স্টেশন গ্রহণ করা হয়। উৎস: <a href="https://github.com/aashfaak/Railo" target="_blank" rel="noopener">Railo dataset</a>, <a href="https://www.trainjatri.com/trains/drutojan-express" target="_blank" rel="noopener">TrainJatri Drutojan timetable</a>, <a href="https://railmatebd.com/en/trains/757" target="_blank" rel="noopener">RailMate 757</a>, <a href="https://railmatebd.com/en/trains/758" target="_blank" rel="noopener">RailMate 758</a>।</p><p>কমিউনিটি GPS-এ কেবল যাত্রীর স্পষ্ট সম্মতিতে লোকেশন রিপোর্ট নেওয়া হয়। এটি অফিসিয়াল TTMS অবস্থান নয়। GPS রিপোর্ট না থাকলে ম্যাপে কোনো ট্রেনের অবস্থান অনুমান করে
