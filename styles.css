@@ -337,3 +337,159 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
 #brt3dMap .maplibregl-popup-content small{font-size:10px;color:#526b78}
 
 .railway-legend{display:inline-block;width:18px;height:3px;border-radius:3px;background:#d7b45b;vertical-align:middle;margin-right:6px}
+
+
+/* Mobile-first interaction and motion polish */
+html{scroll-padding-top:88px;overscroll-behavior-x:none}
+body{overflow-x:hidden}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{min-height:40px}
+.train-card{min-width:0;overflow-wrap:anywhere}
+.train-map-select{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ width:100%;min-height:46px;margin-top:13px;padding:11px 15px;
+ border:1px solid rgba(112,222,213,.28);border-radius:12px;
+ background:linear-gradient(135deg,rgba(112,222,213,.14),rgba(112,222,213,.07));
+ color:var(--cyan);font:inherit;font-size:13px;font-weight:800;
+ cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s;
+}
+.train-map-select:hover{border-color:var(--line-hover);background:rgba(112,222,213,.16);transform:translateY(-1px)}
+.train-map-select:active{transform:scale(.985)}
+.train-card .route-source-link{display:inline-flex;align-items:center;min-height:40px;padding:7px 2px}
+.train-card .verified-route-details summary{min-height:40px;display:flex;align-items:center}
+.field select,.field input,.lookup-row input,.station-directory-card>input,
+.review-form-card input:not([type=radio]),.review-form-card textarea{min-height:46px}
+.route-submit,.lookup-row button,.search-row button,.install-app-btn{min-height:46px}
+.section,.hero{scroll-margin-top:88px}
+.live3d-panel,.search-card,.lookup-card,.tracking-card,.station-board-card,
+.station-directory-card,.review-form-card,.review-list-card{min-width:0}
+.live3d-map-wrap{touch-action:pan-x pan-y}
+.live3d-map-tools button,.live3d-controls button{touch-action:manipulation}
+.live3d-map-tools button{min-width:48px;min-height:48px}
+.live3d-controls button{min-height:44px}
+.station-directory-item{cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.station-directory-item:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:760px){
+ main{padding:20px 16px 64px}
+ .topbar{min-height:70px;height:auto;padding:8px 16px;gap:10px}
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .hero{padding:42px 0 28px}
+ .section{margin-top:42px}
+ .section-head{align-items:flex-start}
+ .section-head>div{min-width:0}
+ .section-head .live-tag{flex:none;margin-top:3px}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .train-list{grid-template-columns:1fr}
+ .train-card{padding:17px}
+ .live3d-map-wrap{height:clamp(340px,62svh,480px)}
+ .review-layout{grid-template-columns:1fr}
+ .rewards-hero,.referral-card{grid-template-columns:1fr}
+ .rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ html{scroll-padding-top:80px}
+ main{padding:14px 13px 52px}
+ .topbar{min-height:66px;padding:7px 13px}
+ .brand{min-width:0;font-size:13px;gap:8px}
+ .brand-mark{width:38px;height:38px;border-radius:12px;font-size:22px}
+ .brand small{font-size:8px;letter-spacing:.08em}
+ .header-actions{gap:5px}
+ .ghost,.install-app-btn{min-height:40px;padding:7px 10px;font-size:11px}
+ .hero{padding:36px 0 24px}
+ .hero h1{font-size:clamp(37px,10.5vw,49px)}
+ .sub{font-size:14px;line-height:1.75}
+ .search-card,.lookup-card,.tracking-card,.station-board-card{padding:14px;border-radius:16px}
+ .route-fields{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px}
+ .field select,.field input{min-height:46px;padding:10px 7px;font-size:13px}
+ .field label{font-size:11px;line-height:1.4}
+ .swap-btn{width:36px;height:46px;min-height:46px}
+ .date-field{grid-column:1/-1}
+ .route-submit{min-height:48px}
+ .section{margin-top:36px}
+ .section-head{gap:8px;margin-bottom:14px}
+ .section h2{font-size:22px;line-height:1.35}
+ .eyebrow{font-size:10px;letter-spacing:.13em}
+ .service-grid{gap:9px}
+ .service{min-height:124px;padding:13px;border-radius:15px}
+ .service span{font-size:23px}
+ .service b{font-size:13px;line-height:1.4}
+ .service small{font-size:10px;line-height:1.5}
+ .train-card{padding:15px;border-radius:15px}
+ .train-card h3{font-size:16px}
+ .train-card p{font-size:12px;line-height:1.65}
+ .train-map-select{min-height:48px;font-size:12px}
+ .lookup-row{gap:7px}
+ .lookup-row input{min-height:46px;padding:10px;font-size:13px}
+ .lookup-row button{min-height:46px;padding:0 13px;font-size:12px}
+ .station-directory-card{padding:12px}
+ .station-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .station-directory-item{padding:9px;min-height:82px}
+ .station-directory-item strong{font-size:12px;line-height:1.45}
+ .station-directory-item small{font-size:10px}
+ .live3d-panel{padding:11px;margin-top:14px}
+ .live3d-head{align-items:center}
+ .live3d-head h3{font-size:18px}
+ .live3d-head p{font-size:10px;line-height:1.5}
+ .live3d-head-actions{gap:5px}
+ .live3d-head-actions button{min-height:40px;padding:7px 9px;font-size:10px}
+ .live3d-map-wrap{height:clamp(320px,58svh,430px);border-radius:13px}
+ .live3d-overlay{left:8px;top:8px;padding:7px 9px}
+ .live3d-overlay strong{font-size:11px}
+ .live3d-overlay span{font-size:9px}
+ .live3d-map-tools{right:8px;top:64px}
+ .live3d-map-tools button{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:13px}
+ .live3d-map-tools #brt3dSatellite{min-width:68px;width:auto;height:40px}
+ .live3d-map-legend{left:8px;bottom:8px;gap:7px;padding:7px 8px;font-size:9px}
+ .live3d-journey-card{padding:12px}
+ .live3d-journey-top strong{font-size:17px}
+ .live3d-speed{min-width:62px;min-height:62px}
+ .live3d-speed b{font-size:21px}
+ .live3d-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .live3d-controls button{min-height:44px;padding:9px 8px;font-size:11px}
+ .live3d-panel.is-fullscreen .live3d-head{padding:8px 10px}
+ .live3d-panel.is-fullscreen .live3d-map-wrap{min-height:220px}
+ .live3d-panel.is-fullscreen .live3d-map-tools{top:64px;right:9px}
+ .live3d-panel.is-fullscreen .live3d-map-tools button{width:46px;height:46px;min-width:46px;min-height:46px}
+ .live3d-panel.is-fullscreen .live3d-journey-card{padding:12px 13px calc(12px + env(safe-area-inset-bottom))}
+ .gps-consent{padding:10px}
+ .gps-consent label{font-size:12px}
+ .tracking-actions{display:grid;grid-template-columns:1fr}
+ .tracking-actions .route-submit,.tracking-actions .refresh-btn{width:100%;min-height:46px;margin:0}
+ .rewards-hero,.referral-card{padding:15px;border-radius:17px}
+ .rewards-copy{gap:10px}
+ .rewards-copy h3,.referral-card h3{font-size:17px}
+ .rewards-stats{gap:6px}
+ .rewards-stats div{padding:11px 5px}
+ .rewards-stats small{font-size:9px}
+ .rewards-grid{gap:8px}
+ .reward-card{padding:13px;border-radius:14px}
+ .reward-card h3{font-size:13px}
+ .reward-card p{font-size:11px;line-height:1.6}
+ .referral-actions{grid-template-columns:1fr}
+ .referral-actions code,.referral-actions .route-submit{grid-column:1}
+ .review-form-card,.review-list-card{padding:14px;border-radius:16px}
+ .rating-options{gap:5px;flex-wrap:wrap}
+ .rating-options label{min-width:42px;padding:6px}
+ footer{flex-direction:column;gap:5px;padding:18px 14px}
+}
+@media(max-width:360px){
+ .brand{font-size:12px}
+ .brand-mark{width:34px;height:34px}
+ .header-actions .ghost{padding:6px 8px}
+ .route-fields{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:4px}
+ .swap-btn{width:30px}
+ .field select,.field input{font-size:12px;padding-left:5px;padding-right:5px}
+ .section h2{font-size:20px}
+ .service{padding:11px;min-height:116px}
+ .live3d-head-actions button{padding:6px 7px}
+ .live3d-pill{display:none}
+ .rewards-stats b{font-size:17px}
+}
+@media(hover:none){
+ .service:hover,.train-card:hover,.train-map-select:hover,.ghost:hover,.route-submit:hover{transform:none;box-shadow:none}
+ .service:hover:after,.service:hover span{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .train-map-select,.station-directory-item{transition:none}
+}
