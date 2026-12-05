@@ -16,7 +16,7 @@ for (const station of index.stations || []) {
  if (!Array.isArray(station.r)) errors.push("station has no records array: " + station.id);
  for (const row of station.r || []) {
   records++; trainNumbers.add(row.n);
-  if (!/^\d{1,5}$/.test(String(row.n || ""))) errors.push("invalid train number at " + station.id);
+  if (!String(row.n || "").split("/").every(part => /^[0-9]{1,5}$/.test(part))) errors.push("invalid train number at " + station.id);
   if (!row.t || !row.o || !row.u || !row.u.startsWith("https://gojatra.com/")) errors.push("missing train/neighbor/source at " + station.id);
   if (row.a && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(row.a)) errors.push("invalid arrival time at " + station.id);
   if (row.d && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(row.d)) errors.push("invalid departure time at " + station.id);
