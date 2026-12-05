@@ -262,3 +262,11 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
 .review-meta{display:block;margin-top:5px}
 #reviewSubmit:disabled{opacity:.6;cursor:wait}
 @media(max-width:760px){.review-layout{grid-template-columns:1fr}.header-actions{gap:5px}.install-app-btn{padding:8px 10px;font-size:11px}.topbar{padding-left:16px;padding-right:16px}}
+
+/* Station-to-train lookup from dated secondary timetable pairs */
+.station-data-notice{padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.station-pair-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.station-pair-item{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:7px;min-width:0}
+.station-pair-item h3{font-size:15px;margin:0;overflow-wrap:anywhere}
+.station-pair-item p{margin:0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.station-pair-item small{color:var(--muted);font-size:10px;line-height:1.5}
