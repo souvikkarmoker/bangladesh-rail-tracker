@@ -114,7 +114,7 @@ function stationPairEntry(value){
  const q=clean(value).toLocaleLowerCase("bn");
  return stationTrainIndex?.stations.find(item=>[item.b,item.e,...(item.x||[])].some(name=>clean(name).toLocaleLowerCase("bn")===q))||null;
 }
-function trainNumberKey(value){return clean(value).replace(/^0+(?=\\d)/,"")}
+function trainNumberKey(value){return clean(value).replace(/^0+/,"")}
 function makeStationPairCard(records,station){
  const first=records[0],card=document.createElement("article");card.className="station-pair-item";
  const title=document.createElement("h3");title.textContent=(first.t||"ট্রেনের নাম পাওয়া যায়নি")+" · "+first.n;
