@@ -4,7 +4,7 @@
   const STYLE_URL="https://tiles.openfreemap.org/styles/liberty";
   const OVERPASS="https://overpass-api.de/api/interpreter";
   const BOUNDS="20.5,88.0,26.7,92.7";
-  let map=null, marker=null, mapReady=false, currentTrain="", stationCount=0;
+  let map=null, marker=null, mapReady=false, currentTrain="", stationCount=0, satelliteEnabled=true;
   const $=s=>document.querySelector(s);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function buildPanel(){
@@ -12,7 +12,7 @@
     if(!host||$("#brt3dPanel"))return;
     const panel=document.createElement("section");
     panel.className="live3d-panel";panel.id="brt3dPanel";panel.setAttribute("aria-label","লাইভ ট্রেন ও স্টেশন ম্যাপ");
-    panel.innerHTML='<div class="live3d-head"><div><p class="eyebrow">LIVE JOURNEY VIEW</p><h3>লাইভ ট্রেন ও স্টেশন ম্যাপ</h3><p>বাস্তব GPS রিপোর্ট ও OpenStreetMap স্টেশন ডেটা</p></div><div class="live3d-head-actions"><span class="live3d-pill">3D MAP</span><button type="button" id="brt3dExpand" aria-label="পূর্ণ পর্দায় ম্যাপ দেখুন">⛶ পূর্ণ পর্দা</button></div></div><div class="live3d-map-wrap"><div id="brt3dMap" role="application" aria-label="বাংলাদেশের ট্রেন ও স্টেশন ম্যাপ"></div><div class="live3d-overlay"><strong id="brt3dMapTitle">বাংলাদেশ · রেল নেটওয়ার্ক</strong><span id="brt3dMapSubtitle">স্টেশন মার্কার লোড হচ্ছে…</span></div><div class="live3d-map-tools"><button type="button" id="brt3dTilt">3D</button><button type="button" id="brt3dTop">2D</button><button type="button" id="brt3dLocate">ট্রেন</button></div><div class="live3d-map-legend"><span><i class="station-legend"></i> স্টেশন</span><span><i class="train-legend"></i> GPS ট্রেন</span></div></div><div class="live3d-journey-card"><div class="live3d-journey-top"><div><small>নির্বাচিত ট্রেন</small><strong id="brt3dTrain">ট্রেন নির্বাচন করুন</strong><span id="brt3dUpdated">কোনো অবস্থান অনুমান করে দেখানো হয় না</span></div><div class="live3d-speed"><b id="brt3dSpeed">—</b><small>কিমি/ঘণ্টা</small></div></div><div class="live3d-status" role="status"><i class="live3d-dot" id="brt3dDot"></i><span id="brt3dStatus">ম্যাপ প্রস্তুত হচ্ছে…</span></div><div class="live3d-station-info"><span id="brt3dStationCount">স্টেশন ডেটা লোড হচ্ছে…</span><span>উৎস: OpenStreetMap</span></div><div class="live3d-controls"><button type="button" id="brt3dRefresh">রিপোর্ট রিফ্রেশ</button><button type="button" id="brt3dExit" hidden>ম্যাপ বন্ধ করুন</button></div></div>';
+    panel.innerHTML='<div class="live3d-head"><div><p class="eyebrow">LIVE JOURNEY VIEW</p><h3>লাইভ ট্রেন ও স্টেশন ম্যাপ</h3><p>বাস্তব GPS রিপোর্ট ও OpenStreetMap স্টেশন ডেটা</p></div><div class="live3d-head-actions"><span class="live3d-pill">3D MAP</span><button type="button" id="brt3dExpand" aria-label="পূর্ণ পর্দায় ম্যাপ দেখুন">⛶ পূর্ণ পর্দা</button></div></div><div class="live3d-map-wrap"><div id="brt3dMap" role="application" aria-label="বাংলাদেশের ট্রেন ও স্টেশন ম্যাপ"></div><div class="live3d-overlay"><strong id="brt3dMapTitle">বাংলাদেশ · রেল নেটওয়ার্ক</strong><span id="brt3dMapSubtitle">স্টেশন মার্কার লোড হচ্ছে…</span></div><div class="live3d-map-tools"><button type="button" id="brt3dSatellite" aria-pressed="true">স্যাটেলাইট</button><button type="button" id="brt3dTilt">3D</button><button type="button" id="brt3dTop">2D</button><button type="button" id="brt3dLocate">ট্রেন</button></div><div class="live3d-map-legend"><span><i class="station-legend"></i> স্টেশন</span><span><i class="train-legend"></i> GPS ট্রেন</span></div></div><div class="live3d-journey-card"><div class="live3d-journey-top"><div><small>নির্বাচিত ট্রেন</small><strong id="brt3dTrain">ট্রেন নির্বাচন করুন</strong><span id="brt3dUpdated">কোনো অবস্থান অনুমান করে দেখানো হয় না</span></div><div class="live3d-speed"><b id="brt3dSpeed">—</b><small>কিমি/ঘণ্টা</small></div></div><div class="live3d-status" role="status"><i class="live3d-dot" id="brt3dDot"></i><span id="brt3dStatus">ম্যাপ প্রস্তুত হচ্ছে…</span></div><div class="live3d-station-info"><span id="brt3dStationCount">স্টেশন ডেটা লোড হচ্ছে…</span><span>রুট/সময়সূচি: rail.bd · স্টেশন/রেললাইন: OpenStreetMap</span></div><div class="live3d-sources"><a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">রেল ডেটা</a><a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a><span>Satellite: Esri World Imagery</span></div><div class="live3d-controls"><button type="button" id="brt3dRefresh">রিপোর্ট রিফ্রেশ</button><button type="button" id="brt3dExit" hidden>ম্যাপ বন্ধ করুন</button></div></div>';
     host.insertAdjacentElement("afterend",panel);
   }
   function setStatus(message,active=false){
@@ -48,13 +48,37 @@
           "fill-extrusion-opacity":0.82}},building.id);
     }catch(e){/* 3D buildings are an enhancement; keep the base map usable. */}
   }
+  function addSatelliteLayer(){
+    if(!mapReady||map.getSource("brt-satellite"))return;
+    map.addSource("brt-satellite",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,
+      attribution:"Satellite imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community"});
+    const layers=map.getStyle().layers||[];
+    const firstVector=layers.find(layer=>layer.type!=="background");
+    map.addLayer({id:"brt-satellite-layer",type:"raster",source:"brt-satellite",layout:{visibility:satelliteEnabled?"visible":"none"},
+      paint:{"raster-opacity":1,"raster-fade-duration":180}},firstVector?.id);
+    updateSatelliteButton();
+  }
+  function updateSatelliteButton(){
+    const button=$("#brt3dSatellite");
+    if(!button)return;
+    button.textContent=satelliteEnabled?"স্যাটেলাইট ✓":"মানচিত্র";
+    button.setAttribute("aria-pressed",String(satelliteEnabled));
+    button.title=satelliteEnabled?"স্যাটেলাইট ভিউ চালু":"সাধারণ মানচিত্র চালু";
+  }
+  function toggleSatellite(){
+    if(!mapReady||!map.getLayer("brt-satellite-layer"))return;
+    satelliteEnabled=!satelliteEnabled;
+    map.setLayoutProperty("brt-satellite-layer","visibility",satelliteEnabled?"visible":"none");
+    updateSatelliteButton();
+    if(satelliteEnabled){map.easeTo({pitch:58,bearing:-12,duration:650});}
+  }
   function initMap(){
     if(map||!window.maplibregl)return;
     try{
       map=new maplibregl.Map({container:"brt3dMap",style:STYLE_URL,center:[90.35,23.75],zoom:6.15,pitch:58,bearing:-12,antialias:true,attributionControl:true});
       map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
       map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:"metric"}),"bottom-left");
-      map.on("load",()=>{mapReady=true;add3DBuildings();setStatus("3D ম্যাপ প্রস্তুত · স্টেশন ও GPS ট্রেন দেখুন");loadStations();if(getSelected())refresh()});
+      map.on("load",()=>{mapReady=true;addSatelliteLayer();add3DBuildings();setStatus("স্যাটেলাইট 3D ম্যাপ প্রস্তুত · স্টেশন ও GPS ট্রেন দেখুন");loadStations();if(getSelected())refresh()});
       map.on("error",()=>{if(!mapReady)setStatus("ম্যাপ টাইল লোডে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।")});
     }catch(e){setStatus("3D ম্যাপ চালু করা যায়নি।")}
   }
@@ -127,6 +151,7 @@
     buildPanel();loadMapLibrary();
     $("#brt3dExpand")?.addEventListener("click",()=>setFullscreen(true));
     $("#brt3dExit")?.addEventListener("click",()=>setFullscreen(false));
+    $("#brt3dSatellite")?.addEventListener("click",toggleSatellite);
     $("#brt3dTilt")?.addEventListener("click",()=>map?.easeTo({pitch:58,bearing:-12,duration:700}));
     $("#brt3dTop")?.addEventListener("click",()=>map?.easeTo({pitch:0,bearing:0,duration:700}));
     $("#brt3dLocate")?.addEventListener("click",()=>{if(marker)map?.easeTo({center:marker.getLngLat(),zoom:13,duration:700});else setStatus("এই ট্রেনের বাস্তব GPS রিপোর্ট পাওয়া যায়নি।")});
