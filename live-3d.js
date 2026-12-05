@@ -35,13 +35,26 @@
     const css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css";document.head.append(css);
     const script=document.createElement("script");script.src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js";script.onload=initMap;script.onerror=()=>setStatus("ম্যাপ লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ যাচাই করুন।");document.head.append(script);
   }
+  function add3DBuildings(){
+    if(!mapReady||map.getLayer("brt-3d-buildings"))return;
+    const building=map.getStyle().layers.find(layer=>layer["source-layer"]==="building"&&layer.source);
+    if(!building)return;
+    try{
+      map.addLayer({id:"brt-3d-buildings",source:building.source,"source-layer":"building",type:"fill-extrusion",
+        minzoom:13,filter:["all",["!=",["get","hide_3d"],true],["has","render_height"]],
+        paint:{"fill-extrusion-color":["interpolate",["linear"],["get","render_height"],0,"#b9c9c5",30,"#8fa9a7",100,"#718b91"],
+          "fill-extrusion-height":["coalesce",["get","render_height"],0],
+          "fill-extrusion-base":["coalesce",["get","render_min_height"],0],
+          "fill-extrusion-opacity":0.82}},building.id);
+    }catch(e){/* 3D buildings are an enhancement; keep the base map usable. */}
+  }
   function initMap(){
     if(map||!window.maplibregl)return;
     try{
       map=new maplibregl.Map({container:"brt3dMap",style:STYLE_URL,center:[90.35,23.75],zoom:6.15,pitch:58,bearing:-12,antialias:true,attributionControl:true});
       map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
       map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:"metric"}),"bottom-left");
-      map.on("load",()=>{mapReady=true;setStatus("ম্যাপ প্রস্তুত · স্টেশন ও GPS ট্রেন দেখুন");loadStations();if(getSelected())refresh()});
+      map.on("load",()=>{mapReady=true;add3DBuildings();setStatus("3D ম্যাপ প্রস্তুত · স্টেশন ও GPS ট্রেন দেখুন");loadStations();if(getSelected())refresh()});
       map.on("error",()=>{if(!mapReady)setStatus("ম্যাপ টাইল লোডে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।")});
     }catch(e){setStatus("3D ম্যাপ চালু করা যায়নি।")}
   }
@@ -100,7 +113,8 @@
       if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("Invalid coordinates");
       if(!mapReady){setStatus("ম্যাপ লোড হচ্ছে; রিপোর্ট পাওয়া গেছে…");return}
       const stale=!!data.stale,reported=new Date(r.reported_at),age=Number.isNaN(reported.getTime())?"সময় অজানা":reported.toLocaleString("bn-BD");
-      const el=document.createElement("div");el.className="brt-train-marker";el.setAttribute("aria-label",train.label);el.textContent="🚆";
+      const el=document.createElement("div");el.className="brt-train-marker";el.setAttribute("aria-label",train.label);
+      el.innerHTML='<svg viewBox="0 0 88 64" role="img" aria-hidden="true"><path d="M10 43 48 8 78 22 40 57Z" fill="#b8cbd2"/><path d="M10 43 40 57 40 63 10 49Z" fill="#31566b"/><path d="M40 57 78 22 78 29 40 63Z" fill="#17394b"/><path d="M19 40 49 13 69 22 39 49Z" fill="#f4f7f7"/><path d="M25 35 34 27 42 31 33 39Z" fill="#4a8395"/><path d="M39 23 48 15 56 19 47 27Z" fill="#4a8395"/><path d="M51 29 60 21 68 25 59 33Z" fill="#4a8395"/><path d="M18 43 39 53 70 25" fill="none" stroke="#d94c3d" stroke-width="3"/><circle cx="29" cy="49" r="3" fill="#142b39"/><circle cx="57" cy="40" r="3" fill="#142b39"/></svg>';
       const popup=new maplibregl.Popup({offset:24,closeButton:false}).setHTML("<strong>"+esc(r.train_label||train.label)+"</strong><br><span>"+(stale?"পুরোনো কমিউনিটি রিপোর্ট":"সর্বশেষ কমিউনিটি GPS")+"</span><br><small>"+esc(age)+"</small>");
       if(!marker)marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([lon,lat]).setPopup(popup).addTo(map);else marker.setLngLat([lon,lat]).setPopup(popup);
       map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),11),pitch:58,bearing:-12,duration:1100});
