@@ -28,7 +28,7 @@
       map=new maplibregl.Map({container:"brt3dMap",style:STYLE_URL,center:[90.35,23.75],zoom:6.15,pitch:58,bearing:-12,antialias:true,attributionControl:true});
       map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
       map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:"metric"}),"bottom-left");
-      map.on("load",()=>{mapReady=true;setStatus("3D ম্যাপ প্রস্তুত · ট্রেন নির্বাচন করে রিপোর্ট দেখুন");});
+      map.on("load",()=>{mapReady=true;setStatus("3D ম্যাপ প্রস্তুত · ট্রেন নির্বাচন করে রিপোর্ট দেখুন");if(getSelected())refresh();});
       map.on("error",()=>{if(!mapReady)setStatus("ম্যাপ টাইল লোডে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।")});
     }catch(e){setStatus("৩D ম্যাপ চালু করা যায়নি।")}
   }
