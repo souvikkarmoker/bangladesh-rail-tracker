@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "notice": "Official dated route snapshots and published service notices; not live train positions. Route records include source-specific validity dates. Intermediate stop times are shown only when the source publishes them.",
+  "notice": "Official dated route snapshots and published service notices; not live train positions. Route records include source-specific validity dates. Intermediate stop times are shown only when the source publishes them. Added Drutojan Express 757/758 full station-by-station timetable from TrainJatri (last updated 2026-08-24), cross-checked against RailMate and Rail.bd pages on 2026-12-05. These are third-party timetable transcriptions, not a new official Bangladesh Railway feed; source verification flags remain false. Confirm times with Bangladesh Railway before travel.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
     "data/stations.json"
   ],
-  "sourceDataChecked": "2026-12-04",
+  "sourceDataChecked": "2026-12-05",
   "officialSource": "Bangladesh Railway E-Ticketing Train Details",
   "routes": [
     {
@@ -2694,6 +2694,342 @@
       ],
       "completeness": "full",
       "notes": "Official ministry release confirms the ordered stopping stations and endpoint departure/arrival times. Intermediate station times and weekly off-day were not stated in the release."
+    },
+    {
+      "trainName": {
+        "en": "Drutojan Express",
+        "bn": "দ্রুতযান এক্সপ্রেস"
+      },
+      "serviceDate": null,
+      "weeklyOffDay": "No",
+      "sourceType": "third-party-schedule-crosscheck",
+      "verified": false,
+      "scheduleVerified": false,
+      "completeness": "full",
+      "checkedOn": "2026-12-05",
+      "sourceUrl": "https://www.trainjatri.com/trains/drutojan-express",
+      "crossCheckUrls": [
+        "https://railmatebd.com/en/trains/757",
+        "https://railmatebd.com/en/trains/758",
+        "https://app.rail.bd/trains/drutojan-express-758"
+      ],
+      "trainId": "train-757-dhaka-panchagarh",
+      "trainNumber": "757",
+      "direction": "Dhaka–Panchagarh",
+      "stops": [
+        {
+          "stationId": "dhaka",
+          "arrival": null,
+          "departure": "08:45 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "biman-bandar",
+          "arrival": "09:08 pm BST",
+          "departure": "09:13 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "09:36 pm BST",
+          "departure": "09:38 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "10:32 pm BST",
+          "departure": "10:34 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "10:54 pm BST",
+          "departure": "10:56 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jamtail",
+          "arrival": "11:17 pm BST",
+          "departure": "11:19 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "11:56 pm BST",
+          "departure": "11:58 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "natore",
+          "arrival": "12:49 am BST",
+          "departure": "12:52 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ahsanganj",
+          "arrival": "01:13 am BST",
+          "departure": "01:16 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "santahar",
+          "arrival": "01:55 am BST",
+          "departure": "02:00 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "akkelpur",
+          "arrival": "02:20 am BST",
+          "departure": "02:22 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joypurhat",
+          "arrival": "02:37 am BST",
+          "departure": "02:39 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "panchbibi",
+          "arrival": "02:50 am BST",
+          "departure": "02:52 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "birampur",
+          "arrival": "03:12 am BST",
+          "departure": "03:14 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "fulbari",
+          "arrival": "03:25 am BST",
+          "departure": "03:27 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "parbatipur",
+          "arrival": "03:50 am BST",
+          "departure": "04:10 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chirirbandar",
+          "arrival": "04:25 am BST",
+          "departure": "04:27 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dinajpur",
+          "arrival": "04:45 am BST",
+          "departure": "04:50 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "setabganj",
+          "arrival": "05:20 am BST",
+          "departure": "05:22 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "pirganj",
+          "arrival": "05:36 am BST",
+          "departure": "05:39 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "thakurgaon-road",
+          "arrival": "06:02 am BST",
+          "departure": "06:05 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ruhia",
+          "arrival": "06:22 am BST",
+          "departure": "06:38 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kismat",
+          "arrival": "06:47 am BST",
+          "departure": "06:49 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "panchagarh",
+          "arrival": "07:10 am BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
+    },
+    {
+      "trainName": {
+        "en": "Drutojan Express",
+        "bn": "দ্রুতযান এক্সপ্রেস"
+      },
+      "serviceDate": null,
+      "weeklyOffDay": "No",
+      "sourceType": "third-party-schedule-crosscheck",
+      "verified": false,
+      "scheduleVerified": false,
+      "completeness": "full",
+      "checkedOn": "2026-12-05",
+      "sourceUrl": "https://www.trainjatri.com/trains/drutojan-express",
+      "crossCheckUrls": [
+        "https://railmatebd.com/en/trains/757",
+        "https://railmatebd.com/en/trains/758",
+        "https://app.rail.bd/trains/drutojan-express-758"
+      ],
+      "trainId": "train-758-panchagarh-dhaka",
+      "trainNumber": "758",
+      "direction": "Panchagarh–Dhaka",
+      "stops": [
+        {
+          "stationId": "panchagarh",
+          "arrival": null,
+          "departure": "07:20 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "kismat",
+          "arrival": "07:36 am BST",
+          "departure": "07:38 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ruhia",
+          "arrival": "07:46 am BST",
+          "departure": "07:48 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "thakurgaon-road",
+          "arrival": "08:02 am BST",
+          "departure": "08:05 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "pirganj",
+          "arrival": "08:46 am BST",
+          "departure": "08:48 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "setabganj",
+          "arrival": "09:02 am BST",
+          "departure": "09:04 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dinajpur",
+          "arrival": "09:36 am BST",
+          "departure": "09:46 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chirirbandar",
+          "arrival": "10:05 am BST",
+          "departure": "10:07 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "parbatipur",
+          "arrival": "10:25 am BST",
+          "departure": "10:45 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "fulbari",
+          "arrival": "11:03 am BST",
+          "departure": "11:06 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "birampur",
+          "arrival": "11:17 am BST",
+          "departure": "11:20 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "panchbibi",
+          "arrival": "11:40 am BST",
+          "departure": "11:42 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joypurhat",
+          "arrival": "11:53 am BST",
+          "departure": "11:56 am BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "akkelpur",
+          "arrival": "12:09 pm BST",
+          "departure": "12:11 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "santahar",
+          "arrival": "12:35 pm BST",
+          "departure": "12:40 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ahsanganj",
+          "arrival": "01:14 pm BST",
+          "departure": "01:16 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "natore",
+          "arrival": "01:38 pm BST",
+          "departure": "01:41 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ishwardi-bypass",
+          "arrival": "02:26 pm BST",
+          "departure": "02:28 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "chatmohar",
+          "arrival": "02:48 pm BST",
+          "departure": "02:51 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "jamtail",
+          "arrival": "03:28 pm BST",
+          "departure": "03:30 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "ibrahimabad",
+          "arrival": "03:56 pm BST",
+          "departure": "03:58 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "tangail",
+          "arrival": "04:18 pm BST",
+          "departure": "04:28 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "joydebpur",
+          "arrival": "05:48 pm BST",
+          "departure": "05:53 pm BST",
+          "haltVerified": true
+        },
+        {
+          "stationId": "dhaka",
+          "arrival": "06:55 pm BST",
+          "departure": null,
+          "haltVerified": true
+        }
+      ]
     }
   ],
   "stations": [
@@ -6461,7 +6797,7 @@
         "bn": "গোয়ালন্দ ঘাট"
       },
       "nameBnSource": "Rajbari District Administration district branding PDF; Bangladesh Railway Information Book 2016 cross-reference",
-            "nameBnChecked": "2026-12-04",
+      "nameBnChecked": "2026-12-04",
       "searchNames": [
         "Goaland Ghat"
       ],
@@ -6598,7 +6934,7 @@
         "bn": "নেত্রকোনা কোর্ট"
       },
       "nameBnSource": "BD Train Info station directory; Mapcarta Netrokona Court Railway Station entry",
-            "nameBnChecked": "2026-12-04",
+      "nameBnChecked": "2026-12-04",
       "searchNames": [
         "Netrokona Court",
         "netrokona court"
@@ -6810,7 +7146,7 @@
         "bn": "শ্রীনগর"
       },
       "nameBnSource": "Rail.bd Sreenagar station page; TrainKothay station directory",
-            "nameBnChecked": "2026-12-04",
+      "nameBnChecked": "2026-12-04",
       "searchNames": [
         "Sreenagar",
         "sreenagar"
