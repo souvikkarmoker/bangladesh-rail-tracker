@@ -20,6 +20,9 @@ on:
       - "reference/railo-source/**"
       - "scripts/**"
       - "app.js"
+      - "live-3d.js"
+      - "index.html"
+      - "styles.css"
       - "railo-routes.js"
       - ".github/workflows/data-quality.yml"
   workflow_dispatch:
