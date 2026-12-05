@@ -105,17 +105,44 @@ function renderResults(items,summary){
  if(!items.length){list.append(showEmpty("এই রুটে প্রকাশিত ডেটায় কোনো সরাসরি ট্রেন পাওয়া যায়নি।"));return}
  items.forEach(t=>list.append(makeCard(t)));
 }
+let stationTrainIndex=null;
+const stationTrainIndexReady=fetch("/data/station-train-index.json",{headers:{Accept:"application/json"}})
+ .then(response=>{if(!response.ok)throw new Error("Station train index HTTP "+response.status);return response.json()})
+ .then(data=>{if(!Array.isArray(data.stations))throw new Error("Invalid station train index");stationTrainIndex=data;return data})
+ .catch(error=>{console.warn("Station train index unavailable:",error);return null});
+function stationPairEntry(value){
+ const q=clean(value).toLocaleLowerCase("bn");
+ return stationTrainIndex?.stations.find(item=>[item.b,item.e,...(item.x||[])].some(name=>clean(name).toLocaleLowerCase("bn")===q))||null;
+}
+function trainNumberKey(value){return clean(value).replace(/^0+(?=\\d)/,"")}
+function makeStationPairCard(records,station){
+ const first=records[0],card=document.createElement("article");card.className="station-pair-item";
+ const title=document.createElement("h3");title.textContent=(first.t||"ট্রেনের নাম পাওয়া যায়নি")+" · "+first.n;
+ const route=document.createElement("p");route.textContent="স্টেশন-জোড়া তথ্য: "+station+" ↔ "+[...new Set(records.map(r=>r.ob).filter(Boolean))].slice(0,4).join(" · ");
+ const timing=document.createElement("p");const times=[...new Set(records.flatMap(r=>[r.a?"আগমন "+r.a:"",r.d?"ছাড়ে "+r.d:""].filter(Boolean)))];timing.textContent=times.length?times.join(" · "):"এই রেকর্ডে নির্দিষ্ট সময় উল্লেখ নেই";
+ const meta=document.createElement("small");meta.textContent="তৃতীয়-পক্ষের প্রকাশিত সময়সূচি · স্বাধীনভাবে যাচাই প্রয়োজন · তথ্য-স্ন্যাপশট "+(stationTrainIndex?.checked||"তারিখ অজানা");
+ const source=document.createElement("a");source.href=first.u;source.target="_blank";source.rel="noopener";source.textContent="তথ্যসূত্র দেখুন";source.className="route-source-link";
+ card.append(title,route,timing,meta,source);return card;
+}
 function renderBoard(station){
  const board=document.querySelector("#stationBoardResults");board.replaceChildren();
  if(!station){board.append(showEmpty("একটি স্টেশন নির্বাচন করুন।"));return}
  const detailed=window.BRT_RAILO?.atStation(station)||[];
- const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
- const direct=trains.filter(t=>(stationName(t.origin)===station||stationName(t.destination)===station)&&!detailedNumbers.has(publishedTrainNumber(t)));
- const matches=[...detailed,...direct];
- const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · তারিখযুক্ত রুট স্ন্যাপশটে "+matches.length+"টি ট্রেন (লাইভ স্টেশন বোর্ড নয়)";board.append(heading);
- if(!matches.length){board.append(showEmpty("এই স্টেশনের জন্য প্রকাশিত ডেটায় কোনো ট্রেন পাওয়া যায়নি।"));return}
- const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeCard(t)));board.append(grid);
+ const detailedNumbers=new Set(detailed.map(t=>trainNumberKey(publishedTrainNumber(t))).filter(Boolean));
+ const direct=trains.filter(t=>(stationName(t.origin)===station||stationName(t.destination)===station)&&!detailedNumbers.has(trainNumberKey(publishedTrainNumber(t))));
+ const known=new Set([...detailed,...direct].map(t=>trainNumberKey(publishedTrainNumber(t))).filter(Boolean));
+ const entry=stationPairEntry(station),groups=new Map();
+ (entry?.r||[]).forEach(record=>{const key=trainNumberKey(record.n);if(!key||known.has(key))return;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(record)});
+ const pairGroups=[...groups.values()],matches=[...detailed,...direct],total=matches.length+pairGroups.length;
+ const heading=document.createElement("p");heading.className="result-summary";heading.textContent=station+" · "+total+"টি ট্রেনের তথ্য পাওয়া গেছে (তারিখযুক্ত প্রকাশিত রেকর্ড; লাইভ বোর্ড নয়)";board.append(heading);
+ if(matches.length){const grid=document.createElement("div");grid.className="train-list";matches.forEach(t=>grid.append(makeCard(t)));board.append(grid)}
+ if(pairGroups.length){
+  const note=document.createElement("p");note.className="station-data-notice";note.textContent="নিচের তথ্যগুলো Gojatra-র প্রকাশিত দুই-স্টেশনের সময়সূচি রেকর্ড। এগুলো পূর্ণাঙ্গ রুট বা বাংলাদেশ রেলওয়ের লাইভ/সরকারি স্টেশন বোর্ড নয়। যাত্রার আগে অফিসিয়াল সময়সূচি যাচাই করুন।";board.append(note);
+  const grid=document.createElement("div");grid.className="station-pair-list";pairGroups.forEach(group=>grid.append(makeStationPairCard(group,station)));board.append(grid);
+ }
+ if(!total){board.append(showEmpty(stationTrainIndex?"এই স্টেশনের জন্য সংরক্ষিত উৎসে ট্রেনের রেকর্ড পাওয়া যায়নি। এর অর্থ এই নয় যে স্টেশনে কোনো ট্রেন চলে না।":"স্টেশন-ট্রেন ডেটাবেস এখন লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"))}
 }
+stationTrainIndexReady.then(()=>{if(boardSelect?.value)renderBoard(boardSelect.value)});
 async function loadSchedules(){
  dataStatus.textContent="ডেটা লোড হচ্ছে…";
  try{
