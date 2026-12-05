@@ -10,6 +10,8 @@ for (const route of data.records) {
   assert.equal(route.officiallyVerified, false);
   assert.equal(route.scheduleVerified, false);
   assert.ok(["secondary-detailed", "partial"].includes(route.completeness));
+  assert.ok(["No", "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].includes(route.weeklyOffDay));
+  assert.ok(Array.isArray(route.daysOff));
   let previous = 0;
   for (const stop of route.routeStops) {
     assert.ok(stop.sequence > previous, "Stop sequence must increase");
