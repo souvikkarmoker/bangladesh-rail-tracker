@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "Secondary rail.bd train-detail-page extraction, checked 2026-12-05. Independent third-party publication, not Bangladesh Railway's direct API. Only pages crawled in this batch are included; missing pages are not assumed absent. Detailed route stops are candidate timetable facts, not official verification or live GPS.",
+  "notice": "Secondary rail.bd train-detail-page extraction, checked 2026-12-05. Independent third-party publication, not Bangladesh Railway's direct API. Only pages crawled in this batch are included; missing pages are not assumed absent. Detailed route stops are candidate timetable facts, not official verification or live GPS. Unknown weekly off-days remain null.",
   "source": "https://app.rail.bd/open-data",
   "sourcePolicy": "ODC-BY 1.0 applies to the published open-data API; this detail-page-derived stop catalogue is kept clearly attributed and secondary. Verify travel details with Bangladesh Railway before use.",
   "checkedOn": "2026-12-05",
@@ -8,6 +8,8 @@
     {
       "trainNameBn": "কন্টেইনার এক্সপ্রেস",
       "trainNumber": "602",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/container-express-602",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -37,6 +39,8 @@
     {
       "trainNameBn": "ভাওয়াল মেইল",
       "trainNumber": "56",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/bhawal-mail-56",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -298,6 +302,8 @@
     {
       "trainNameBn": "যমুনা এক্সপ্রেস",
       "trainNumber": "746",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/jamuna-express-746",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -415,6 +421,8 @@
     {
       "trainNameBn": "ময়মনসিংহ মেইল",
       "trainNumber": "38",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/mymensingh-mail-38",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -876,6 +884,8 @@
     {
       "trainNameBn": "উত্তরা এক্সপ্রেস",
       "trainNumber": "32",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/uttara-32",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1121,6 +1131,8 @@
     {
       "trainNameBn": "কন্টেইনার এক্সপ্রেস",
       "trainNumber": "604",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/container-express-604",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1150,6 +1162,8 @@
     {
       "trainNameBn": "ঢাকা-নারায়ণগঞ্জ কমিউটার",
       "trainNumber": "1102",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/danrg-04-30-1102",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1219,6 +1233,8 @@
     {
       "trainNameBn": "বলাকা কমিউটার",
       "trainNumber": "49",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/balaka-commuter-49",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1392,6 +1408,10 @@
     {
       "trainNameBn": "বরেন্দ্র এক্সপ্রেস",
       "trainNumber": "732",
+      "weeklyOffDay": "Sunday",
+      "daysOff": [
+        "Sunday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/barendra-express-732",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1541,6 +1561,10 @@
     {
       "trainNameBn": "চন্দনা কমিউটার",
       "trainNumber": "121",
+      "weeklyOffDay": "Friday",
+      "daysOff": [
+        "Friday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/chandana-com-121",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1570,6 +1594,8 @@
     {
       "trainNameBn": "কন্টেইনার এক্সপ্রেস",
       "trainNumber": "601",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/container-express-601",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1599,6 +1625,8 @@
     {
       "trainNameBn": "ঢাকা মেইল / কমিউটার",
       "trainNumber": "99",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/dhaka-com-99",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -1828,6 +1856,8 @@
     {
       "trainNameBn": "জামালপুর কমিউটার",
       "trainNumber": "52",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/jamalpur-commuter-52",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2009,6 +2039,8 @@
     {
       "trainNameBn": "মেঘনা এক্সপ্রেস",
       "trainNumber": "730",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/meghna-express-730",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2118,6 +2150,8 @@
     {
       "trainNameBn": "তিতাস কমিউটার",
       "trainNumber": "33",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/titash-commuter-33",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2275,6 +2309,10 @@
     {
       "trainNameBn": "তুরাগ অরুণা কমিউটার",
       "trainNumber": "1001",
+      "weeklyOffDay": "Friday",
+      "daysOff": [
+        "Friday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/turag-aruna-1001",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2320,6 +2358,10 @@
     {
       "trainNameBn": "তুরাগ কমিউটার-1",
       "trainNumber": null,
+      "weeklyOffDay": "Friday",
+      "daysOff": [
+        "Friday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/turag-commuter-1",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2349,6 +2391,10 @@
     {
       "trainNameBn": "জয়দেবপুর কমিউটার-1",
       "trainNumber": null,
+      "weeklyOffDay": "Saturday",
+      "daysOff": [
+        "Saturday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/joydebpur-commuter-1--20",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2378,6 +2424,10 @@
     {
       "trainNameBn": "জয়দেবপুর কমিউটার অরুণা",
       "trainNumber": "2001",
+      "weeklyOffDay": "Saturday",
+      "daysOff": [
+        "Saturday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/joydevpur-com-aruna-2001",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2423,6 +2473,8 @@
     {
       "trainNameBn": "দেওয়ানগঞ্জ কমিউটার",
       "trainNumber": "47",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/dewanganj-commuter-47",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2588,6 +2640,8 @@
     {
       "trainNameBn": "নারায়ণগঞ্জ-ঢাকা কমিউটার",
       "trainNumber": "1101",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/nrgda-05-45-1101",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2657,6 +2711,10 @@
     {
       "trainNameBn": "শৈকত এক্সপ্রেস",
       "trainNumber": "821",
+      "weeklyOffDay": "Monday",
+      "daysOff": [
+        "Monday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/shaikat-express-821",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2758,6 +2816,10 @@
     {
       "trainNameBn": "বনলতা এক্সপ্রেস",
       "trainNumber": "792",
+      "weeklyOffDay": "Friday",
+      "daysOff": [
+        "Friday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/banalata-express-792",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2795,6 +2857,10 @@
     {
       "trainNameBn": "চট্টলা এক্সপ্রেস",
       "trainNumber": "801",
+      "weeklyOffDay": "Friday",
+      "daysOff": [
+        "Friday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/chattala-express-801",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -2936,6 +3002,10 @@
     {
       "trainNameBn": "চিলাহাটি এক্সপ্রেস",
       "trainNumber": "806",
+      "weeklyOffDay": "Saturday",
+      "daysOff": [
+        "Saturday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/chilahati-express-806",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -3069,6 +3139,10 @@
     {
       "trainNameBn": "ধূমকেতু এক্সপ্রেস",
       "trainNumber": "769",
+      "weeklyOffDay": "Thursday",
+      "daysOff": [
+        "Thursday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/dhumketu-express-769",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -3194,6 +3268,8 @@
     {
       "trainNameBn": "দোলনচাঁপা এক্সপ্রেস",
       "trainNumber": "768",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/dolonchapa-express-768",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -3399,6 +3475,10 @@
     {
       "trainNameBn": "জাহানাবাদ এক্সপ্রেস",
       "trainNumber": "825",
+      "weeklyOffDay": "Monday",
+      "daysOff": [
+        "Monday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/jahanabad-express-825",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -3476,6 +3556,8 @@
     {
       "trainNameBn": "লালমনি এক্সপ্রেস",
       "trainNumber": "64",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/lalmoni-com-2-64",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -3569,6 +3651,8 @@
     {
       "trainNameBn": "মহানন্দা এক্সপ্রেস",
       "trainNumber": "16",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/mahananda-dn-16",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -3950,6 +4034,10 @@
     {
       "trainNameBn": "সাগরদাঁড়ি এক্সপ্রেস",
       "trainNumber": "762",
+      "weeklyOffDay": "Monday",
+      "daysOff": [
+        "Monday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/sagardari-express-762",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4067,6 +4155,10 @@
     {
       "trainNameBn": "সিরাজগঞ্জ এক্সপ্রেস",
       "trainNumber": "775",
+      "weeklyOffDay": "Saturday",
+      "daysOff": [
+        "Saturday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/sirajganj-express-775",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4176,6 +4268,10 @@
     {
       "trainNameBn": "উপকূল এক্সপ্রেস",
       "trainNumber": "711",
+      "weeklyOffDay": "Wednesday",
+      "daysOff": [
+        "Wednesday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/upakul-express-711",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4309,6 +4405,8 @@
     {
       "trainNameBn": "বগুড়া কমিউটার",
       "trainNumber": "20",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/bogura-com-20",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4562,6 +4660,8 @@
     {
       "trainNameBn": "রামসাগর এক্সপ্রেস",
       "trainNumber": "59",
+      "weeklyOffDay": "No",
+      "daysOff": [],
       "sourceUrl": "https://app.rail.bd/trains/ramsagar-59",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4735,6 +4835,10 @@
     {
       "trainNameBn": "বেতনা কমিউটার",
       "trainNumber": "53",
+      "weeklyOffDay": "Tuesday",
+      "daysOff": [
+        "Tuesday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/betona-com-53",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4812,6 +4916,10 @@
     {
       "trainNameBn": "কালনী এক্সপ্রেস",
       "trainNumber": "774",
+      "weeklyOffDay": "Friday",
+      "daysOff": [
+        "Friday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/kalni-express-774",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4929,6 +5037,10 @@
     {
       "trainNameBn": "পর্যটক এক্সপ্রেস",
       "trainNumber": "816",
+      "weeklyOffDay": "Wednesday",
+      "daysOff": [
+        "Wednesday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/parjatak-express-816",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -4974,6 +5086,10 @@
     {
       "trainNameBn": "পারাবত এক্সপ্রেস",
       "trainNumber": "709",
+      "weeklyOffDay": "Monday",
+      "daysOff": [
+        "Monday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/parabat-express-709",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
@@ -5075,6 +5191,10 @@
     {
       "trainNameBn": "তিতুমীর এক্সপ্রেস",
       "trainNumber": "733",
+      "weeklyOffDay": "Wednesday",
+      "daysOff": [
+        "Wednesday"
+      ],
       "sourceUrl": "https://app.rail.bd/trains/titumir-express-733",
       "checkedOn": "2026-12-05",
       "sourceType": "third-party-detail-page",
