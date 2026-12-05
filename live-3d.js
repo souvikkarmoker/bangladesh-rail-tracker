@@ -76,7 +76,7 @@
       map=new maplibregl.Map({container:"brt3dMap",style:STYLE_URL,center:[90.35,23.75],zoom:6.15,pitch:58,bearing:-12,antialias:true,attributionControl:true});
       map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
       map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:"metric"}),"bottom-left");
-      const markReady=()=>{if(styleReadyHandled||!map||!map.isStyleLoaded())return;styleReadyHandled=true;mapReady=true;addSatelliteLayer();add3DBuildings();setStatus("স্যাটেলাইট 3D ম্যাপ প্রস্তুত · স্টেশন ও GPS ট্রেন দেখুন");loadStations();if(pendingSelection){const pending=pendingSelection;pendingSelection=null;if(pending.type==="train")showTrainRoute(pending.value);else selectStationOnMap(pending.value.name,pending.value)}else if(getSelected())refresh()};
+      const markReady=()=>{if(styleReadyHandled||!map)return;let style;try{style=map.getStyle()}catch{return}if(!style||!Array.isArray(style.layers)||!style.layers.length)return;styleReadyHandled=true;mapReady=true;try{addSatelliteLayer();add3DBuildings()}catch(e){/* Keep the base map usable if an optional overlay fails. */}setStatus("ম্যাপ প্রস্তুত · স্টেশন ও GPS ট্রেন দেখুন");loadStations();if(pendingSelection){const pending=pendingSelection;pendingSelection=null;if(pending.type==="train")showTrainRoute(pending.value);else selectStationOnMap(pending.value.name,pending.value)}else if(getSelected())refresh()};
       map.on("style.load",markReady);map.on("styledata",markReady);map.on("load",markReady);map.on("idle",markReady);setTimeout(markReady,3500);
       map.on("error",()=>{if(!mapReady)setStatus("ম্যাপ টাইল লোডে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।")});
     }catch(e){setStatus("3D ম্যাপ চালু করা যায়নি।")}
