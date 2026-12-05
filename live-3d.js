@@ -4,7 +4,7 @@
   const STYLE_URL={version:8,sources:{"brt-osm-base":{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"brt-osm-base-layer",type:"raster",source:"brt-osm-base"}]};
   const NOMINATIM="https://nominatim.openstreetmap.org/search";
   const BOUNDS="20.5,88.0,26.7,92.7";
-  let map=null, marker=null, mapReady=false, fallbackMap=null, fallbackReady=false, fallbackTrainMarker=null, fallbackSelectionLayer=null, fallbackStationsLayer=null, fallbackSatelliteLayer=null, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, lastSelectedTrain=null, lastSelectedStation=null, styleReadyHandled=false, geocodeCache=new Map(), lastGeocodeAt=0;
+  let map=null, marker=null, mapReady=false, fallbackMap=null, fallbackReady=false, fallbackTrainMarker=null, fallbackSelectionLayer=null, fallbackStationsLayer=null, fallbackSatelliteLayer=null, fallbackRailwayLayer=null, railwayGeoJSON=null, railwayFeatureCount=0, railwayLoading=false, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, lastSelectedTrain=null, lastSelectedStation=null, styleReadyHandled=false, geocodeCache=new Map(), lastGeocodeAt=0;
   const $=s=>document.querySelector(s);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function buildPanel(){
@@ -12,7 +12,7 @@
     if(!host||$("#brt3dPanel"))return;
     const panel=document.createElement("section");
     panel.className="live3d-panel";panel.id="brt3dPanel";panel.setAttribute("aria-label","লাইভ ট্রেন ও স্টেশন ম্যাপ");
-    panel.innerHTML='<div class="live3d-head"><div><p class="eyebrow">LIVE JOURNEY VIEW</p><h3>লাইভ ট্রেন ও স্টেশন ম্যাপ</h3><p>বাস্তব GPS রিপোর্ট ও OpenStreetMap স্টেশন ডেটা</p></div><div class="live3d-head-actions"><span class="live3d-pill">3D MAP</span><button type="button" id="brt3dExpand" aria-label="পূর্ণ পর্দায় ম্যাপ দেখুন">⛶ পূর্ণ পর্দা</button></div></div><div class="live3d-map-wrap"><div id="brt3dMap" role="application" aria-label="বাংলাদেশের ট্রেন ও স্টেশন ম্যাপ"></div><div class="live3d-overlay"><strong id="brt3dMapTitle">বাংলাদেশ · রেল নেটওয়ার্ক</strong><span id="brt3dMapSubtitle">স্টেশন মার্কার লোড হচ্ছে…</span></div><div class="live3d-map-tools"><button type="button" id="brt3dSatellite" aria-pressed="true">স্যাটেলাইট</button><button type="button" id="brt3dTilt">3D</button><button type="button" id="brt3dTop">2D</button><button type="button" id="brt3dLocate">ট্রেন</button></div><div class="live3d-map-legend"><span><i class="station-legend"></i> স্টেশন</span><span><i class="train-legend"></i> GPS ট্রেন</span></div></div><div class="live3d-journey-card"><div class="live3d-journey-top"><div><small>নির্বাচিত ট্রেন</small><strong id="brt3dTrain">ট্রেন নির্বাচন করুন</strong><span id="brt3dUpdated">কোনো অবস্থান অনুমান করে দেখানো হয় না</span></div><div class="live3d-speed"><b id="brt3dSpeed">—</b><small>কিমি/ঘণ্টা</small></div></div><div class="live3d-status" role="status"><i class="live3d-dot" id="brt3dDot"></i><span id="brt3dStatus">ম্যাপ প্রস্তুত হচ্ছে…</span></div><div class="live3d-station-info"><span id="brt3dStationCount">স্টেশন ডেটা লোড হচ্ছে…</span><span>রুট/সময়সূচি: rail.bd · স্টেশন/রেললাইন: OpenStreetMap</span></div><div class="live3d-sources"><a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">রেল ডেটা</a><a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a><span>Satellite: Esri World Imagery</span></div><div class="live3d-controls"><button type="button" id="brt3dRefresh">রিপোর্ট রিফ্রেশ</button><button type="button" id="brt3dExit" hidden>ম্যাপ বন্ধ করুন</button></div></div>';
+    panel.innerHTML='<div class="live3d-head"><div><p class="eyebrow">LIVE JOURNEY VIEW</p><h3>লাইভ ট্রেন ও স্টেশন ম্যাপ</h3><p>বাস্তব GPS রিপোর্ট ও OpenStreetMap স্টেশন ডেটা</p></div><div class="live3d-head-actions"><span class="live3d-pill">3D MAP</span><button type="button" id="brt3dExpand" aria-label="পূর্ণ পর্দায় ম্যাপ দেখুন">⛶ পূর্ণ পর্দা</button></div></div><div class="live3d-map-wrap"><div id="brt3dMap" role="application" aria-label="বাংলাদেশের ট্রেন ও স্টেশন ম্যাপ"></div><div class="live3d-overlay"><strong id="brt3dMapTitle">বাংলাদেশ · রেল নেটওয়ার্ক</strong><span id="brt3dMapSubtitle">স্টেশন মার্কার লোড হচ্ছে…</span></div><div class="live3d-map-tools"><button type="button" id="brt3dSatellite" aria-pressed="true">স্যাটেলাইট</button><button type="button" id="brt3dTilt">3D</button><button type="button" id="brt3dTop">2D</button><button type="button" id="brt3dLocate">ট্রেন</button></div><div class="live3d-map-legend"><span><i class="station-legend"></i> স্টেশন</span><span><i class="train-legend"></i> GPS ট্রেন</span></div></div><div class="live3d-journey-card"><div class="live3d-journey-top"><div><small>নির্বাচিত ট্রেন</small><strong id="brt3dTrain">ট্রেন নির্বাচন করুন</strong><span id="brt3dUpdated">কোনো অবস্থান অনুমান করে দেখানো হয় না</span></div><div class="live3d-speed"><b id="brt3dSpeed">—</b><small>কিমি/ঘণ্টা</small></div></div><div class="live3d-status" role="status"><i class="live3d-dot" id="brt3dDot"></i><span id="brt3dStatus">ম্যাপ প্রস্তুত হচ্ছে…</span></div><div class="live3d-station-info"><span id="brt3dStationCount">স্টেশন ডেটা লোড হচ্ছে…</span><span>রুট/সময়সূচি: rail.bd · স্টেশন/রেললাইন: OpenStreetMap</span></div><div class="live3d-sources"><a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">রেল ডেটা</a><a href="https://railway.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ রেলওয়ে</a><a href="https://gisgeeks.com/datasets/bangladesh-osm-railways" target="_blank" rel="noopener">রেললাইন ও স্টেশন: OSM / GISGeeks</a><span>© OpenStreetMap contributors · GISGeeks · Esri imagery</span></div><div class="live3d-controls"><button type="button" id="brt3dRefresh">রিপোর্ট রিফ্রেশ</button><button type="button" id="brt3dExit" hidden>ম্যাপ বন্ধ করুন</button></div></div>';
     host.insertAdjacentElement("afterend",panel);
   }
   function setStatus(message,active=false){
@@ -202,6 +202,42 @@
     else{showSelection([],train.label);setStatus("ট্রেন নির্বাচন হয়েছে; রুট স্টেশনের মানচিত্র অবস্থান পাওয়া যায়নি। বাস্তব GPS রিপোর্ট এলে ট্রেন মার্কার দেখাবে।")}
   }
   function clearMarker(){if(marker){marker.remove();marker=null}if(fallbackTrainMarker&&fallbackMap){fallbackMap.removeLayer(fallbackTrainMarker);fallbackTrainMarker=null}}
+  function addRailwayLayer(geojson){
+    if(!geojson||!Array.isArray(geojson.features))return;
+    if(fallbackReady){
+      if(fallbackRailwayLayer)fallbackMap.removeLayer(fallbackRailwayLayer);
+      fallbackRailwayLayer=L.geoJSON(geojson,{style:feature=>({color:feature?.properties?.railway==="subway"?"#8f9de0":feature?.properties?.railway==="narrow_gauge"?"#d99c51":"#d7b45b",weight:2,opacity:.72,lineCap:"round",lineJoin:"round"})}).addTo(fallbackMap);
+      fallbackRailwayLayer.bringToBack();
+      updateStationCount();
+      return;
+    }
+    if(!mapReady)return;
+    if(map.getSource("brt-railway-network")){map.getSource("brt-railway-network").setData(geojson);updateStationCount();return}
+    map.addSource("brt-railway-network",{type:"geojson",data:geojson});
+    const before=map.getLayer("brt-station-clusters")?"brt-station-clusters":undefined;
+    map.addLayer({id:"brt-railway-network-layer",type:"line",source:"brt-railway-network",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["match",["get","railway"],"subway","#8f9de0","narrow_gauge","#d99c51","#d7b45b"],"line-width":["interpolate",["linear"],["zoom"],4,.7,8,1.3,12,2.4,16,3.2],"line-opacity":.72}},before);
+    updateStationCount();
+  }
+  async function loadRailwayNetwork(){
+    if(railwayGeoJSON){addRailwayLayer(railwayGeoJSON);return}
+    if(railwayLoading)return;
+    railwayLoading=true;
+    const paths=Array.from({length:10},(_,i)=>"/data/osm-railway-lines/part-"+String(i+1).padStart(2,"0")+".geojson");
+    try{
+      const responses=await Promise.all(paths.map(url=>fetch(url,{headers:{Accept:"application/geo+json,application/json"}})));
+      if(responses.some(response=>!response.ok))throw new Error("Railway line dataset HTTP error");
+      const chunks=await Promise.all(responses.map(response=>response.json()));
+      const features=chunks.flatMap(chunk=>Array.isArray(chunk.features)?chunk.features:[]);
+      if(features.length!==2875)throw new Error("Railway line feature count mismatch: "+features.length);
+      railwayGeoJSON={type:"FeatureCollection",features};
+      railwayFeatureCount=features.length;
+      addRailwayLayer(railwayGeoJSON);
+      setStatus("OSM অবকাঠামো লোড হয়েছে · "+stationCount+"টি স্টেশন/হল্ট · "+railwayFeatureCount.toLocaleString("en-US")+"টি রেললাইন ফিচার · ট্রেনের লাইভ অবস্থান নয়");
+    }catch(error){
+      console.warn("OSM railway network unavailable:",error);
+      setStatus("স্টেশন ম্যাপ চালু আছে; OSM রেললাইন লেয়ার লোড হয়নি।");
+    }finally{railwayLoading=false}
+  }
   function addStationLayer(geojson){
     if(fallbackReady){if(fallbackStationsLayer)fallbackMap.removeLayer(fallbackStationsLayer);fallbackStationsLayer=L.geoJSON(geojson,{pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:4,color:"#24566b",weight:1.5,fillColor:"#eaf6ef",fillOpacity:.95}),onEachFeature:(feature,layer)=>layer.bindPopup("<strong>"+esc(feature.properties?.name_bn||feature.properties?.name||"রেলওয়ে স্টেশন")+"</strong><br><small>OpenStreetMap স্টেশন ডেটা</small>")}).addTo(fallbackMap);return}
     if(!mapReady)return;
@@ -222,11 +258,25 @@
     return {type:"Feature",geometry:{type:"Point",coordinates:[lon,lat]},properties:{name:tags.name||tags["name:en"]||"Railway station",name_en:tags["name:en"]||"",name_bn:tags["name:bn"]||tags["name:local"]||"",alt_name:tags.alt_name||tags["alt_name:en"]||"",railway:tags.railway||"station"}};
   }
   async function loadStations(){
-    const cached=(()=>{try{const v=JSON.parse(localStorage.getItem("brt-osm-stations")||"null");return v&&Date.now()-v.savedAt<86400000?v.data:null}catch{return null}})();
-    if(cached){stationFeatures=cached.features||[];stationCount=stationFeatures.length;addStationLayer(cached);updateStationCount();applyCurrentSelection();return}
-    const label=$("#brt3dStationCount"),sub=$("#brt3dMapSubtitle");
-    if(label)label.textContent="স্টেশন সার্চে অবস্থান খোঁজা হবে";
-    if(sub)sub.textContent="স্টেশন নির্বাচন করলে OpenStreetMap থেকে অবস্থান খোঁজা হবে";
+    const cached=(()=>{try{const v=JSON.parse(localStorage.getItem("brt-osm-stations-v2")||"null");return v&&Date.now()-v.savedAt<7*86400000?v.data:null}catch{return null}})();
+    try{
+      let data=cached;
+      if(!data){
+        const response=await fetch("/data/osm-railway-stations-2026-11.geojson",{headers:{Accept:"application/geo+json,application/json"}});
+        if(!response.ok)throw new Error("OSM station dataset HTTP "+response.status);
+        data=await response.json();
+        if(data.type!=="FeatureCollection"||!Array.isArray(data.features)||data.features.length!==444)throw new Error("Invalid OSM station feature collection");
+        try{localStorage.setItem("brt-osm-stations-v2",JSON.stringify({savedAt:Date.now(),data}))}catch{}
+      }
+      stationFeatures=data.features||[];stationCount=stationFeatures.length;
+      addStationLayer(data);updateStationCount();loadRailwayNetwork();applyCurrentSelection();
+    }catch(error){
+      console.warn("OSM station dataset unavailable:",error);
+      const label=$("#brt3dStationCount"),sub=$("#brt3dMapSubtitle");
+      if(label)label.textContent="স্টেশন ডেটা লোড হয়নি · সার্চে অবস্থান খোঁজা হবে";
+      if(sub)sub.textContent="স্টেশন নির্বাচন করলে OpenStreetMap থেকে অবস্থান খোঁজা হবে";
+      loadRailwayNetwork();
+    }
   }
   function applyCurrentSelection(){
     if(lastSelectedTrain){showTrainRoute(lastSelectedTrain);return}
@@ -237,8 +287,8 @@
   }
   function updateStationCount(){
     const label=$("#brt3dStationCount"),sub=$("#brt3dMapSubtitle");
-    if(label)label.textContent=stationCount+"টি OpenStreetMap স্টেশন/হল্ট লোড হয়েছে";
-    if(sub)sub.textContent=stationCount+"টি স্টেশন মার্কার · জুম করলে নাম দেখা যাবে";
+    if(label)label.textContent=stationCount+"টি OSM স্টেশন/হল্ট · "+(railwayFeatureCount?railwayFeatureCount.toLocaleString("en-US")+"টি OSM রেললাইন ফিচার":"রেললাইন লোড হচ্ছে…");
+    if(sub)sub.textContent="OpenStreetMap-এ ম্যাপ করা অবকাঠামো · যাত্রীবাহী ট্রেনের নির্দিষ্ট রুট বা লাইভ GPS নয়";
   }
   async function refresh(){
     const train=getSelected();
