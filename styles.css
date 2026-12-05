@@ -493,3 +493,14 @@ button{min-height:40px}
  html{scroll-behavior:auto}
  .train-map-select,.station-directory-item{transition:none}
 }
+
+
+/* Station directory progressive loading control */
+.station-directory-more{
+ display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;padding:11px 16px;
+ border:1px solid var(--line-hover);border-radius:12px;background:rgba(112,222,213,.08);color:var(--cyan);
+ font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease);
+}
+.station-directory-more:hover{background:rgba(112,222,213,.15);border-color:var(--cyan)}
+.station-directory-more:active{transform:scale(.99)}
+.station-directory-more:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
