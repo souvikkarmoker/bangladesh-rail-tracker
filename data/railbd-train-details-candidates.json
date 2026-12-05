@@ -56,232 +56,232 @@
         {
           "sequence": 2,
           "nameBn": "মোশারফগঞ্জ",
-          "name": "osharofganj",
-          "stationCode": "MOSHM",
+          "name": "Mosharofganj",
+          "stationCode": "MOSH",
           "arrival": "01:07",
           "departure": "01:10"
         },
         {
           "sequence": 3,
           "nameBn": "ইসলামপুর বাজার",
-          "name": "slampur Bazar",
-          "stationCode": "ISLI",
+          "name": "Islampur Bazar",
+          "stationCode": "ISL",
           "arrival": "01:17",
           "departure": "01:20"
         },
         {
           "sequence": 4,
           "nameBn": "দুর্মুট",
-          "name": "urmuth",
-          "stationCode": "DURD",
+          "name": "Durmuth",
+          "stationCode": "DUR",
           "arrival": "01:31",
           "departure": "01:34"
         },
         {
           "sequence": 5,
           "nameBn": "মেলান্দহ বাজার",
-          "name": "elandah Bazar",
-          "stationCode": "MELM",
+          "name": "Melandah Bazar",
+          "stationCode": "MEL",
           "arrival": "01:44",
           "departure": "01:47"
         },
         {
           "sequence": 6,
           "nameBn": "জামালপুর",
-          "name": "amalpur",
-          "stationCode": "JMLJ",
+          "name": "Jamalpur",
+          "stationCode": "JML",
           "arrival": "02:09",
           "departure": "02:12"
         },
         {
           "sequence": 7,
           "nameBn": "নান্দিনা",
-          "name": "andina",
-          "stationCode": "NANN",
+          "name": "Nandina",
+          "stationCode": "NAN",
           "arrival": "02:37",
           "departure": "02:40"
         },
         {
           "sequence": 8,
           "nameBn": "নারুন্দি",
-          "name": "arundi",
-          "stationCode": "NARUN",
+          "name": "Narundi",
+          "stationCode": "NARU",
           "arrival": "02:55",
           "departure": "02:58"
         },
         {
           "sequence": 9,
           "nameBn": "পিয়ারপুর",
-          "name": "iyarpur",
-          "stationCode": "PIYP",
+          "name": "Piyarpur",
+          "stationCode": "PIY",
           "arrival": "03:09",
           "departure": "03:12"
         },
         {
           "sequence": 10,
           "nameBn": "ময়মনসিংহ",
-          "name": "ymensingh",
-          "stationCode": "MYMM",
+          "name": "Mymensingh",
+          "stationCode": "MYM",
           "arrival": "03:47",
           "departure": "03:50"
         },
         {
           "sequence": 11,
           "nameBn": "কৃষি বিশ্ববিদ্যালয়",
-          "name": "gri Univ",
-          "stationCode": "AGRA",
+          "name": "Agri Univ",
+          "stationCode": "AGR",
           "arrival": "04:03",
           "departure": "04:06"
         },
         {
           "sequence": 12,
           "nameBn": "সুতিয়াখালী",
-          "name": "utiakhali",
-          "stationCode": "SUTS",
+          "name": "Sutiakhali",
+          "stationCode": "SUT",
           "arrival": "04:12",
           "departure": "04:15"
         },
         {
           "sequence": 13,
           "nameBn": "ফাতেমা নগর",
-          "name": "atema Nagar",
-          "stationCode": "FATF",
+          "name": "Fatema Nagar",
+          "stationCode": "FAT",
           "arrival": "04:24",
           "departure": "04:27"
         },
         {
           "sequence": 14,
           "nameBn": "আহমদবাড়ি",
-          "name": "hmodbari",
-          "stationCode": "AHMOA",
+          "name": "Ahmodbari",
+          "stationCode": "AHMO",
           "arrival": "04:33",
           "departure": "04:36"
         },
         {
           "sequence": 15,
           "nameBn": "আউলিয়া নগর",
-          "name": "ulia Nagar",
-          "stationCode": "AULA",
+          "name": "Aulia Nagar",
+          "stationCode": "AUL",
           "arrival": "04:43",
           "departure": "04:46"
         },
         {
           "sequence": 16,
           "nameBn": "ঢোলা",
-          "name": "hola",
-          "stationCode": "DHOD",
+          "name": "Dhola",
+          "stationCode": "DHO",
           "arrival": "05:11",
           "departure": "05:14"
         },
         {
           "sequence": 17,
           "nameBn": "গফরগাঁও",
-          "name": "afargaon",
-          "stationCode": "GFGG",
+          "name": "Gafargaon",
+          "stationCode": "GFG",
           "arrival": "05:29",
           "departure": "05:32"
         },
         {
           "sequence": 18,
           "nameBn": "মোশাখালী",
-          "name": "oshakhali",
-          "stationCode": "MOSM",
+          "name": "Moshakhali",
+          "stationCode": "MOS",
           "arrival": "05:47",
           "departure": "05:50"
         },
         {
           "sequence": 19,
           "nameBn": "কাওরাইদ",
-          "name": "aoraid",
-          "stationCode": "KAOK",
+          "name": "Kaoraid",
+          "stationCode": "KAO",
           "arrival": "06:04",
           "departure": "06:07"
         },
         {
           "sequence": 20,
           "nameBn": "শাটখামাইর",
-          "name": "hatkhamair",
-          "stationCode": "SHATS",
+          "name": "Shatkhamair",
+          "stationCode": "SHAT",
           "arrival": "06:25",
           "departure": "06:28"
         },
         {
           "sequence": 21,
           "nameBn": "শ্রীপুর",
-          "name": "reepur",
-          "stationCode": "SRES",
+          "name": "Sreepur",
+          "stationCode": "SRE",
           "arrival": "06:47",
           "departure": "06:50"
         },
         {
           "sequence": 22,
           "nameBn": "ইজ্জতপুর",
-          "name": "jjatpur",
-          "stationCode": "IJJI",
+          "name": "Ijjatpur",
+          "stationCode": "IJJ",
           "arrival": "07:23",
           "departure": "07:26"
         },
         {
           "sequence": 23,
           "nameBn": "রাজেন্দ্রপুর",
-          "name": "ajendrapur",
-          "stationCode": "RAJER",
+          "name": "Rajendrapur",
+          "stationCode": "RAJE",
           "arrival": "07:33",
           "departure": "07:36"
         },
         {
           "sequence": 24,
           "nameBn": "ভাওয়াল গাজীপুর",
-          "name": "hawal Gazipur",
-          "stationCode": "BHAWB",
+          "name": "Bhawal Gazipur",
+          "stationCode": "BHAW",
           "arrival": "07:43",
           "departure": "07:46"
         },
         {
           "sequence": 25,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "07:55",
           "departure": "07:58"
         },
         {
           "sequence": 26,
           "nameBn": "ধীরাশ্রম",
-          "name": "hirasrom",
-          "stationCode": "DHID",
+          "name": "Dhirasrom",
+          "stationCode": "DHI",
           "arrival": "08:07",
           "departure": "08:10"
         },
         {
           "sequence": 27,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "08:23",
           "departure": "08:26"
         },
         {
           "sequence": 28,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "08:35",
           "departure": "08:38"
         },
         {
           "sequence": 29,
           "nameBn": "ঢাকা ক্যান্টনমেন্ট",
-          "name": "haka Cantonment",
-          "stationCode": "DNCD",
+          "name": "Dhaka Cantonment",
+          "stationCode": "DNC",
           "arrival": "08:47",
           "departure": "08:50"
         },
         {
           "sequence": 30,
           "nameBn": "তেজগাঁও",
-          "name": "ejgao",
-          "stationCode": "TEJT",
+          "name": "Tejgao",
+          "stationCode": "TEJ",
           "arrival": "09:02",
           "departure": "09:05"
         },
@@ -317,88 +317,88 @@
         {
           "sequence": 2,
           "nameBn": "সরিষাবাড়ী",
-          "name": "arishabari",
-          "stationCode": "SRIS",
+          "name": "Sarishabari",
+          "stationCode": "SRI",
           "arrival": "02:15",
           "departure": "02:18"
         },
         {
           "sequence": 3,
           "nameBn": "জামালপুর",
-          "name": "amalpur",
-          "stationCode": "JMLJ",
+          "name": "Jamalpur",
+          "stationCode": "JML",
           "arrival": "03:06",
           "departure": "03:11"
         },
         {
           "sequence": 4,
           "nameBn": "নারুন্দি",
-          "name": "arundi",
-          "stationCode": "NARUN",
+          "name": "Narundi",
+          "stationCode": "NARU",
           "arrival": "03:33",
           "departure": "03:35"
         },
         {
           "sequence": 5,
           "nameBn": "পিয়ারপুর",
-          "name": "iyarpur",
-          "stationCode": "PIYP",
+          "name": "Piyarpur",
+          "stationCode": "PIY",
           "arrival": "03:46",
           "departure": "03:48"
         },
         {
           "sequence": 6,
           "nameBn": "বিদ্যাগঞ্জ",
-          "name": "idyaganj",
-          "stationCode": "BIDB",
+          "name": "Bidyaganj",
+          "stationCode": "BID",
           "arrival": "04:01",
           "departure": "04:03"
         },
         {
           "sequence": 7,
           "nameBn": "ময়মনসিংহ",
-          "name": "ymensingh",
-          "stationCode": "MYMM",
+          "name": "Mymensingh",
+          "stationCode": "MYM",
           "arrival": "04:25",
           "departure": "04:30"
         },
         {
           "sequence": 8,
           "nameBn": "গফরগাঁও",
-          "name": "afargaon",
-          "stationCode": "GFGG",
+          "name": "Gafargaon",
+          "stationCode": "GFG",
           "arrival": "05:16",
           "departure": "05:18"
         },
         {
           "sequence": 9,
           "nameBn": "কাওরাইদ",
-          "name": "aoraid",
-          "stationCode": "KAOK",
+          "name": "Kaoraid",
+          "stationCode": "KAO",
           "arrival": "05:42",
           "departure": "05:45"
         },
         {
           "sequence": 10,
           "nameBn": "শ্রীপুর",
-          "name": "reepur",
-          "stationCode": "SRES",
+          "name": "Sreepur",
+          "stationCode": "SRE",
           "arrival": "06:15",
           "departure": "06:18"
         },
         {
           "sequence": 11,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "06:55",
           "departure": "06:57"
         },
         {
           "sequence": 12,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "07:23",
           "departure": "07:26"
         },
@@ -434,432 +434,432 @@
         {
           "sequence": 2,
           "nameBn": "ভূঞাপুর",
-          "name": "huapur",
-          "stationCode": "BHUB",
+          "name": "Bhuapur",
+          "stationCode": "BHU",
           "arrival": "03:15",
           "departure": "03:18"
         },
         {
           "sequence": 3,
           "nameBn": "হেমনগর",
-          "name": "emnagar",
-          "stationCode": "HEMH",
+          "name": "Hemnagar",
+          "stationCode": "HEM",
           "arrival": "03:34",
           "departure": "03:37"
         },
         {
           "sequence": 4,
           "nameBn": "বড়ই পটল",
-          "name": "oroi Potol",
-          "stationCode": "BOROB",
+          "name": "Boroi Potol",
+          "stationCode": "BORO",
           "arrival": "03:49",
           "departure": "03:52"
         },
         {
           "sequence": 5,
           "nameBn": "জগন্নাথগঞ্জ বাজার",
-          "name": "agannathgonj Bazar",
-          "stationCode": "JAGJ",
+          "name": "Jagannathgonj Bazar",
+          "stationCode": "JAG",
           "arrival": "04:00",
           "departure": "04:03"
         },
         {
           "sequence": 6,
           "nameBn": "তারাকান্দি",
-          "name": "arakandi",
-          "stationCode": "TRKT",
+          "name": "Tarakandi",
+          "stationCode": "TRK",
           "arrival": "04:14",
           "departure": "04:17"
         },
         {
           "sequence": 7,
           "nameBn": "সরিষাবাড়ী",
-          "name": "arishabari",
-          "stationCode": "SRIS",
+          "name": "Sarishabari",
+          "stationCode": "SRI",
           "arrival": "04:47",
           "departure": "04:50"
         },
         {
           "sequence": 8,
           "nameBn": "বাউশি",
-          "name": "aushi",
-          "stationCode": "BAUSB",
+          "name": "Baushi",
+          "stationCode": "BAUS",
           "arrival": "05:05",
           "departure": "05:08"
         },
         {
           "sequence": 9,
           "nameBn": "জাফরশাহী",
-          "name": "aforshahi",
-          "stationCode": "JAFJ",
+          "name": "Jaforshahi",
+          "stationCode": "JAF",
           "arrival": "05:20",
           "departure": "05:23"
         },
         {
           "sequence": 10,
           "nameBn": "কেন্দুয়া বাজার",
-          "name": "endua Bazar",
-          "stationCode": "KENK",
+          "name": "Kendua Bazar",
+          "stationCode": "KEN",
           "arrival": "05:37",
           "departure": "05:40"
         },
         {
           "sequence": 11,
           "nameBn": "জামালপুর",
-          "name": "amalpur",
-          "stationCode": "JMLJ",
+          "name": "Jamalpur",
+          "stationCode": "JML",
           "arrival": "06:32",
           "departure": "06:35"
         },
         {
           "sequence": 12,
           "nameBn": "নান্দিনা",
-          "name": "andina",
-          "stationCode": "NANN",
+          "name": "Nandina",
+          "stationCode": "NAN",
           "arrival": "06:55",
           "departure": "06:58"
         },
         {
           "sequence": 13,
           "nameBn": "নারুন্দি",
-          "name": "arundi",
-          "stationCode": "NARUN",
+          "name": "Narundi",
+          "stationCode": "NARU",
           "arrival": "07:09",
           "departure": "07:12"
         },
         {
           "sequence": 14,
           "nameBn": "পিয়ারপুর",
-          "name": "iyarpur",
-          "stationCode": "PIYP",
+          "name": "Piyarpur",
+          "stationCode": "PIY",
           "arrival": "07:22",
           "departure": "07:25"
         },
         {
           "sequence": 15,
           "nameBn": "ময়মনসিংহ",
-          "name": "ymensingh",
-          "stationCode": "MYMM",
+          "name": "Mymensingh",
+          "stationCode": "MYM",
           "arrival": "08:07",
           "departure": "08:10"
         },
         {
           "sequence": 16,
           "nameBn": "শম্ভুগঞ্জ",
-          "name": "hombhuganj",
-          "stationCode": "SHOMS",
+          "name": "Shombhuganj",
+          "stationCode": "SHOM",
           "arrival": "08:39",
           "departure": "08:42"
         },
         {
           "sequence": 17,
           "nameBn": "গৌরীপুর",
-          "name": "ouripur Myn",
-          "stationCode": "GOUG",
+          "name": "Gouripur Myn",
+          "stationCode": "GOU",
           "arrival": "08:57",
           "departure": "09:00"
         },
         {
           "sequence": 18,
           "nameBn": "ঈশ্বরগঞ্জ",
-          "name": "shwarganj",
-          "stationCode": "ISHI",
+          "name": "Ishwarganj",
+          "stationCode": "ISH",
           "arrival": "09:32",
           "departure": "09:35"
         },
         {
           "sequence": 19,
           "nameBn": "সোহাগী",
-          "name": "hohagi",
-          "stationCode": "SHOHS",
+          "name": "Shohagi",
+          "stationCode": "SHOH",
           "arrival": "09:45",
           "departure": "09:48"
         },
         {
           "sequence": 20,
           "nameBn": "আঠারবাড়ি",
-          "name": "tharabari",
-          "stationCode": "ATHA",
+          "name": "Atharabari",
+          "stationCode": "ATH",
           "arrival": "10:01",
           "departure": "10:04"
         },
         {
           "sequence": 21,
           "nameBn": "নান্দাইল রোড",
-          "name": "andail Road",
-          "stationCode": "NANDN",
+          "name": "Nandail Road",
+          "stationCode": "NAND",
           "arrival": "10:25",
           "departure": "10:28"
         },
         {
           "sequence": 22,
           "nameBn": "নীলগঞ্জ",
-          "name": "ilganj",
-          "stationCode": "NILN",
+          "name": "Nilganj",
+          "stationCode": "NIL",
           "arrival": "10:45",
           "departure": "10:48"
         },
         {
           "sequence": 23,
           "nameBn": "কিশোরগঞ্জ",
-          "name": "ishoreganj",
-          "stationCode": "KSGK",
+          "name": "Kishoreganj",
+          "stationCode": "KSG",
           "arrival": "11:02",
           "departure": "11:05"
         },
         {
           "sequence": 24,
           "nameBn": "গাছিহাটা",
-          "name": "achihata",
-          "stationCode": "GACG",
+          "name": "Gachihata",
+          "stationCode": "GAC",
           "arrival": "11:27",
           "departure": "11:30"
         },
         {
           "sequence": 25,
           "nameBn": "মানিকখালী",
-          "name": "anikkhali",
-          "stationCode": "MANM",
+          "name": "Manikkhali",
+          "stationCode": "MAN",
           "arrival": "11:39",
           "departure": "11:42"
         },
         {
           "sequence": 26,
           "nameBn": "সরারচর",
-          "name": "ararchar",
-          "stationCode": "SARS",
+          "name": "Sararchar",
+          "stationCode": "SAR",
           "arrival": "11:57",
           "departure": "12:00"
         },
         {
           "sequence": 27,
           "nameBn": "বাজিতপুর",
-          "name": "ajitpur",
-          "stationCode": "BJB",
+          "name": "Bajitpur",
+          "stationCode": "BJ",
           "arrival": "12:09",
           "departure": "12:12"
         },
         {
           "sequence": 28,
           "nameBn": "কুলিয়ারচর",
-          "name": "uliarchar",
-          "stationCode": "KULK",
+          "name": "Kuliarchar",
+          "stationCode": "KUL",
           "arrival": "12:19",
           "departure": "12:22"
         },
         {
           "sequence": 29,
           "nameBn": "কালিকাপ্রসাদ",
-          "name": "alikaprosad",
-          "stationCode": "KALIK",
+          "name": "Kalikaprosad",
+          "stationCode": "KALI",
           "arrival": "12:35",
           "departure": "12:38"
         },
         {
           "sequence": 30,
           "nameBn": "ভৈরব বাজার জংশন",
-          "name": "hairab Bazar Junction",
-          "stationCode": "BHBB",
+          "name": "Bhairab Bazar Junction",
+          "stationCode": "BHB",
           "arrival": "12:52",
           "departure": "12:55"
         },
         {
           "sequence": 31,
           "nameBn": "আশুগঞ্জ",
-          "name": "shuganj",
-          "stationCode": "ASHA",
+          "name": "Ashuganj",
+          "stationCode": "ASH",
           "arrival": "13:12",
           "departure": "13:15"
         },
         {
           "sequence": 32,
           "nameBn": "ব্রাহ্মণবাড়িয়া",
-          "name": "rahmanbaria",
-          "stationCode": "BBRB",
+          "name": "Brahmanbaria",
+          "stationCode": "BBR",
           "arrival": "13:34",
           "departure": "13:37"
         },
         {
           "sequence": 33,
           "nameBn": "আখাউড়া জংশন",
-          "name": "khaura Junction",
-          "stationCode": "AKHA",
+          "name": "Akhaura Junction",
+          "stationCode": "AKH",
           "arrival": "14:14",
           "departure": "14:17"
         },
         {
           "sequence": 34,
           "nameBn": "গঙ্গাসাগর",
-          "name": "angashagor",
-          "stationCode": "GANG",
+          "name": "Gangashagor",
+          "stationCode": "GAN",
           "arrival": "14:32",
           "departure": "14:35"
         },
         {
           "sequence": 35,
           "nameBn": "ইমামবাড়ি",
-          "name": "mambari",
-          "stationCode": "IMAI",
+          "name": "Imambari",
+          "stationCode": "IMA",
           "arrival": "14:43",
           "departure": "14:46"
         },
         {
           "sequence": 36,
           "nameBn": "কসবা",
-          "name": "uasba",
-          "stationCode": "QASQ",
+          "name": "Quasba",
+          "stationCode": "QAS",
           "arrival": "14:54",
           "departure": "14:57"
         },
         {
           "sequence": 37,
           "nameBn": "মন্দভাগ",
-          "name": "ondobag",
-          "stationCode": "MONDM",
+          "name": "Mondobag",
+          "stationCode": "MOND",
           "arrival": "15:05",
           "departure": "15:08"
         },
         {
           "sequence": 38,
           "nameBn": "শশীদল",
-          "name": "hashidal",
-          "stationCode": "SHASS",
+          "name": "Shashidal",
+          "stationCode": "SHAS",
           "arrival": "15:15",
           "departure": "15:18"
         },
         {
           "sequence": 39,
           "nameBn": "রাজাপুর",
-          "name": "ajapur",
-          "stationCode": "RAJAR",
+          "name": "Rajapur",
+          "stationCode": "RAJA",
           "arrival": "15:26",
           "departure": "15:29"
         },
         {
           "sequence": 40,
           "nameBn": "সদর রসুলপুর",
-          "name": "hodor Roshulpur",
-          "stationCode": "SHODS",
+          "name": "Shodor Roshulpur",
+          "stationCode": "SHOD",
           "arrival": "15:40",
           "departure": "15:43"
         },
         {
           "sequence": 41,
           "nameBn": "কুমিল্লা",
-          "name": "umilla",
-          "stationCode": "CMLC",
+          "name": "Cumilla",
+          "stationCode": "CML",
           "arrival": "15:51",
           "departure": "15:54"
         },
         {
           "sequence": 42,
           "nameBn": "লালমাই",
-          "name": "almai",
-          "stationCode": "LALML",
+          "name": "Lalmai",
+          "stationCode": "LALM",
           "arrival": "16:11",
           "departure": "16:14"
         },
         {
           "sequence": 43,
           "nameBn": "লাকসাম জং",
-          "name": "aksam Jn",
-          "stationCode": "LKML",
+          "name": "Laksam Jn",
+          "stationCode": "LKM",
           "arrival": "16:27",
           "departure": "16:30"
         },
         {
           "sequence": 44,
           "nameBn": "নাঙ্গলকোট",
-          "name": "angalkot",
-          "stationCode": "NAKN",
+          "name": "Nangalkot",
+          "stationCode": "NAK",
           "arrival": "17:05",
           "departure": "17:08"
         },
         {
           "sequence": 45,
           "nameBn": "হাসানপুর",
-          "name": "asanpur",
-          "stationCode": "HASH",
+          "name": "Hasanpur",
+          "stationCode": "HAS",
           "arrival": "17:15",
           "departure": "17:18"
         },
         {
           "sequence": 46,
           "nameBn": "গুণবতী",
-          "name": "unoboti",
-          "stationCode": "GUNOG",
+          "name": "Gunoboti",
+          "stationCode": "GUNO",
           "arrival": "17:28",
           "departure": "17:31"
         },
         {
           "sequence": 47,
           "nameBn": "ফেনী জংশন",
-          "name": "eni Junction",
-          "stationCode": "FENF",
+          "name": "Feni Junction",
+          "stationCode": "FEN",
           "arrival": "17:46",
           "departure": "17:49"
         },
         {
           "sequence": 48,
           "nameBn": "ফাজিলপুর",
-          "name": "ajilpur",
-          "stationCode": "FAJF",
+          "name": "Fajilpur",
+          "stationCode": "FAJ",
           "arrival": "18:05",
           "departure": "18:08"
         },
         {
           "sequence": 49,
           "nameBn": "মুহুরীগঞ্জ",
-          "name": "uhuriganj",
-          "stationCode": "MUHM",
+          "name": "Muhuriganj",
+          "stationCode": "MUH",
           "arrival": "18:14",
           "departure": "18:17"
         },
         {
           "sequence": 50,
           "nameBn": "চিনকি আস্তানা",
-          "name": "hinki Astana",
-          "stationCode": "CHINC",
+          "name": "Chinki Astana",
+          "stationCode": "CHIN",
           "arrival": "18:27",
           "departure": "18:30"
         },
         {
           "sequence": 51,
           "nameBn": "বড়াটকিয়া",
-          "name": "aratkia",
-          "stationCode": "BARAB",
+          "name": "Baratkia",
+          "stationCode": "BARA",
           "arrival": "18:54",
           "departure": "18:57"
         },
         {
           "sequence": 52,
           "nameBn": "সীতাকুণ্ড",
-          "name": "hitakundo",
-          "stationCode": "SHIS",
+          "name": "Shitakundo",
+          "stationCode": "SHI",
           "arrival": "19:12",
           "departure": "19:15"
         },
         {
           "sequence": 53,
           "nameBn": "কুমিরা",
-          "name": "umira",
-          "stationCode": "KUMIK",
+          "name": "Kumira",
+          "stationCode": "KUMI",
           "arrival": "19:31",
           "departure": "19:34"
         },
         {
           "sequence": 54,
           "nameBn": "ভাটিয়ারী",
-          "name": "hatiari",
-          "stationCode": "BQMB",
+          "name": "Bhatiari",
+          "stationCode": "BQM",
           "arrival": "19:45",
           "departure": "19:48"
         },
         {
           "sequence": 55,
           "nameBn": "পাহাড়তলী",
-          "name": "ahartoli",
-          "stationCode": "PAHP",
+          "name": "Pahartoli",
+          "stationCode": "PAH",
           "arrival": "20:00",
           "departure": "20:03"
         },
@@ -895,216 +895,216 @@
         {
           "sequence": 2,
           "nameBn": "ভবানীপুর",
-          "name": "hobanipur",
-          "stationCode": "BHOBB",
+          "name": "Bhobanipur",
+          "stationCode": "BHOB",
           "arrival": "03:27",
           "departure": "03:30"
         },
         {
           "sequence": 3,
           "nameBn": "ফুলবাড়ী",
-          "name": "ulbari",
-          "stationCode": "FLBF",
+          "name": "Fulbari",
+          "stationCode": "FLB",
           "arrival": "03:48",
           "departure": "03:51"
         },
         {
           "sequence": 4,
           "nameBn": "বিরামপুর",
-          "name": "irampur",
-          "stationCode": "BRPB",
+          "name": "Birampur",
+          "stationCode": "BRP",
           "arrival": "04:02",
           "departure": "04:05"
         },
         {
           "sequence": 5,
-          "nameBn": "পাঁচবিবি",
-          "name": "\\_APanchbibi",
-          "stationCode": "PCH",
+          "nameBn": "পাঁচবিবিPCH\\_APanchbibi",
+          "name": null,
+          "stationCode": null,
           "arrival": "04:38",
           "departure": "04:41"
         },
         {
           "sequence": 6,
           "nameBn": "জয়পুরহাট",
-          "name": "oypurhat",
-          "stationCode": "JPTJ",
+          "name": "Joypurhat",
+          "stationCode": "JPT",
           "arrival": "04:52",
           "departure": "04:55"
         },
         {
           "sequence": 7,
           "nameBn": "জামালগঞ্জ",
-          "name": "amalganj",
-          "stationCode": "JAMJ",
+          "name": "Jamalganj",
+          "stationCode": "JAM",
           "arrival": "05:10",
           "departure": "05:13"
         },
         {
           "sequence": 8,
           "nameBn": "আক্কেলপুর",
-          "name": "kkelpur",
-          "stationCode": "AKLA",
+          "name": "Akkelpur",
+          "stationCode": "AKL",
           "arrival": "05:21",
           "departure": "05:24"
         },
         {
           "sequence": 9,
           "nameBn": "জাফরপুর",
-          "name": "aforpur",
-          "stationCode": "JAFOJ",
+          "name": "Jaforpur",
+          "stationCode": "JAFO",
           "arrival": "05:32",
           "departure": "05:35"
         },
         {
           "sequence": 10,
           "nameBn": "তিলকপুর",
-          "name": "ilokpur",
-          "stationCode": "TILOT",
+          "name": "Tilokpur",
+          "stationCode": "TILO",
           "arrival": "05:42",
           "departure": "05:45"
         },
         {
           "sequence": 11,
           "nameBn": "সান্তাহার জংশন",
-          "name": "antahar Junction",
-          "stationCode": "SNTS",
+          "name": "Santahar Junction",
+          "stationCode": "SNT",
           "arrival": "05:57",
           "departure": "06:00"
         },
         {
           "sequence": 12,
           "nameBn": "রানী নগর",
-          "name": "ani Nagar",
-          "stationCode": "RANR",
+          "name": "Rani Nagar",
+          "stationCode": "RAN",
           "arrival": "06:21",
           "departure": "06:24"
         },
         {
           "sequence": 13,
           "nameBn": "শাহাগোলা",
-          "name": "hahagola",
-          "stationCode": "SHA3S",
+          "name": "Shahagola",
+          "stationCode": "SHA3",
           "arrival": "06:32",
           "departure": "06:35"
         },
         {
           "sequence": 14,
           "nameBn": "আত্রাই",
-          "name": "trai",
-          "stationCode": "ATRA",
+          "name": "Atrai",
+          "stationCode": "ATR",
           "arrival": "06:44",
           "departure": "06:47"
         },
         {
           "sequence": 15,
           "nameBn": "বিরকুটশা",
-          "name": "irkutsha",
-          "stationCode": "BIRKB",
+          "name": "Birkutsha",
+          "stationCode": "BIRK",
           "arrival": "06:57",
           "departure": "07:00"
         },
         {
           "sequence": 16,
           "nameBn": "মাধনগর",
-          "name": "adhnagar",
-          "stationCode": "MADM",
+          "name": "Madhnagar",
+          "stationCode": "MAD",
           "arrival": "07:04",
           "departure": "07:07"
         },
         {
           "sequence": 17,
           "nameBn": "নলডাঙ্গাহাট",
-          "name": "oldangarhat",
-          "stationCode": "NOLDN",
+          "name": "Noldangarhat",
+          "stationCode": "NOLD",
           "arrival": "07:12",
           "departure": "07:15"
         },
         {
           "sequence": 18,
           "nameBn": "বাসুদেবপুর",
-          "name": "ashudebpur",
-          "stationCode": "BASB",
+          "name": "Bashudebpur",
+          "stationCode": "BAS",
           "arrival": "07:23",
           "departure": "07:26"
         },
         {
           "sequence": 19,
           "nameBn": "নাটোর",
-          "name": "atore",
-          "stationCode": "NATN",
+          "name": "Natore",
+          "stationCode": "NAT",
           "arrival": "07:32",
           "departure": "07:35"
         },
         {
           "sequence": 20,
           "nameBn": "ইয়াসিনপুর",
-          "name": "asinpur",
-          "stationCode": "YASY",
+          "name": "Yasinpur",
+          "stationCode": "YAS",
           "arrival": "07:57",
           "departure": "08:00"
         },
         {
           "sequence": 21,
           "nameBn": "মালঞ্চি",
-          "name": "alonchi",
-          "stationCode": "MALM",
+          "name": "Malonchi",
+          "stationCode": "MAL",
           "arrival": "08:07",
           "departure": "08:10"
         },
         {
           "sequence": 22,
           "nameBn": "আব্দুলপুর জংশন",
-          "name": "bdulpur Junction",
-          "stationCode": "ABRA",
+          "name": "Abdulpur Junction",
+          "stationCode": "ABR",
           "arrival": "08:17",
           "departure": "08:20"
         },
         {
           "sequence": 23,
           "nameBn": "লোকমানপুর",
-          "name": "okmanpur",
-          "stationCode": "LOKL",
+          "name": "Lokmanpur",
+          "stationCode": "LOK",
           "arrival": "08:44",
           "departure": "08:47"
         },
         {
           "sequence": 24,
           "nameBn": "আড়ানি",
-          "name": "rani",
-          "stationCode": "ARAA",
+          "name": "Arani",
+          "stationCode": "ARA",
           "arrival": "08:53",
           "departure": "08:56"
         },
         {
           "sequence": 25,
           "nameBn": "নন্দীগাছি",
-          "name": "andigachi",
-          "stationCode": "NAN",
+          "name": "Nandigachi",
+          "stationCode": "NA",
           "arrival": "09:13",
           "departure": "09:16"
         },
         {
           "sequence": 26,
           "nameBn": "সারদা রোড",
-          "name": "ardah Road",
-          "stationCode": "SARDS",
+          "name": "Sardah Road",
+          "stationCode": "SARD",
           "arrival": "09:23",
           "departure": "09:26"
         },
         {
           "sequence": 27,
           "nameBn": "হরিয়ান",
-          "name": "oryan",
-          "stationCode": "HORYH",
+          "name": "Horyan",
+          "stationCode": "HORY",
           "arrival": "09:35",
           "departure": "09:38"
         },
         {
           "sequence": 28,
           "nameBn": "রাজশাহী বিশ্ববিদ্যালয়",
-          "name": "aj Univ",
-          "stationCode": "RAJUR",
+          "name": "Raj Univ",
+          "stationCode": "RAJU",
           "arrival": "09:43",
           "departure": "09:46"
         },
@@ -1169,40 +1169,40 @@
         {
           "sequence": 2,
           "nameBn": "গেন্ডারিয়া",
-          "name": "endaria",
-          "stationCode": "GNZG",
+          "name": "Gendaria",
+          "stationCode": "GNZ",
           "arrival": "04:35",
           "departure": "04:38"
         },
         {
           "sequence": 3,
           "nameBn": "শ্যামপুর বড়ইতলা",
-          "name": "hyampur Baraitala",
-          "stationCode": "SHBRS",
+          "name": "Shyampur Baraitala",
+          "stationCode": "SHBR",
           "arrival": "04:41",
           "departure": "04:44"
         },
         {
           "sequence": 4,
           "nameBn": "পাগলা",
-          "name": "agla",
-          "stationCode": "PAGLAP",
+          "name": "Pagla",
+          "stationCode": "PAGLA",
           "arrival": "04:48",
           "departure": "04:51"
         },
         {
           "sequence": 5,
           "nameBn": "ফতুল্লা",
-          "name": "atulla",
-          "stationCode": "FLAF",
+          "name": "Fatulla",
+          "stationCode": "FLA",
           "arrival": "04:57",
           "departure": "05:00"
         },
         {
           "sequence": 6,
           "nameBn": "চাষাঢ়া",
-          "name": "hashara",
-          "stationCode": "CAHC",
+          "name": "Chashara",
+          "stationCode": "CAH",
           "arrival": "05:07",
           "departure": "05:10"
         },
@@ -1238,144 +1238,144 @@
         {
           "sequence": 2,
           "nameBn": "তেজগাঁও",
-          "name": "ejgao",
-          "stationCode": "TEJT",
+          "name": "Tejgao",
+          "stationCode": "TEJ",
           "arrival": "04:53",
           "departure": "04:56"
         },
         {
           "sequence": 3,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "05:10",
           "departure": "05:13"
         },
         {
           "sequence": 4,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "05:21",
           "departure": "05:24"
         },
         {
           "sequence": 5,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "05:38",
           "departure": "05:41"
         },
         {
           "sequence": 6,
           "nameBn": "রাজেন্দ্রপুর",
-          "name": "ajendrapur",
-          "stationCode": "RAJER",
+          "name": "Rajendrapur",
+          "stationCode": "RAJE",
           "arrival": "05:54",
           "departure": "05:57"
         },
         {
           "sequence": 7,
           "nameBn": "শ্রীপুর",
-          "name": "reepur",
-          "stationCode": "SRES",
+          "name": "Sreepur",
+          "stationCode": "SRE",
           "arrival": "06:13",
           "departure": "06:16"
         },
         {
           "sequence": 8,
           "nameBn": "শাটখামাইর",
-          "name": "hatkhamair",
-          "stationCode": "SHATS",
+          "name": "Shatkhamair",
+          "stationCode": "SHAT",
           "arrival": "06:28",
           "departure": "06:31"
         },
         {
           "sequence": 9,
           "nameBn": "কাওরাইদ",
-          "name": "aoraid",
-          "stationCode": "KAOK",
+          "name": "Kaoraid",
+          "stationCode": "KAO",
           "arrival": "06:48",
           "departure": "06:51"
         },
         {
           "sequence": 10,
           "nameBn": "মোশাখালী",
-          "name": "oshakhali",
-          "stationCode": "MOSM",
+          "name": "Moshakhali",
+          "stationCode": "MOS",
           "arrival": "07:04",
           "departure": "07:07"
         },
         {
           "sequence": 11,
           "nameBn": "গফরগাঁও",
-          "name": "afargaon",
-          "stationCode": "GFGG",
+          "name": "Gafargaon",
+          "stationCode": "GFG",
           "arrival": "07:19",
           "departure": "07:22"
         },
         {
           "sequence": 12,
           "nameBn": "ঢোলা",
-          "name": "hola",
-          "stationCode": "DHOD",
+          "name": "Dhola",
+          "stationCode": "DHO",
           "arrival": "07:35",
           "departure": "07:38"
         },
         {
           "sequence": 13,
           "nameBn": "আউলিয়া নগর",
-          "name": "ulia Nagar",
-          "stationCode": "AULA",
+          "name": "Aulia Nagar",
+          "stationCode": "AUL",
           "arrival": "07:45",
           "departure": "07:48"
         },
         {
           "sequence": 14,
           "nameBn": "ফাতেমা নগর",
-          "name": "atema Nagar",
-          "stationCode": "FATF",
+          "name": "Fatema Nagar",
+          "stationCode": "FAT",
           "arrival": "08:05",
           "departure": "08:08"
         },
         {
           "sequence": 15,
           "nameBn": "ময়মনসিংহ",
-          "name": "ymensingh",
-          "stationCode": "MYMM",
+          "name": "Mymensingh",
+          "stationCode": "MYM",
           "arrival": "08:32",
           "departure": "08:35"
         },
         {
           "sequence": 16,
           "nameBn": "গৌরীপুর",
-          "name": "ouripur Myn",
-          "stationCode": "GOUG",
+          "name": "Gouripur Myn",
+          "stationCode": "GOU",
           "arrival": "09:17",
           "departure": "09:20"
         },
         {
           "sequence": 17,
           "nameBn": "শ্যামগঞ্জ",
-          "name": "hyamgonj",
-          "stationCode": "SHYS",
+          "name": "Shyamgonj",
+          "stationCode": "SHY",
           "arrival": "09:43",
           "departure": "09:46"
         },
         {
           "sequence": 18,
           "nameBn": "জলসুকা",
-          "name": "alsuka",
-          "stationCode": "JALJ",
+          "name": "Jalsuka",
+          "stationCode": "JAL",
           "arrival": "09:58",
           "departure": "10:01"
         },
         {
           "sequence": 19,
           "nameBn": "পূর্বধলা",
-          "name": "urbadhola",
-          "stationCode": "PURP",
+          "name": "Purbadhola",
+          "stationCode": "PUR",
           "arrival": "10:09",
           "departure": "10:12"
         },
@@ -1411,120 +1411,120 @@
         {
           "sequence": 2,
           "nameBn": "ডোমার",
-          "name": "omar",
-          "stationCode": "DOMD",
+          "name": "Domar",
+          "stationCode": "DOM",
           "arrival": "05:18",
           "departure": "05:21"
         },
         {
           "sequence": 3,
           "nameBn": "নীলফামারী",
-          "name": "ilphamari",
-          "stationCode": "NLPN",
+          "name": "Nilphamari",
+          "stationCode": "NLP",
           "arrival": "05:36",
           "departure": "05:39"
         },
         {
           "sequence": 4,
           "nameBn": "সৈয়দপুর",
-          "name": "aidpur",
-          "stationCode": "SAIS",
+          "name": "Saidpur",
+          "stationCode": "SAI",
           "arrival": "06:04",
           "departure": "06:08"
         },
         {
           "sequence": 5,
           "nameBn": "পার্বতীপুর জংশন",
-          "name": "arbatipur Junction",
-          "stationCode": "PRBP",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
           "arrival": "06:25",
           "departure": "06:45"
         },
         {
           "sequence": 6,
           "nameBn": "ফুলবাড়ী",
-          "name": "ulbari",
-          "stationCode": "FLBF",
+          "name": "Fulbari",
+          "stationCode": "FLB",
           "arrival": "07:03",
           "departure": "07:06"
         },
         {
           "sequence": 7,
           "nameBn": "বিরামপুর",
-          "name": "irampur",
-          "stationCode": "BRPB",
+          "name": "Birampur",
+          "stationCode": "BRP",
           "arrival": "07:17",
           "departure": "07:20"
         },
         {
           "sequence": 8,
           "nameBn": "হিলি",
-          "name": "ili",
-          "stationCode": "HILH",
+          "name": "Hili",
+          "stationCode": "HIL",
           "arrival": "07:33",
           "departure": "07:36"
         },
         {
           "sequence": 9,
-          "nameBn": "পাঁচবিবি",
-          "name": "\\_APanchbibi",
-          "stationCode": "PCH",
+          "nameBn": "পাঁচবিবিPCH\\_APanchbibi",
+          "name": null,
+          "stationCode": null,
           "arrival": "07:45",
           "departure": "07:47"
         },
         {
           "sequence": 10,
           "nameBn": "জয়পুরহাট",
-          "name": "oypurhat",
-          "stationCode": "JPTJ",
+          "name": "Joypurhat",
+          "stationCode": "JPT",
           "arrival": "07:58",
           "departure": "08:01"
         },
         {
           "sequence": 11,
           "nameBn": "আক্কেলপুর",
-          "name": "kkelpur",
-          "stationCode": "AKLA",
+          "name": "Akkelpur",
+          "stationCode": "AKL",
           "arrival": "08:15",
           "departure": "08:17"
         },
         {
           "sequence": 12,
           "nameBn": "সান্তাহার জংশন",
-          "name": "antahar Junction",
-          "stationCode": "SNTS",
+          "name": "Santahar Junction",
+          "stationCode": "SNT",
           "arrival": "08:40",
           "departure": "08:45"
         },
         {
           "sequence": 13,
           "nameBn": "আহসানগঞ্জ",
-          "name": "hsanganj",
-          "stationCode": "AHMA",
+          "name": "Ahsanganj",
+          "stationCode": "AHM",
           "arrival": "09:07",
           "departure": "09:10"
         },
         {
           "sequence": 14,
           "nameBn": "মাধনগর",
-          "name": "adhnagar",
-          "stationCode": "MADM",
+          "name": "Madhnagar",
+          "stationCode": "MAD",
           "arrival": "09:19",
           "departure": "09:21"
         },
         {
           "sequence": 15,
           "nameBn": "নাটোর",
-          "name": "atore",
-          "stationCode": "NATN",
+          "name": "Natore",
+          "stationCode": "NAT",
           "arrival": "09:32",
           "departure": "09:35"
         },
         {
           "sequence": 16,
           "nameBn": "আব্দুলপুর জংশন",
-          "name": "bdulpur Junction",
-          "stationCode": "ABRA",
+          "name": "Abdulpur Junction",
+          "stationCode": "ABR",
           "arrival": "09:55",
           "departure": "10:15"
         },
@@ -1618,200 +1618,200 @@
         {
           "sequence": 2,
           "nameBn": "মাঝগ্রাম",
-          "name": "ajhgram",
-          "stationCode": "MAJM",
+          "name": "Majhgram",
+          "stationCode": "MAJ",
           "arrival": "05:09",
           "departure": "05:12"
         },
         {
           "sequence": 3,
           "nameBn": "মুলাডুলি",
-          "name": "uladhuli",
-          "stationCode": "MULM",
+          "name": "Muladhuli",
+          "stationCode": "MUL",
           "arrival": "05:20",
           "departure": "05:23"
         },
         {
           "sequence": 4,
           "nameBn": "গফুরাবাদ",
-          "name": "ofurabad",
-          "stationCode": "GOFG",
+          "name": "Gofurabad",
+          "stationCode": "GOF",
           "arrival": "05:32",
           "departure": "05:35"
         },
         {
           "sequence": 5,
           "nameBn": "চাটমোহর",
-          "name": "hatmohar",
-          "stationCode": "CGBC",
+          "name": "Chatmohar",
+          "stationCode": "CGB",
           "arrival": "05:42",
           "departure": "05:45"
         },
         {
           "sequence": 6,
           "nameBn": "গুয়াখাড়া",
-          "name": "uakhara",
-          "stationCode": "GUAG",
+          "name": "Guakhara",
+          "stationCode": "GUA",
           "arrival": "05:53",
           "departure": "05:56"
         },
         {
           "sequence": 7,
           "nameBn": "ভাঙ্গুড়া",
-          "name": "hangura",
-          "stationCode": "BHANB",
+          "name": "Bhangura",
+          "stationCode": "BHAN",
           "arrival": "06:03",
           "departure": "06:06"
         },
         {
           "sequence": 8,
           "nameBn": "বড়াল ব্রিজ",
-          "name": "oral Bridge",
-          "stationCode": "BDGB",
+          "name": "Boral Bridge",
+          "stationCode": "BDG",
           "arrival": "06:11",
           "departure": "06:14"
         },
         {
           "sequence": 9,
           "nameBn": "শরৎ নগর",
-          "name": "harat Nagar",
-          "stationCode": "SHARS",
+          "name": "Sharat Nagar",
+          "stationCode": "SHAR",
           "arrival": "06:19",
           "departure": "06:22"
         },
         {
           "sequence": 10,
           "nameBn": "দিলপাশার",
-          "name": "ilpashar",
-          "stationCode": "DILD",
+          "name": "Dilpashar",
+          "stationCode": "DIL",
           "arrival": "06:28",
           "departure": "06:31"
         },
         {
           "sequence": 11,
           "nameBn": "লাহিড়ী মোহনপুর",
-          "name": "ahiri Mohonpur",
-          "stationCode": "LAHL",
+          "name": "Lahiri Mohonpur",
+          "stationCode": "LAH",
           "arrival": "06:38",
           "departure": "06:41"
         },
         {
           "sequence": 12,
           "nameBn": "উল্লাপাড়া",
-          "name": "llapara",
-          "stationCode": "ULPU",
+          "name": "Ullapara",
+          "stationCode": "ULP",
           "arrival": "06:49",
           "departure": "06:52"
         },
         {
           "sequence": 13,
           "nameBn": "শলপ",
-          "name": "holop",
-          "stationCode": "SHOLS",
+          "name": "Sholop",
+          "stationCode": "SHOL",
           "arrival": "06:59",
           "departure": "07:02"
         },
         {
           "sequence": 14,
           "nameBn": "জামতৈল",
-          "name": "amtoil",
-          "stationCode": "JMDJ",
+          "name": "Jamtoil",
+          "stationCode": "JMD",
           "arrival": "07:10",
           "departure": "07:13"
         },
         {
           "sequence": 15,
-          "nameBn": "শহীদ এম মনসুর আলী",
-          "name": "M Monsur Ali",
-          "stationCode": "SHSH",
+          "nameBn": "শহীদ এম মনসুর আলীSHSH M Monsur Ali",
+          "name": null,
+          "stationCode": null,
           "arrival": "07:21",
           "departure": "07:24"
         },
         {
           "sequence": 16,
           "nameBn": "সয়দাবাদ",
-          "name": "oydabad",
-          "stationCode": "SOYS",
+          "name": "Soydabad",
+          "stationCode": "SOY",
           "arrival": "07:36",
           "departure": "07:39"
         },
         {
           "sequence": 17,
           "nameBn": "ইব্রাহিমাবাদ",
-          "name": "brahimabad",
-          "stationCode": "IBRI",
+          "name": "Ibrahimabad",
+          "stationCode": "IBR",
           "arrival": "07:50",
           "departure": "07:53"
         },
         {
           "sequence": 18,
           "nameBn": "টাঙ্গাইল",
-          "name": "angail",
-          "stationCode": "TGLT",
+          "name": "Tangail",
+          "stationCode": "TGL",
           "arrival": "08:29",
           "departure": "08:32"
         },
         {
           "sequence": 19,
           "nameBn": "সোনালিয়া করটিয়া",
-          "name": "orotia",
-          "stationCode": "KORK",
+          "name": "Korotia",
+          "stationCode": "KOR",
           "arrival": "08:42",
           "departure": "08:45"
         },
         {
           "sequence": 20,
           "nameBn": "মহেরা",
-          "name": "ohera",
-          "stationCode": "MOHEM",
+          "name": "Mohera",
+          "stationCode": "MOHE",
           "arrival": "08:54",
           "departure": "08:57"
         },
         {
           "sequence": 21,
           "nameBn": "মির্জাপুর",
-          "name": "irzapur",
-          "stationCode": "MRZM",
+          "name": "Mirzapur",
+          "stationCode": "MRZ",
           "arrival": "09:08",
           "departure": "09:11"
         },
         {
           "sequence": 22,
           "nameBn": "মাওচাক",
-          "name": "owchak",
-          "stationCode": "MOWM",
+          "name": "Mowchak",
+          "stationCode": "MOW",
           "arrival": "09:32",
           "departure": "09:35"
         },
         {
           "sequence": 23,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "09:54",
           "departure": "09:57"
         },
         {
           "sequence": 24,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "10:24",
           "departure": "10:27"
         },
         {
           "sequence": 25,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "10:34",
           "departure": "10:37"
         },
         {
           "sequence": 26,
           "nameBn": "তেজগাঁও",
-          "name": "ejgao",
-          "stationCode": "TEJT",
+          "name": "Tejgao",
+          "stationCode": "TEJ",
           "arrival": "10:50",
           "departure": "10:53"
         },
@@ -1847,152 +1847,152 @@
         {
           "sequence": 2,
           "nameBn": "ইসলামপুর বাজার",
-          "name": "slampur Bazar",
-          "stationCode": "ISLI",
+          "name": "Islampur Bazar",
+          "stationCode": "ISL",
           "arrival": "05:11",
           "departure": "05:14"
         },
         {
           "sequence": 3,
           "nameBn": "দুর্মুট",
-          "name": "urmuth",
-          "stationCode": "DURD",
+          "name": "Durmuth",
+          "stationCode": "DUR",
           "arrival": "05:22",
           "departure": "05:25"
         },
         {
           "sequence": 4,
           "nameBn": "মেলান্দহ বাজার",
-          "name": "elandah Bazar",
-          "stationCode": "MELM",
+          "name": "Melandah Bazar",
+          "stationCode": "MEL",
           "arrival": "05:34",
           "departure": "05:37"
         },
         {
           "sequence": 5,
           "nameBn": "জামালপুর",
-          "name": "amalpur",
-          "stationCode": "JMLJ",
+          "name": "Jamalpur",
+          "stationCode": "JML",
           "arrival": "05:53",
           "departure": "05:56"
         },
         {
           "sequence": 6,
           "nameBn": "নান্দিনা",
-          "name": "andina",
-          "stationCode": "NANN",
+          "name": "Nandina",
+          "stationCode": "NAN",
           "arrival": "06:08",
           "departure": "06:11"
         },
         {
           "sequence": 7,
           "nameBn": "নারুন্দি",
-          "name": "arundi",
-          "stationCode": "NARUN",
+          "name": "Narundi",
+          "stationCode": "NARU",
           "arrival": "06:22",
           "departure": "06:25"
         },
         {
           "sequence": 8,
           "nameBn": "পিয়ারপুর",
-          "name": "iyarpur",
-          "stationCode": "PIYP",
+          "name": "Piyarpur",
+          "stationCode": "PIY",
           "arrival": "06:35",
           "departure": "06:38"
         },
         {
           "sequence": 9,
           "nameBn": "বিদ্দাগঞ্জ",
-          "name": "iddaganj",
-          "stationCode": "BIDDB",
+          "name": "Biddaganj",
+          "stationCode": "BIDD",
           "arrival": "06:51",
           "departure": "06:54"
         },
         {
           "sequence": 10,
           "nameBn": "ময়মনসিংহ",
-          "name": "ymensingh",
-          "stationCode": "MYMM",
+          "name": "Mymensingh",
+          "stationCode": "MYM",
           "arrival": "07:17",
           "departure": "07:20"
         },
         {
           "sequence": 11,
           "nameBn": "আউলিয়া নগর",
-          "name": "ulia Nagar",
-          "stationCode": "AULA",
+          "name": "Aulia Nagar",
+          "stationCode": "AUL",
           "arrival": "07:49",
           "departure": "07:52"
         },
         {
           "sequence": 12,
           "nameBn": "ঢোলা",
-          "name": "hola",
-          "stationCode": "DHOD",
+          "name": "Dhola",
+          "stationCode": "DHO",
           "arrival": "07:58",
           "departure": "08:01"
         },
         {
           "sequence": 13,
           "nameBn": "গফরগাঁও",
-          "name": "afargaon",
-          "stationCode": "GFGG",
+          "name": "Gafargaon",
+          "stationCode": "GFG",
           "arrival": "08:13",
           "departure": "08:16"
         },
         {
           "sequence": 14,
           "nameBn": "মোশাখালী",
-          "name": "oshakhali",
-          "stationCode": "MOSM",
+          "name": "Moshakhali",
+          "stationCode": "MOS",
           "arrival": "08:27",
           "departure": "08:30"
         },
         {
           "sequence": 15,
           "nameBn": "কাওরাইদ",
-          "name": "aoraid",
-          "stationCode": "KAOK",
+          "name": "Kaoraid",
+          "stationCode": "KAO",
           "arrival": "08:42",
           "departure": "08:45"
         },
         {
           "sequence": 16,
           "nameBn": "শ্রীপুর",
-          "name": "reepur",
-          "stationCode": "SRES",
+          "name": "Sreepur",
+          "stationCode": "SRE",
           "arrival": "09:20",
           "departure": "09:23"
         },
         {
           "sequence": 17,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "09:48",
           "departure": "09:51"
         },
         {
           "sequence": 18,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "10:10",
           "departure": "10:13"
         },
         {
           "sequence": 19,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "10:20",
           "departure": "10:23"
         },
         {
           "sequence": 20,
           "nameBn": "তেজগাঁও",
-          "name": "ejgao",
-          "stationCode": "TEJT",
+          "name": "Tejgao",
+          "stationCode": "TEJ",
           "arrival": "10:35",
           "departure": "10:38"
         },
@@ -2028,80 +2028,80 @@
         {
           "sequence": 2,
           "nameBn": "চাঁদপুর কোর্ট",
-          "name": "handpur Court",
-          "stationCode": "CHANC",
+          "name": "Chandpur Court",
+          "stationCode": "CHAN",
           "arrival": "05:05",
           "departure": "05:07"
         },
         {
           "sequence": 3,
           "nameBn": "মধু রোড",
-          "name": "odhu Road",
-          "stationCode": "MODM",
+          "name": "Modhu Road",
+          "stationCode": "MOD",
           "arrival": "05:22",
           "departure": "05:24"
         },
         {
           "sequence": 4,
           "nameBn": "হাজীগঞ্জ",
-          "name": "ajiganj",
-          "stationCode": "MJMH",
+          "name": "Hajiganj",
+          "stationCode": "MJM",
           "arrival": "05:35",
           "departure": "05:37"
         },
         {
           "sequence": 5,
           "nameBn": "মেহের",
-          "name": "eher",
-          "stationCode": "MEHM",
+          "name": "Meher",
+          "stationCode": "MEH",
           "arrival": "05:50",
           "departure": "05:52"
         },
         {
           "sequence": 6,
           "nameBn": "চিতোশী রোড",
-          "name": "hitoshi Road",
-          "stationCode": "CHITC",
+          "name": "Chitoshi Road",
+          "stationCode": "CHIT",
           "arrival": "06:04",
           "departure": "06:06"
         },
         {
           "sequence": 7,
           "nameBn": "লাকসাম জং",
-          "name": "aksam Jn",
-          "stationCode": "LKML",
+          "name": "Laksam Jn",
+          "stationCode": "LKM",
           "arrival": "06:20",
           "departure": "06:40"
         },
         {
           "sequence": 8,
           "nameBn": "নাঙ্গলকোট",
-          "name": "angalkot",
-          "stationCode": "NAKN",
+          "name": "Nangalkot",
+          "stationCode": "NAK",
           "arrival": "06:54",
           "departure": "06:56"
         },
         {
           "sequence": 9,
           "nameBn": "হাসানপুর",
-          "name": "asanpur",
-          "stationCode": "HASH",
+          "name": "Hasanpur",
+          "stationCode": "HAS",
           "arrival": "07:03",
           "departure": "07:05"
         },
         {
           "sequence": 10,
           "nameBn": "ফেনী জংশন",
-          "name": "eni Junction",
-          "stationCode": "FENF",
+          "name": "Feni Junction",
+          "stationCode": "FEN",
           "arrival": "07:27",
           "departure": "07:30"
         },
         {
           "sequence": 11,
           "nameBn": "কুমিরা",
-          "name": "umira",
-          "stationCode": "KUMIK",
+          "name": "Kumira",
+          "stationCode": "KUMI",
           "arrival": "08:30",
           "departure": "08:32"
         },
@@ -2137,128 +2137,128 @@
         {
           "sequence": 2,
           "nameBn": "পাগাছোং",
-          "name": "aghachong",
-          "stationCode": "PAGP",
+          "name": "Paghachong",
+          "stationCode": "PAG",
           "arrival": "05:09",
           "departure": "05:12"
         },
         {
           "sequence": 3,
           "nameBn": "ব্রাহ্মণবাড়িয়া",
-          "name": "rahmanbaria",
-          "stationCode": "BBRB",
+          "name": "Brahmanbaria",
+          "stationCode": "BBR",
           "arrival": "05:20",
           "departure": "05:23"
         },
         {
           "sequence": 4,
           "nameBn": "আশুগঞ্জ",
-          "name": "shuganj",
-          "stationCode": "ASHA",
+          "name": "Ashuganj",
+          "stationCode": "ASH",
           "arrival": "05:37",
           "departure": "05:40"
         },
         {
           "sequence": 5,
           "nameBn": "ভৈরব বাজার জংশন",
-          "name": "hairab Bazar Junction",
-          "stationCode": "BHBB",
+          "name": "Bhairab Bazar Junction",
+          "stationCode": "BHB",
           "arrival": "05:47",
           "departure": "05:50"
         },
         {
           "sequence": 6,
           "nameBn": "দৌলতকান্দি",
-          "name": "oulatkandi",
-          "stationCode": "DOULD",
+          "name": "Doulatkandi",
+          "stationCode": "DOUL",
           "arrival": "05:55",
           "departure": "05:58"
         },
         {
           "sequence": 7,
           "nameBn": "শ্রীনিধি",
-          "name": "hrinidhi",
-          "stationCode": "SHRS",
+          "name": "Shrinidhi",
+          "stationCode": "SHR",
           "arrival": "06:04",
           "departure": "06:07"
         },
         {
           "sequence": 8,
           "nameBn": "মেথিকান্দা",
-          "name": "ethikanda",
-          "stationCode": "METM",
+          "name": "Methikanda",
+          "stationCode": "MET",
           "arrival": "06:12",
           "departure": "06:15"
         },
         {
           "sequence": 9,
           "nameBn": "খানবাড়ি",
-          "name": "hanbari",
-          "stationCode": "KHAK",
+          "name": "Khanbari",
+          "stationCode": "KHA",
           "arrival": "06:25",
           "departure": "06:28"
         },
         {
           "sequence": 10,
           "nameBn": "আমিরগঞ্জ",
-          "name": "mirganj",
-          "stationCode": "AMIRA",
+          "name": "Amirganj",
+          "stationCode": "AMIR",
           "arrival": "06:33",
           "departure": "06:36"
         },
         {
           "sequence": 11,
           "nameBn": "নরসিংদী",
-          "name": "arsingdi",
-          "stationCode": "NRDN",
+          "name": "Narsingdi",
+          "stationCode": "NRD",
           "arrival": "06:42",
           "departure": "06:45"
         },
         {
           "sequence": 12,
           "nameBn": "ঘোড়াশাল ফ্ল্যাগ",
-          "name": "horashal Flag",
-          "stationCode": "GHORG",
+          "name": "Ghorashal Flag",
+          "stationCode": "GHOR",
           "arrival": "07:00",
           "departure": "07:03"
         },
         {
           "sequence": 13,
           "nameBn": "আড়িখোলা",
-          "name": "rikhola",
-          "stationCode": "ARIA",
+          "name": "Arikhola",
+          "stationCode": "ARI",
           "arrival": "07:13",
           "departure": "07:16"
         },
         {
           "sequence": 14,
           "nameBn": "পুবাইল",
-          "name": "ubail",
-          "stationCode": "PUBP",
+          "name": "Pubail",
+          "stationCode": "PUB",
           "arrival": "07:27",
           "departure": "07:30"
         },
         {
           "sequence": 15,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "07:42",
           "departure": "07:45"
         },
         {
           "sequence": 16,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "07:53",
           "departure": "07:56"
         },
         {
           "sequence": 17,
           "nameBn": "তেজগাঁও",
-          "name": "ejgao",
-          "stationCode": "TEJT",
+          "name": "Tejgao",
+          "stationCode": "TEJ",
           "arrival": "08:17",
           "departure": "08:20"
         },
@@ -2293,17 +2293,17 @@
         },
         {
           "sequence": 2,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "05:20",
           "departure": "05:23"
         },
         {
           "sequence": 3,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "05:32",
           "departure": "05:35"
         },
@@ -2396,17 +2396,17 @@
         },
         {
           "sequence": 2,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "05:45",
           "departure": "05:48"
         },
         {
           "sequence": 3,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "05:57",
           "departure": "06:00"
         },
@@ -2442,136 +2442,136 @@
         {
           "sequence": 2,
           "nameBn": "তেজগাঁও",
-          "name": "ejgao",
-          "stationCode": "TEJT",
+          "name": "Tejgao",
+          "stationCode": "TEJ",
           "arrival": "05:48",
           "departure": "05:51"
         },
         {
           "sequence": 3,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "06:04",
           "departure": "06:07"
         },
         {
           "sequence": 4,
           "nameBn": "টঙ্গী জংশন",
-          "name": "ongi Junction",
-          "stationCode": "TNGT",
+          "name": "Tongi Junction",
+          "stationCode": "TNG",
           "arrival": "06:15",
           "departure": "06:18"
         },
         {
           "sequence": 5,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "06:33",
           "departure": "06:36"
         },
         {
           "sequence": 6,
           "nameBn": "শ্রীপুর",
-          "name": "reepur",
-          "stationCode": "SRES",
+          "name": "Sreepur",
+          "stationCode": "SRE",
           "arrival": "07:09",
           "departure": "07:12"
         },
         {
           "sequence": 7,
           "nameBn": "কাওরাইদ",
-          "name": "aoraid",
-          "stationCode": "KAOK",
+          "name": "Kaoraid",
+          "stationCode": "KAO",
           "arrival": "07:41",
           "departure": "07:44"
         },
         {
           "sequence": 8,
           "nameBn": "মোশাখালী",
-          "name": "oshakhali",
-          "stationCode": "MOSM",
+          "name": "Moshakhali",
+          "stationCode": "MOS",
           "arrival": "07:57",
           "departure": "08:00"
         },
         {
           "sequence": 9,
           "nameBn": "গফরগাঁও",
-          "name": "afargaon",
-          "stationCode": "GFGG",
+          "name": "Gafargaon",
+          "stationCode": "GFG",
           "arrival": "08:11",
           "departure": "08:14"
         },
         {
           "sequence": 10,
           "nameBn": "ময়মনসিংহ",
-          "name": "ymensingh",
-          "stationCode": "MYMM",
+          "name": "Mymensingh",
+          "stationCode": "MYM",
           "arrival": "09:14",
           "departure": "09:17"
         },
         {
           "sequence": 11,
           "nameBn": "বিদ্দাগঞ্জ",
-          "name": "iddaganj",
-          "stationCode": "BIDDB",
+          "name": "Biddaganj",
+          "stationCode": "BIDD",
           "arrival": "09:36",
           "departure": "09:39"
         },
         {
           "sequence": 12,
           "nameBn": "পিয়ারপুর",
-          "name": "iyarpur",
-          "stationCode": "PIYP",
+          "name": "Piyarpur",
+          "stationCode": "PIY",
           "arrival": "09:49",
           "departure": "09:52"
         },
         {
           "sequence": 13,
           "nameBn": "নারুন্দি",
-          "name": "arundi",
-          "stationCode": "NARUN",
+          "name": "Narundi",
+          "stationCode": "NARU",
           "arrival": "10:02",
           "departure": "10:05"
         },
         {
           "sequence": 14,
           "nameBn": "নান্দিনা",
-          "name": "andina",
-          "stationCode": "NANN",
+          "name": "Nandina",
+          "stationCode": "NAN",
           "arrival": "10:15",
           "departure": "10:18"
         },
         {
           "sequence": 15,
           "nameBn": "জামালপুর",
-          "name": "amalpur",
-          "stationCode": "JMLJ",
+          "name": "Jamalpur",
+          "stationCode": "JML",
           "arrival": "10:30",
           "departure": "10:33"
         },
         {
           "sequence": 16,
           "nameBn": "মেলান্দহ বাজার",
-          "name": "elandah Bazar",
-          "stationCode": "MELM",
+          "name": "Melandah Bazar",
+          "stationCode": "MEL",
           "arrival": "10:48",
           "departure": "10:51"
         },
         {
           "sequence": 17,
           "nameBn": "দুর্মুট",
-          "name": "urmuth",
-          "stationCode": "DURD",
+          "name": "Durmuth",
+          "stationCode": "DUR",
           "arrival": "11:00",
           "departure": "11:03"
         },
         {
           "sequence": 18,
           "nameBn": "ইসলামপুর বাজার",
-          "name": "slampur Bazar",
-          "stationCode": "ISLI",
+          "name": "Islampur Bazar",
+          "stationCode": "ISL",
           "arrival": "11:11",
           "departure": "11:14"
         },
@@ -2607,40 +2607,40 @@
         {
           "sequence": 2,
           "nameBn": "চাষাঢ়া",
-          "name": "hashara",
-          "stationCode": "CAHC",
+          "name": "Chashara",
+          "stationCode": "CAH",
           "arrival": "05:47",
           "departure": "05:50"
         },
         {
           "sequence": 3,
           "nameBn": "ফতুল্লা",
-          "name": "atulla",
-          "stationCode": "FLAF",
+          "name": "Fatulla",
+          "stationCode": "FLA",
           "arrival": "05:57",
           "departure": "06:00"
         },
         {
           "sequence": 4,
           "nameBn": "পাগলা",
-          "name": "agla",
-          "stationCode": "PAGLAP",
+          "name": "Pagla",
+          "stationCode": "PAGLA",
           "arrival": "06:02",
           "departure": "06:05"
         },
         {
           "sequence": 5,
           "nameBn": "শ্যামপুর বড়ইতলা",
-          "name": "hyampur Baraitala",
-          "stationCode": "SHBRS",
+          "name": "Shyampur Baraitala",
+          "stationCode": "SHBR",
           "arrival": "06:09",
           "departure": "06:12"
         },
         {
           "sequence": 6,
           "nameBn": "গেন্ডারিয়া",
-          "name": "endaria",
-          "stationCode": "GNZG",
+          "name": "Gendaria",
+          "stationCode": "GNZ",
           "arrival": "06:21",
           "departure": "06:24"
         },
@@ -2676,72 +2676,72 @@
         {
           "sequence": 2,
           "nameBn": "ষোলশহর",
-          "name": "holoshohor",
-          "stationCode": "SHOS",
+          "name": "Sholoshohor",
+          "stationCode": "SHO",
           "arrival": "06:00",
           "departure": "06:02"
         },
         {
           "sequence": 3,
           "nameBn": "জনালী হাট",
-          "name": "anali Hat",
-          "stationCode": "JANJ",
+          "name": "Janali Hat",
+          "stationCode": "JAN",
           "arrival": "06:14",
           "departure": "06:16"
         },
         {
           "sequence": 4,
           "nameBn": "পটিয়া",
-          "name": "atiya",
-          "stationCode": "PATIP",
+          "name": "Patiya",
+          "stationCode": "PATI",
           "arrival": "06:40",
           "departure": "06:42"
         },
         {
           "sequence": 5,
           "nameBn": "দোহাজারী",
-          "name": "ohazari",
-          "stationCode": "DOHD",
+          "name": "Dohazari",
+          "stationCode": "DOH",
           "arrival": "07:04",
           "departure": "07:06"
         },
         {
           "sequence": 6,
           "nameBn": "সাতকানিয়া",
-          "name": "atkania",
-          "stationCode": "SATKS",
+          "name": "Satkania",
+          "stationCode": "SATK",
           "arrival": "07:17",
           "departure": "07:19"
         },
         {
           "sequence": 7,
-          "nameBn": "হারবাং",
+          "nameBn": "হারবাংHA",
           "name": null,
-          "stationCode": "HARHARBANG",
+          "stationCode": "RHARBANG",
           "arrival": "07:56",
           "departure": "07:59"
         },
         {
           "sequence": 8,
           "nameBn": "চকোরিয়া",
-          "name": "hakaria",
-          "stationCode": "CKRC",
+          "name": "Chakaria",
+          "stationCode": "CKR",
           "arrival": "08:10",
           "departure": "08:12"
         },
         {
           "sequence": 9,
           "nameBn": "ডুলাহাজারা",
-          "name": "ulahazara",
-          "stationCode": "DULD",
+          "name": "Dulahazara",
+          "stationCode": "DUL",
           "arrival": "08:33",
           "departure": "08:35"
         },
         {
           "sequence": 10,
           "nameBn": "রামু",
-          "name": "amu",
-          "stationCode": "RMUR",
+          "name": "Ramu",
+          "stationCode": "RMU",
           "arrival": "09:06",
           "departure": "09:08"
         },
@@ -2777,8 +2777,8 @@
         {
           "sequence": 2,
           "nameBn": "রাজশাহী",
-          "name": "ajshahi",
-          "stationCode": "RJQR",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
           "arrival": "06:50",
           "departure": "07:00"
         },
@@ -2814,112 +2814,112 @@
         {
           "sequence": 2,
           "nameBn": "কুমিরা",
-          "name": "umira",
-          "stationCode": "KUMIK",
+          "name": "Kumira",
+          "stationCode": "KUMI",
           "arrival": "06:26",
           "departure": "06:28"
         },
         {
           "sequence": 3,
           "nameBn": "ফেনী জংশন",
-          "name": "eni Junction",
-          "stationCode": "FENF",
+          "name": "Feni Junction",
+          "stationCode": "FEN",
           "arrival": "07:28",
           "departure": "07:31"
         },
         {
           "sequence": 4,
           "nameBn": "হাসানপুর",
-          "name": "asanpur",
-          "stationCode": "HASH",
+          "name": "Hasanpur",
+          "stationCode": "HAS",
           "arrival": "07:52",
           "departure": "07:54"
         },
         {
           "sequence": 5,
           "nameBn": "নাঙ্গলকোট",
-          "name": "angalkot",
-          "stationCode": "NAKN",
+          "name": "Nangalkot",
+          "stationCode": "NAK",
           "arrival": "08:02",
           "departure": "08:04"
         },
         {
           "sequence": 6,
           "nameBn": "লাকসাম জং",
-          "name": "aksam Jn",
-          "stationCode": "LKML",
+          "name": "Laksam Jn",
+          "stationCode": "LKM",
           "arrival": "08:17",
           "departure": "08:20"
         },
         {
           "sequence": 7,
           "nameBn": "কুমিল্লা",
-          "name": "umilla",
-          "stationCode": "CMLC",
+          "name": "Cumilla",
+          "stationCode": "CML",
           "arrival": "08:41",
           "departure": "08:44"
         },
         {
           "sequence": 8,
           "nameBn": "শশীদল",
-          "name": "hashidal",
-          "stationCode": "SHASS",
+          "name": "Shashidal",
+          "stationCode": "SHAS",
           "arrival": "09:05",
           "departure": "09:07"
         },
         {
           "sequence": 9,
           "nameBn": "কসবা",
-          "name": "uasba",
-          "stationCode": "QASQ",
+          "name": "Quasba",
+          "stationCode": "QAS",
           "arrival": "09:39",
           "departure": "09:41"
         },
         {
           "sequence": 10,
           "nameBn": "আখাউড়া জংশন",
-          "name": "khaura Junction",
-          "stationCode": "AKHA",
+          "name": "Akhaura Junction",
+          "stationCode": "AKH",
           "arrival": "10:05",
           "departure": "10:08"
         },
         {
           "sequence": 11,
           "nameBn": "ব্রাহ্মণবাড়িয়া",
-          "name": "rahmanbaria",
-          "stationCode": "BBRB",
+          "name": "Brahmanbaria",
+          "stationCode": "BBR",
           "arrival": "10:26",
           "departure": "10:29"
         },
         {
           "sequence": 12,
           "nameBn": "ভৈরব বাজার জংশন",
-          "name": "hairab Bazar Junction",
-          "stationCode": "BHBB",
+          "name": "Bhairab Bazar Junction",
+          "stationCode": "BHB",
           "arrival": "10:50",
           "departure": "10:53"
         },
         {
           "sequence": 13,
           "nameBn": "মেথিকান্দা",
-          "name": "ethikanda",
-          "stationCode": "METM",
+          "name": "Methikanda",
+          "stationCode": "MET",
           "arrival": "11:08",
           "departure": "11:10"
         },
         {
           "sequence": 14,
           "nameBn": "নরসিংদী",
-          "name": "arsingdi",
-          "stationCode": "NRDN",
+          "name": "Narsingdi",
+          "stationCode": "NRD",
           "arrival": "11:27",
           "departure": "11:30"
         },
         {
           "sequence": 15,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "12:10",
           "departure": "12:13"
         },
@@ -2955,104 +2955,104 @@
         {
           "sequence": 2,
           "nameBn": "ডোমার",
-          "name": "omar",
-          "stationCode": "DOMD",
+          "name": "Domar",
+          "stationCode": "DOM",
           "arrival": "06:18",
           "departure": "06:21"
         },
         {
           "sequence": 3,
           "nameBn": "নীলফামারী",
-          "name": "ilphamari",
-          "stationCode": "NLPN",
+          "name": "Nilphamari",
+          "stationCode": "NLP",
           "arrival": "06:37",
           "departure": "06:40"
         },
         {
           "sequence": 4,
           "nameBn": "সৈয়দপুর",
-          "name": "aidpur",
-          "stationCode": "SAIS",
+          "name": "Saidpur",
+          "stationCode": "SAI",
           "arrival": "06:59",
           "departure": "07:04"
         },
         {
           "sequence": 5,
           "nameBn": "পার্বতীপুর জংশন",
-          "name": "arbatipur Junction",
-          "stationCode": "PRBP",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
           "arrival": "07:20",
           "departure": "07:30"
         },
         {
           "sequence": 6,
           "nameBn": "ফুলবাড়ী",
-          "name": "ulbari",
-          "stationCode": "FLBF",
+          "name": "Fulbari",
+          "stationCode": "FLB",
           "arrival": "07:48",
           "departure": "07:50"
         },
         {
           "sequence": 7,
           "nameBn": "বিরামপুর",
-          "name": "irampur",
-          "stationCode": "BRPB",
+          "name": "Birampur",
+          "stationCode": "BRP",
           "arrival": "08:01",
           "departure": "08:03"
         },
         {
           "sequence": 8,
           "nameBn": "জয়পুরহাট",
-          "name": "oypurhat",
-          "stationCode": "JPTJ",
+          "name": "Joypurhat",
+          "stationCode": "JPT",
           "arrival": "08:32",
           "departure": "08:35"
         },
         {
           "sequence": 9,
           "nameBn": "আক্কেলপুর",
-          "name": "kkelpur",
-          "stationCode": "AKLA",
+          "name": "Akkelpur",
+          "stationCode": "AKL",
           "arrival": "08:46",
           "departure": "08:48"
         },
         {
           "sequence": 10,
           "nameBn": "সান্তাহার জংশন",
-          "name": "antahar Junction",
-          "stationCode": "SNTS",
+          "name": "Santahar Junction",
+          "stationCode": "SNT",
           "arrival": "09:15",
           "departure": "09:20"
         },
         {
           "sequence": 11,
           "nameBn": "নাটোর",
-          "name": "atore",
-          "stationCode": "NATN",
+          "name": "Natore",
+          "stationCode": "NAT",
           "arrival": "10:01",
           "departure": "10:04"
         },
         {
           "sequence": 12,
           "nameBn": "আজিম নগর",
-          "name": "zim Nagar",
-          "stationCode": "AZIA",
+          "name": "Azim Nagar",
+          "stationCode": "AZI",
           "arrival": "10:28",
           "departure": "10:30"
         },
         {
           "sequence": 13,
-          "nameBn": "ঈশ্বরদী বাইপাস",
-          "name": "\\_BIshwardi Bypass",
-          "stationCode": "ISW",
+          "nameBn": "ঈশ্বরদী বাইপাসISW\\_BIshwardi Bypass",
+          "name": null,
+          "stationCode": null,
           "arrival": "10:39",
           "departure": "10:41"
         },
         {
           "sequence": 14,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "13:52",
           "departure": "13:55"
         },
@@ -3087,97 +3087,97 @@
         },
         {
           "sequence": 2,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "06:23",
           "departure": "06:28"
         },
         {
           "sequence": 3,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "06:51",
           "departure": "06:53"
         },
         {
           "sequence": 4,
           "nameBn": "টাঙ্গাইল",
-          "name": "angail",
-          "stationCode": "TGLT",
+          "name": "Tangail",
+          "stationCode": "TGL",
           "arrival": "07:47",
           "departure": "07:49"
         },
         {
           "sequence": 5,
           "nameBn": "ইব্রাহিমাবাদ",
-          "name": "brahimabad",
-          "stationCode": "IBRI",
+          "name": "Ibrahimabad",
+          "stationCode": "IBR",
           "arrival": "08:09",
           "departure": "08:11"
         },
         {
           "sequence": 6,
-          "nameBn": "শহীদ এম মনসুর আলী",
-          "name": "M Monsur Ali",
-          "stationCode": "SHSH",
+          "nameBn": "শহীদ এম মনসুর আলীSHSH M Monsur Ali",
+          "name": null,
+          "stationCode": null,
           "arrival": "08:27",
           "departure": "08:30"
         },
         {
           "sequence": 7,
           "nameBn": "জামতৈল",
-          "name": "amtoil",
-          "stationCode": "JMDJ",
+          "name": "Jamtoil",
+          "stationCode": "JMD",
           "arrival": "08:38",
           "departure": "08:44"
         },
         {
           "sequence": 8,
           "nameBn": "উল্লাপাড়া",
-          "name": "llapara",
-          "stationCode": "ULPU",
+          "name": "Ullapara",
+          "stationCode": "ULP",
           "arrival": "08:56",
           "departure": "08:59"
         },
         {
           "sequence": 9,
           "nameBn": "বড়াল ব্রিজ",
-          "name": "oral Bridge",
-          "stationCode": "BDGB",
+          "name": "Boral Bridge",
+          "stationCode": "BDG",
           "arrival": "09:28",
           "departure": "09:31"
         },
         {
           "sequence": 10,
           "nameBn": "চাটমোহর",
-          "name": "hatmohar",
-          "stationCode": "CGBC",
+          "name": "Chatmohar",
+          "stationCode": "CGB",
           "arrival": "09:44",
           "departure": "09:47"
         },
         {
           "sequence": 11,
-          "nameBn": "ঈশ্বরদী বাইপাস",
-          "name": "\\_BIshwardi Bypass",
-          "stationCode": "ISW",
+          "nameBn": "ঈশ্বরদী বাইপাসISW\\_BIshwardi Bypass",
+          "name": null,
+          "stationCode": null,
           "arrival": "10:12",
           "departure": "10:15"
         },
         {
           "sequence": 12,
           "nameBn": "আব্দুলপুর জংশন",
-          "name": "bdulpur Junction",
-          "stationCode": "ABRA",
+          "name": "Abdulpur Junction",
+          "stationCode": "ABR",
           "arrival": "10:33",
           "departure": "10:36"
         },
         {
           "sequence": 13,
           "nameBn": "আড়ানি",
-          "name": "rani",
-          "stationCode": "ARAA",
+          "name": "Arani",
+          "stationCode": "ARA",
           "arrival": "10:47",
           "departure": "10:49"
         },
@@ -3213,176 +3213,176 @@
         {
           "sequence": 2,
           "nameBn": "কিসমত",
-          "name": "ismat",
-          "stationCode": "KISK",
+          "name": "Kismat",
+          "stationCode": "KIS",
           "arrival": "06:21",
           "departure": "06:24"
         },
         {
           "sequence": 3,
           "nameBn": "রুহিয়া",
-          "name": "uhea",
-          "stationCode": "RUR",
+          "name": "Ruhea",
+          "stationCode": "RU",
           "arrival": "06:33",
           "departure": "06:35"
         },
         {
           "sequence": 4,
           "nameBn": "ঠাকুরগাঁও রোড",
-          "name": "hakurgaon Road",
-          "stationCode": "TKHT",
+          "name": "Thakurgaon Road",
+          "stationCode": "TKH",
           "arrival": "06:51",
           "departure": "06:54"
         },
         {
           "sequence": 5,
           "nameBn": "ভোমরাদহ",
-          "name": "homradah",
-          "stationCode": "BFAB",
+          "name": "Bhomradah",
+          "stationCode": "BFA",
           "arrival": "07:13",
           "departure": "07:15"
         },
         {
           "sequence": 6,
-          "nameBn": "পীরগঞ্জ",
-          "name": "\\_PPirganj",
-          "stationCode": "PRD",
+          "nameBn": "পীরগঞ্জPRD\\_PPirganj",
+          "name": null,
+          "stationCode": null,
           "arrival": "07:25",
           "departure": "07:27"
         },
         {
           "sequence": 7,
           "nameBn": "সেতাবগঞ্জ",
-          "name": "etabganj",
-          "stationCode": "SETS",
+          "name": "Setabganj",
+          "stationCode": "SET",
           "arrival": "07:43",
           "departure": "07:46"
         },
         {
           "sequence": 8,
           "nameBn": "দিনাজপুর",
-          "name": "inajpur",
-          "stationCode": "DNJD",
+          "name": "Dinajpur",
+          "stationCode": "DNJ",
           "arrival": "08:21",
           "departure": "08:31"
         },
         {
           "sequence": 9,
           "nameBn": "চিরিরবন্দর",
-          "name": "hirirbandar",
-          "stationCode": "CHIC",
+          "name": "Chirirbandar",
+          "stationCode": "CHI",
           "arrival": "08:50",
           "departure": "08:52"
         },
         {
           "sequence": 10,
           "nameBn": "পার্বতীপুর জংশন",
-          "name": "arbatipur Junction",
-          "stationCode": "PRBP",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
           "arrival": "09:15",
           "departure": "09:40"
         },
         {
           "sequence": 11,
           "nameBn": "খোলাহাটি",
-          "name": "holahati",
-          "stationCode": "KHOLK",
+          "name": "Kholahati",
+          "stationCode": "KHOL",
           "arrival": "09:52",
           "departure": "09:55"
         },
         {
           "sequence": 12,
           "nameBn": "বদরগঞ্জ",
-          "name": "adarganj",
-          "stationCode": "BDRB",
+          "name": "Badarganj",
+          "stationCode": "BDR",
           "arrival": "10:05",
           "departure": "10:08"
         },
         {
           "sequence": 13,
           "nameBn": "রংপুর",
-          "name": "angpur",
-          "stationCode": "RNPR",
+          "name": "Rangpur",
+          "stationCode": "RNP",
           "arrival": "10:35",
           "departure": "10:40"
         },
         {
           "sequence": 14,
           "nameBn": "কাউনিয়া জংশন",
-          "name": "aunia Junction",
-          "stationCode": "KUNK",
+          "name": "Kaunia Junction",
+          "stationCode": "KUN",
           "arrival": "11:05",
           "departure": "11:25"
         },
         {
           "sequence": 15,
           "nameBn": "পীরগাছা",
-          "name": "irgacha",
-          "stationCode": "PIRP",
+          "name": "Pirgacha",
+          "stationCode": "PIR",
           "arrival": "11:42",
           "departure": "11:45"
         },
         {
           "sequence": 16,
           "nameBn": "বামনডাঙ্গা",
-          "name": "amondanga",
-          "stationCode": "BAMOB",
+          "name": "Bamondanga",
+          "stationCode": "BAMO",
           "arrival": "12:04",
           "departure": "12:07"
         },
         {
           "sequence": 17,
           "nameBn": "গাইবান্ধা",
-          "name": "aibandha",
-          "stationCode": "GIBG",
+          "name": "Gaibandha",
+          "stationCode": "GIB",
           "arrival": "12:52",
           "departure": "12:57"
         },
         {
           "sequence": 18,
           "nameBn": "বাদিয়াখালী",
-          "name": "adiakhali",
-          "stationCode": "BADIB",
+          "name": "Badiakhali",
+          "stationCode": "BADI",
           "arrival": "13:13",
           "departure": "13:33"
         },
         {
           "sequence": 19,
           "nameBn": "বোনারপাড়া জংশন",
-          "name": "onarpara Junction",
-          "stationCode": "BONB",
+          "name": "Bonarpara Junction",
+          "stationCode": "BON",
           "arrival": "13:43",
           "departure": "13:48"
         },
         {
           "sequence": 20,
           "nameBn": "মহিমাগঞ্জ",
-          "name": "ahimaganj",
-          "stationCode": "MAHIM",
+          "name": "Mahimaganj",
+          "stationCode": "MAHI",
           "arrival": "13:57",
           "departure": "14:00"
         },
         {
           "sequence": 21,
           "nameBn": "সোনাতলা",
-          "name": "onatola",
-          "stationCode": "SONAS",
+          "name": "Sonatola",
+          "stationCode": "SONA",
           "arrival": "14:10",
           "departure": "14:12"
         },
         {
           "sequence": 22,
           "nameBn": "বগুড়া",
-          "name": "ogura",
-          "stationCode": "BGRB",
+          "name": "Bogura",
+          "stationCode": "BGR",
           "arrival": "14:49",
           "departure": "15:05"
         },
         {
           "sequence": 23,
           "nameBn": "তালোড়া",
-          "name": "alora",
-          "stationCode": "TALOT",
+          "name": "Talora",
+          "stationCode": "TALO",
           "arrival": "15:43",
           "departure": "15:46"
         },
@@ -3418,48 +3418,48 @@
         {
           "sequence": 2,
           "nameBn": "নওয়াপাড়া",
-          "name": "oapara",
-          "stationCode": "NBRN",
+          "name": "Noapara",
+          "stationCode": "NBR",
           "arrival": "06:33",
           "departure": "06:36"
         },
         {
           "sequence": 3,
           "nameBn": "সিঙ্গিয়া",
-          "name": "ingia",
-          "stationCode": "SINS",
+          "name": "Singia",
+          "stationCode": "SIN",
           "arrival": "06:51",
           "departure": "06:53"
         },
         {
           "sequence": 4,
           "nameBn": "নড়াইল",
-          "name": "arail",
-          "stationCode": "NARN",
+          "name": "Narail",
+          "stationCode": "NAR",
           "arrival": "07:13",
           "departure": "07:16"
         },
         {
           "sequence": 5,
           "nameBn": "লোহাগোড়া",
-          "name": "ohagora",
-          "stationCode": "LOHAL",
+          "name": "Lohagora",
+          "stationCode": "LOHA",
           "arrival": "07:29",
           "departure": "07:31"
         },
         {
           "sequence": 6,
           "nameBn": "কাশিয়ানী জংশন",
-          "name": "ashiani Junction",
-          "stationCode": "KSHK",
+          "name": "Kashiani Junction",
+          "stationCode": "KSH",
           "arrival": "07:41",
           "departure": "07:44"
         },
         {
           "sequence": 7,
           "nameBn": "ভাঙ্গা জংশন",
-          "name": "hanga Junction",
-          "stationCode": "BGMB",
+          "name": "Bhanga Junction",
+          "stationCode": "BGM",
           "arrival": "08:13",
           "departure": "08:16"
         },
@@ -3495,64 +3495,64 @@
         {
           "sequence": 2,
           "nameBn": "খোলাহাটি",
-          "name": "holahati",
-          "stationCode": "KHOLK",
+          "name": "Kholahati",
+          "stationCode": "KHOL",
           "arrival": "06:09",
           "departure": "06:12"
         },
         {
           "sequence": 3,
           "nameBn": "বদরগঞ্জ",
-          "name": "adarganj",
-          "stationCode": "BDRB",
+          "name": "Badarganj",
+          "stationCode": "BDR",
           "arrival": "06:22",
           "departure": "06:25"
         },
         {
           "sequence": 4,
           "nameBn": "শ্যামপুর",
-          "name": "hyampur",
-          "stationCode": "SHYAS",
+          "name": "Shyampur",
+          "stationCode": "SHYA",
           "arrival": "06:37",
           "departure": "06:40"
         },
         {
           "sequence": 5,
           "nameBn": "রংপুর",
-          "name": "angpur",
-          "stationCode": "RNPR",
+          "name": "Rangpur",
+          "stationCode": "RNP",
           "arrival": "06:54",
           "departure": "06:57"
         },
         {
           "sequence": 6,
           "nameBn": "মীরবাগ",
-          "name": "irbagh",
-          "stationCode": "MIRM",
+          "name": "Mirbagh",
+          "stationCode": "MIR",
           "arrival": "07:12",
           "departure": "07:15"
         },
         {
           "sequence": 7,
           "nameBn": "কাউনিয়া জংশন",
-          "name": "aunia Junction",
-          "stationCode": "KUNK",
+          "name": "Kaunia Junction",
+          "stationCode": "KUN",
           "arrival": "07:38",
           "departure": "07:41"
         },
         {
           "sequence": 8,
           "nameBn": "তিস্তা জংশন",
-          "name": "eesta Junction",
-          "stationCode": "TEET",
+          "name": "Teesta Junction",
+          "stationCode": "TEE",
           "arrival": "07:59",
           "departure": "08:02"
         },
         {
           "sequence": 9,
           "nameBn": "মহেন্দ্রনগর",
-          "name": "ahendranagar",
-          "stationCode": "MAHM",
+          "name": "Mahendranagar",
+          "stationCode": "MAH",
           "arrival": "08:12",
           "departure": "08:15"
         },
@@ -3588,352 +3588,352 @@
         {
           "sequence": 2,
           "nameBn": "গোলাবাড়ি",
-          "name": "olabari",
-          "stationCode": "GOLG",
+          "name": "Golabari",
+          "stationCode": "GOL",
           "arrival": "06:07",
           "departure": "06:10"
         },
         {
           "sequence": 3,
           "nameBn": "নাচোল",
-          "name": "achole",
-          "stationCode": "NACN",
+          "name": "Nachole",
+          "stationCode": "NAC",
           "arrival": "06:17",
           "departure": "06:20"
         },
         {
           "sequence": 4,
           "nameBn": "নিজামপুর",
-          "name": "izampur",
-          "stationCode": "NIZN",
+          "name": "Nizampur",
+          "stationCode": "NIZ",
           "arrival": "06:26",
           "departure": "06:29"
         },
         {
           "sequence": 5,
           "nameBn": "আমনুরা জং",
-          "name": "mnura Jn",
-          "stationCode": "AMNA",
+          "name": "Amnura Jn",
+          "stationCode": "AMN",
           "arrival": "06:38",
           "departure": "06:41"
         },
         {
           "sequence": 6,
           "nameBn": "ললিতনগর",
-          "name": "olitnagar",
-          "stationCode": "LOLL",
+          "name": "Lolitnagar",
+          "stationCode": "LOL",
           "arrival": "07:02",
           "departure": "07:05"
         },
         {
           "sequence": 7,
           "nameBn": "কাকনহাট",
-          "name": "akonhat",
-          "stationCode": "KAKK",
+          "name": "Kakonhat",
+          "stationCode": "KAK",
           "arrival": "07:12",
           "departure": "07:15"
         },
         {
           "sequence": 8,
           "nameBn": "চব্বিশ নগর",
-          "name": "habbish Nagar",
-          "stationCode": "CHABC",
+          "name": "Chabbish Nagar",
+          "stationCode": "CHAB",
           "arrival": "07:21",
           "departure": "07:24"
         },
         {
           "sequence": 9,
           "nameBn": "শীতলাই",
-          "name": "hitolai",
-          "stationCode": "SHITS",
+          "name": "Shitolai",
+          "stationCode": "SHIT",
           "arrival": "07:31",
           "departure": "07:34"
         },
         {
           "sequence": 10,
-          "nameBn": "রাজশাহী কোর্ট",
-          "name": "\\_CRajshahi Court",
-          "stationCode": "RJQ",
+          "nameBn": "রাজশাহী কোর্টRJQ\\_CRajshahi Court",
+          "name": null,
+          "stationCode": null,
           "arrival": "07:41",
           "departure": "07:44"
         },
         {
           "sequence": 11,
           "nameBn": "রাজশাহী",
-          "name": "ajshahi",
-          "stationCode": "RJQR",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
           "arrival": "07:52",
           "departure": "07:55"
         },
         {
           "sequence": 12,
           "nameBn": "রাজশাহী বিশ্ববিদ্যালয়",
-          "name": "aj Univ",
-          "stationCode": "RAJUR",
+          "name": "Raj Univ",
+          "stationCode": "RAJU",
           "arrival": "08:08",
           "departure": "08:11"
         },
         {
           "sequence": 13,
           "nameBn": "হরিয়ান",
-          "name": "oryan",
-          "stationCode": "HORYH",
+          "name": "Horyan",
+          "stationCode": "HORY",
           "arrival": "08:16",
           "departure": "08:19"
         },
         {
           "sequence": 14,
           "nameBn": "সারদা রোড",
-          "name": "ardah Road",
-          "stationCode": "SARDS",
+          "name": "Sardah Road",
+          "stationCode": "SARD",
           "arrival": "08:27",
           "departure": "08:30"
         },
         {
           "sequence": 15,
           "nameBn": "নন্দীগাছি",
-          "name": "andigachi",
-          "stationCode": "NAN",
+          "name": "Nandigachi",
+          "stationCode": "NA",
           "arrival": "08:45",
           "departure": "08:48"
         },
         {
           "sequence": 16,
           "nameBn": "আড়ানি",
-          "name": "rani",
-          "stationCode": "ARAA",
+          "name": "Arani",
+          "stationCode": "ARA",
           "arrival": "08:58",
           "departure": "09:01"
         },
         {
           "sequence": 17,
           "nameBn": "লোকমানপুর",
-          "name": "okmanpur",
-          "stationCode": "LOKL",
+          "name": "Lokmanpur",
+          "stationCode": "LOK",
           "arrival": "09:07",
           "departure": "09:10"
         },
         {
           "sequence": 18,
           "nameBn": "আব্দুলপুর জংশন",
-          "name": "bdulpur Junction",
-          "stationCode": "ABRA",
+          "name": "Abdulpur Junction",
+          "stationCode": "ABR",
           "arrival": "09:17",
           "departure": "09:20"
         },
         {
           "sequence": 19,
           "nameBn": "আজিম নগর",
-          "name": "zim Nagar",
-          "stationCode": "AZIA",
+          "name": "Azim Nagar",
+          "stationCode": "AZI",
           "arrival": "09:27",
           "departure": "09:30"
         },
         {
           "sequence": 20,
           "nameBn": "ঈশ্বরদী জংশন",
-          "name": "shwardi Junction",
-          "stationCode": "ISWI",
+          "name": "Ishwardi Junction",
+          "stationCode": "ISW",
           "arrival": "09:42",
           "departure": "09:45"
         },
         {
           "sequence": 21,
           "nameBn": "পাকশী",
-          "name": "aksey",
-          "stationCode": "PAKP",
+          "name": "Paksey",
+          "stationCode": "PAK",
           "arrival": "10:12",
           "departure": "10:15"
         },
         {
           "sequence": 22,
           "nameBn": "ভেড়ামারা",
-          "name": "heramara",
-          "stationCode": "BRMB",
+          "name": "Bheramara",
+          "stationCode": "BRM",
           "arrival": "10:25",
           "departure": "10:28"
         },
         {
           "sequence": 23,
           "nameBn": "মিরপুর",
-          "name": "irpur",
-          "stationCode": "MIRPM",
+          "name": "Mirpur",
+          "stationCode": "MIRP",
           "arrival": "10:38",
           "departure": "10:41"
         },
         {
           "sequence": 24,
           "nameBn": "পোড়াদহ জং",
-          "name": "oradah Jn",
-          "stationCode": "PORP",
+          "name": "Poradah Jn",
+          "stationCode": "POR",
           "arrival": "10:51",
           "departure": "10:54"
         },
         {
           "sequence": 25,
           "nameBn": "হালসা",
-          "name": "alsa",
-          "stationCode": "HALH",
+          "name": "Halsa",
+          "stationCode": "HAL",
           "arrival": "11:03",
           "departure": "11:06"
         },
         {
           "sequence": 26,
           "nameBn": "আলমডাঙ্গা",
-          "name": "lamdanga",
-          "stationCode": "ALMA",
+          "name": "Alamdanga",
+          "stationCode": "ALM",
           "arrival": "11:14",
           "departure": "11:17"
         },
         {
           "sequence": 27,
           "nameBn": "মুন্সিগঞ্জ (চুয়াডাঙ্গা)",
-          "name": "unshiganj (Chuadanga)",
-          "stationCode": "MUNM",
+          "name": "Munshiganj (Chuadanga)",
+          "stationCode": "MUN",
           "arrival": "11:24",
           "departure": "11:27"
         },
         {
           "sequence": 28,
           "nameBn": "মোমিনপুর",
-          "name": "ominpur",
-          "stationCode": "MOMM",
+          "name": "Mominpur",
+          "stationCode": "MOM",
           "arrival": "11:32",
           "departure": "11:35"
         },
         {
           "sequence": 29,
           "nameBn": "চুয়াডাঙ্গা",
-          "name": "huadanga",
-          "stationCode": "CDGC",
+          "name": "Chuadanga",
+          "stationCode": "CDG",
           "arrival": "11:41",
           "departure": "11:44"
         },
         {
           "sequence": 30,
           "nameBn": "জয়রামপুর",
-          "name": "oyrampur",
-          "stationCode": "JOYRJ",
+          "name": "Joyrampur",
+          "stationCode": "JOYR",
           "arrival": "11:55",
           "departure": "11:58"
         },
         {
           "sequence": 31,
           "nameBn": "দর্শনা হল্ট",
-          "name": "arshana Halt",
-          "stationCode": "DRSD",
+          "name": "Darshana Halt",
+          "stationCode": "DRS",
           "arrival": "12:08",
           "departure": "12:11"
         },
         {
           "sequence": 32,
           "nameBn": "উথলী",
-          "name": "tholi",
-          "stationCode": "UTHU",
+          "name": "Utholi",
+          "stationCode": "UTH",
           "arrival": "12:18",
           "departure": "12:21"
         },
         {
           "sequence": 33,
           "nameBn": "আনসারবাড়িয়া",
-          "name": "nsarbaria",
-          "stationCode": "ANSA",
+          "name": "Ansarbaria",
+          "stationCode": "ANS",
           "arrival": "12:26",
           "departure": "12:29"
         },
         {
           "sequence": 34,
           "nameBn": "সফদারপুর",
-          "name": "afdarpur",
-          "stationCode": "SAFS",
+          "name": "Safdarpur",
+          "stationCode": "SAF",
           "arrival": "12:37",
           "departure": "12:40"
         },
         {
           "sequence": 35,
           "nameBn": "কোট চাঁদপুর",
-          "name": "ot Chandpur",
-          "stationCode": "KOTK",
+          "name": "Kot Chandpur",
+          "stationCode": "KOT",
           "arrival": "12:48",
           "departure": "12:51"
         },
         {
           "sequence": 36,
           "nameBn": "সুন্দরপুর",
-          "name": "hundarpur",
-          "stationCode": "SHUS",
+          "name": "Shundarpur",
+          "stationCode": "SHU",
           "arrival": "12:58",
           "departure": "13:01"
         },
         {
           "sequence": 37,
           "nameBn": "মুবারকগঞ্জ",
-          "name": "ubarakganj",
-          "stationCode": "MUBM",
+          "name": "Mubarakganj",
+          "stationCode": "MUB",
           "arrival": "13:07",
           "departure": "13:10"
         },
         {
           "sequence": 38,
           "nameBn": "বড়বাজার",
-          "name": "arobazar",
-          "stationCode": "BAROB",
+          "name": "Barobazar",
+          "stationCode": "BARO",
           "arrival": "13:57",
           "departure": "14:00"
         },
         {
           "sequence": 39,
           "nameBn": "যশোর ক্যান্ট",
-          "name": "ashore Cantt",
-          "stationCode": "JASJ",
+          "name": "Jashore Cantt",
+          "stationCode": "JAS",
           "arrival": "14:27",
           "departure": "14:30"
         },
         {
           "sequence": 40,
           "nameBn": "যশোর জংশন",
-          "name": "ashore Junction",
-          "stationCode": "JSHJ",
+          "name": "Jashore Junction",
+          "stationCode": "JSH",
           "arrival": "14:39",
           "departure": "14:42"
         },
         {
           "sequence": 41,
           "nameBn": "সিঙ্গিয়া",
-          "name": "ingia",
-          "stationCode": "SINS",
+          "name": "Singia",
+          "stationCode": "SIN",
           "arrival": "14:59",
           "departure": "15:02"
         },
         {
           "sequence": 42,
           "nameBn": "নওয়াপাড়া",
-          "name": "oapara",
-          "stationCode": "NBRN",
+          "name": "Noapara",
+          "stationCode": "NBR",
           "arrival": "15:16",
           "departure": "15:19"
         },
         {
           "sequence": 43,
           "nameBn": "বেজেরডাঙ্গা",
-          "name": "ejerdanga",
-          "stationCode": "BEJB",
+          "name": "Bejerdanga",
+          "stationCode": "BEJ",
           "arrival": "15:31",
           "departure": "15:34"
         },
         {
           "sequence": 44,
           "nameBn": "ফুলতলা",
-          "name": "ultola",
-          "stationCode": "FULTF",
+          "name": "Fultola",
+          "stationCode": "FULT",
           "arrival": "15:40",
           "departure": "15:43"
         },
         {
           "sequence": 45,
           "nameBn": "দৌলতপুর",
-          "name": "aulatpur",
-          "stationCode": "DLPD",
+          "name": "Daulatpur",
+          "stationCode": "DLP",
           "arrival": "15:55",
           "departure": "15:58"
         },
@@ -3969,88 +3969,88 @@
         {
           "sequence": 2,
           "nameBn": "আব্দুলপুর জংশন",
-          "name": "bdulpur Junction",
-          "stationCode": "ABRA",
+          "name": "Abdulpur Junction",
+          "stationCode": "ABR",
           "arrival": "06:40",
           "departure": "06:42"
         },
         {
           "sequence": 3,
           "nameBn": "ঈশ্বরদী জংশন",
-          "name": "shwardi Junction",
-          "stationCode": "ISWI",
+          "name": "Ishwardi Junction",
+          "stationCode": "ISW",
           "arrival": "07:05",
           "departure": "07:15"
         },
         {
           "sequence": 4,
           "nameBn": "ভেড়ামারা",
-          "name": "heramara",
-          "stationCode": "BRMB",
+          "name": "Bheramara",
+          "stationCode": "BRM",
           "arrival": "07:38",
           "departure": "07:40"
         },
         {
           "sequence": 5,
           "nameBn": "পোড়াদহ জংশন",
-          "name": "oradaha Junction",
-          "stationCode": "PRDP",
+          "name": "Poradaha Junction",
+          "stationCode": "PRD",
           "arrival": "08:00",
           "departure": "08:05"
         },
         {
           "sequence": 6,
           "nameBn": "আলমডাঙ্গা",
-          "name": "lamdanga",
-          "stationCode": "ALMA",
+          "name": "Alamdanga",
+          "stationCode": "ALM",
           "arrival": "08:24",
           "departure": "08:26"
         },
         {
           "sequence": 7,
           "nameBn": "চুয়াডাঙ্গা",
-          "name": "huadanga",
-          "stationCode": "CDGC",
+          "name": "Chuadanga",
+          "stationCode": "CDG",
           "arrival": "08:42",
           "departure": "08:45"
         },
         {
           "sequence": 8,
           "nameBn": "দর্শনা হল্ট",
-          "name": "arshana Halt",
-          "stationCode": "DRSD",
+          "name": "Darshana Halt",
+          "stationCode": "DRS",
           "arrival": "09:05",
           "departure": "09:07"
         },
         {
           "sequence": 9,
           "nameBn": "কোটচাঁদপুর",
-          "name": "otchandpur",
-          "stationCode": "KTCK",
+          "name": "Kotchandpur",
+          "stationCode": "KTC",
           "arrival": "09:28",
           "departure": "09:30"
         },
         {
           "sequence": 10,
           "nameBn": "মুবারকগঞ্জ",
-          "name": "ubarakganj",
-          "stationCode": "MUBM",
+          "name": "Mubarakganj",
+          "stationCode": "MUB",
           "arrival": "09:48",
           "departure": "09:50"
         },
         {
           "sequence": 11,
           "nameBn": "যশোর জংশন",
-          "name": "ashore Junction",
-          "stationCode": "JSHJ",
+          "name": "Jashore Junction",
+          "stationCode": "JSH",
           "arrival": "10:25",
           "departure": "10:30"
         },
         {
           "sequence": 12,
           "nameBn": "নওয়াপাড়া",
-          "name": "oapara",
-          "stationCode": "NBRN",
+          "name": "Noapara",
+          "stationCode": "NBR",
           "arrival": "11:00",
           "departure": "11:02"
         },
@@ -4086,80 +4086,80 @@
         {
           "sequence": 2,
           "nameBn": "সিরাজগঞ্জ রায়পুর",
-          "name": "irajganjraipur",
-          "stationCode": "SIRAS",
+          "name": "Sirajganjraipur",
+          "stationCode": "SIRA",
           "arrival": "06:08",
           "departure": "06:10"
         },
         {
           "sequence": 3,
           "nameBn": "জামতৈল",
-          "name": "amtoil",
-          "stationCode": "JMDJ",
+          "name": "Jamtoil",
+          "stationCode": "JMD",
           "arrival": "06:25",
           "departure": "06:45"
         },
         {
           "sequence": 4,
-          "nameBn": "শহীদ এম মনসুর আলী",
-          "name": "M Monsur Ali",
-          "stationCode": "SHSH",
+          "nameBn": "শহীদ এম মনসুর আলীSHSH M Monsur Ali",
+          "name": null,
+          "stationCode": null,
           "arrival": "06:53",
           "departure": "06:56"
         },
         {
           "sequence": 5,
           "nameBn": "সয়দাবাদ",
-          "name": "oydabad",
-          "stationCode": "SOYS",
+          "name": "Soydabad",
+          "stationCode": "SOY",
           "arrival": "07:03",
           "departure": "07:06"
         },
         {
           "sequence": 6,
           "nameBn": "ইব্রাহিমাবাদ",
-          "name": "brahimabad",
-          "stationCode": "IBRI",
+          "name": "Ibrahimabad",
+          "stationCode": "IBR",
           "arrival": "07:18",
           "departure": "07:20"
         },
         {
           "sequence": 7,
           "nameBn": "টাঙ্গাইল",
-          "name": "angail",
-          "stationCode": "TGLT",
+          "name": "Tangail",
+          "stationCode": "TGL",
           "arrival": "07:40",
           "departure": "07:48"
         },
         {
           "sequence": 8,
           "nameBn": "মির্জাপুর",
-          "name": "irzapur",
-          "stationCode": "MRZM",
+          "name": "Mirzapur",
+          "stationCode": "MRZ",
           "arrival": "08:12",
           "departure": "08:12"
         },
         {
           "sequence": 9,
-          "nameBn": "হাই-টেক সিটি",
-          "name": "-Hi-Tech City",
-          "stationCode": "HI",
+          "nameBn": "হাই-টেক সিটিHI-Hi-Tech City",
+          "name": null,
+          "stationCode": null,
           "arrival": "08:31",
           "departure": "08:33"
         },
         {
           "sequence": 10,
           "nameBn": "জয়দেবপুর জংশন",
-          "name": "oydebpur Junction",
-          "stationCode": "JOYJ",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
           "arrival": "09:14",
           "departure": "09:17"
         },
         {
           "sequence": 11,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "09:43",
           "departure": "09:46"
         },
@@ -4195,104 +4195,104 @@
         {
           "sequence": 2,
           "nameBn": "মাইজদী কোর্ট",
-          "name": "aijdee Court",
-          "stationCode": "MJZM",
+          "name": "Maijdee Court",
+          "stationCode": "MJZ",
           "arrival": "06:07",
           "departure": "06:09"
         },
         {
           "sequence": 3,
           "nameBn": "চৌমুহনী",
-          "name": "houmuhani",
-          "stationCode": "CHOUC",
+          "name": "Choumuhani",
+          "stationCode": "CHOU",
           "arrival": "06:23",
           "departure": "06:25"
         },
         {
           "sequence": 4,
           "nameBn": "বাজরা",
-          "name": "ajra",
-          "stationCode": "BAJB",
+          "name": "Bajra",
+          "stationCode": "BAJ",
           "arrival": "06:34",
           "departure": "06:36"
         },
         {
           "sequence": 5,
           "nameBn": "সোনাইমুড়ী",
-          "name": "onaimuri",
-          "stationCode": "SONS",
+          "name": "Sonaimuri",
+          "stationCode": "SON",
           "arrival": "06:45",
           "departure": "06:47"
         },
         {
           "sequence": 6,
           "nameBn": "নাথেরপেটুয়া",
-          "name": "atherpetua",
-          "stationCode": "NATHN",
+          "name": "Natherpetua",
+          "stationCode": "NATH",
           "arrival": "07:00",
           "departure": "07:02"
         },
         {
           "sequence": 7,
           "nameBn": "লাকসাম জং",
-          "name": "aksam Jn",
-          "stationCode": "LKML",
+          "name": "Laksam Jn",
+          "stationCode": "LKM",
           "arrival": "07:25",
           "departure": "07:30"
         },
         {
           "sequence": 8,
           "nameBn": "কুমিল্লা",
-          "name": "umilla",
-          "stationCode": "CMLC",
+          "name": "Cumilla",
+          "stationCode": "CML",
           "arrival": "07:52",
           "departure": "07:54"
         },
         {
           "sequence": 9,
           "nameBn": "কসবা",
-          "name": "uasba",
-          "stationCode": "QASQ",
+          "name": "Quasba",
+          "stationCode": "QAS",
           "arrival": "08:24",
           "departure": "08:26"
         },
         {
           "sequence": 10,
           "nameBn": "আখাউড়া জংশন",
-          "name": "khaura Junction",
-          "stationCode": "AKHA",
+          "name": "Akhaura Junction",
+          "stationCode": "AKH",
           "arrival": "08:50",
           "departure": "08:53"
         },
         {
           "sequence": 11,
           "nameBn": "ব্রাহ্মণবাড়িয়া",
-          "name": "rahmanbaria",
-          "stationCode": "BBRB",
+          "name": "Brahmanbaria",
+          "stationCode": "BBR",
           "arrival": "09:11",
           "departure": "09:15"
         },
         {
           "sequence": 12,
           "nameBn": "আশুগঞ্জ",
-          "name": "shuganj",
-          "stationCode": "ASHA",
+          "name": "Ashuganj",
+          "stationCode": "ASH",
           "arrival": "09:30",
           "departure": "09:32"
         },
         {
           "sequence": 13,
           "nameBn": "নরসিংদী",
-          "name": "arsingdi",
-          "stationCode": "NRDN",
+          "name": "Narsingdi",
+          "stationCode": "NRD",
           "arrival": "10:05",
           "departure": "10:07"
         },
         {
           "sequence": 14,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "10:47",
           "departure": "10:50"
         },
@@ -4328,224 +4328,224 @@
         {
           "sequence": 2,
           "nameBn": "মহেন্দ্রনগর",
-          "name": "ahendranagar",
-          "stationCode": "MAHM",
+          "name": "Mahendranagar",
+          "stationCode": "MAH",
           "arrival": "06:14",
           "departure": "06:17"
         },
         {
           "sequence": 3,
           "nameBn": "তিস্তা জংশন",
-          "name": "eesta Junction",
-          "stationCode": "TEET",
+          "name": "Teesta Junction",
+          "stationCode": "TEE",
           "arrival": "06:27",
           "departure": "06:30"
         },
         {
           "sequence": 4,
           "nameBn": "কাউনিয়া জংশন",
-          "name": "aunia Junction",
-          "stationCode": "KUNK",
+          "name": "Kaunia Junction",
+          "stationCode": "KUN",
           "arrival": "06:40",
           "departure": "06:43"
         },
         {
           "sequence": 5,
           "nameBn": "অন্নদা নগর",
-          "name": "nnoda Nagar",
-          "stationCode": "ONNO",
+          "name": "Onnoda Nagar",
+          "stationCode": "ONN",
           "arrival": "06:57",
           "departure": "07:00"
         },
         {
           "sequence": 6,
           "nameBn": "পীরগাছা",
-          "name": "irgacha",
-          "stationCode": "PIRP",
+          "name": "Pirgacha",
+          "stationCode": "PIR",
           "arrival": "07:10",
           "departure": "07:13"
         },
         {
           "sequence": 7,
           "nameBn": "চৌধুরানী",
-          "name": "howdhurani",
-          "stationCode": "CHOWC",
+          "name": "Chowdhurani",
+          "stationCode": "CHOW",
           "arrival": "07:21",
           "departure": "07:24"
         },
         {
           "sequence": 8,
           "nameBn": "হাসানগঞ্জ",
-          "name": "asanganj",
-          "stationCode": "HASAH",
+          "name": "Hasanganj",
+          "stationCode": "HASA",
           "arrival": "07:30",
           "departure": "07:33"
         },
         {
           "sequence": 9,
           "nameBn": "বামনডাঙ্গা",
-          "name": "amondanga",
-          "stationCode": "BAMOB",
+          "name": "Bamondanga",
+          "stationCode": "BAMO",
           "arrival": "07:39",
           "departure": "07:42"
         },
         {
           "sequence": 10,
           "nameBn": "নলডাঙ্গা",
-          "name": "oldanga",
-          "stationCode": "NOLN",
+          "name": "Noldanga",
+          "stationCode": "NOL",
           "arrival": "07:51",
           "departure": "07:54"
         },
         {
           "sequence": 11,
           "nameBn": "কামারপাড়া",
-          "name": "amarpara",
-          "stationCode": "KAMK",
+          "name": "Kamarpara",
+          "stationCode": "KAM",
           "arrival": "08:02",
           "departure": "08:05"
         },
         {
           "sequence": 12,
           "nameBn": "কুপতলা",
-          "name": "uptola",
-          "stationCode": "KUPK",
+          "name": "Kuptola",
+          "stationCode": "KUP",
           "arrival": "08:12",
           "departure": "08:15"
         },
         {
           "sequence": 13,
           "nameBn": "গাইবান্ধা",
-          "name": "aibandha",
-          "stationCode": "GIBG",
+          "name": "Gaibandha",
+          "stationCode": "GIB",
           "arrival": "08:24",
           "departure": "08:27"
         },
         {
           "sequence": 14,
           "nameBn": "ত্রিমোহনী",
-          "name": "rimohini",
-          "stationCode": "TRIT",
+          "name": "Trimohini",
+          "stationCode": "TRI",
           "arrival": "08:37",
           "departure": "08:40"
         },
         {
           "sequence": 15,
           "nameBn": "বাদিয়াখালী",
-          "name": "adiakhali",
-          "stationCode": "BADIB",
+          "name": "Badiakhali",
+          "stationCode": "BADI",
           "arrival": "08:47",
           "departure": "08:50"
         },
         {
           "sequence": 16,
           "nameBn": "বোনারপাড়া জংশন",
-          "name": "onarpara Junction",
-          "stationCode": "BONB",
+          "name": "Bonarpara Junction",
+          "stationCode": "BON",
           "arrival": "08:59",
           "departure": "09:02"
         },
         {
           "sequence": 17,
           "nameBn": "মহিমাগঞ্জ",
-          "name": "ahimaganj",
-          "stationCode": "MAHIM",
+          "name": "Mahimaganj",
+          "stationCode": "MAHI",
           "arrival": "09:20",
           "departure": "09:23"
         },
         {
           "sequence": 18,
           "nameBn": "সোনাতলা",
-          "name": "onatola",
-          "stationCode": "SONAS",
+          "name": "Sonatola",
+          "stationCode": "SONA",
           "arrival": "09:37",
           "departure": "09:40"
         },
         {
           "sequence": 19,
           "nameBn": "ভেলুরপাড়া",
-          "name": "elurpara",
-          "stationCode": "VELV",
+          "name": "Velurpara",
+          "stationCode": "VEL",
           "arrival": "09:49",
           "departure": "09:52"
         },
         {
           "sequence": 20,
           "nameBn": "সৈয়দ আহমেদ কলেজ",
-          "name": "ayedahmed College",
-          "stationCode": "SAYS",
+          "name": "Sayedahmed College",
+          "stationCode": "SAY",
           "arrival": "09:59",
           "departure": "10:02"
         },
         {
           "sequence": 21,
           "nameBn": "সুখানপুকুর",
-          "name": "ukhanpukur",
-          "stationCode": "SUKS",
+          "name": "Sukhanpukur",
+          "stationCode": "SUK",
           "arrival": "10:06",
           "departure": "10:09"
         },
         {
           "sequence": 22,
           "nameBn": "গাবতলী",
-          "name": "abtoli",
-          "stationCode": "GABG",
+          "name": "Gabtoli",
+          "stationCode": "GAB",
           "arrival": "10:17",
           "departure": "10:20"
         },
         {
           "sequence": 23,
           "nameBn": "বগুড়া",
-          "name": "ogura",
-          "stationCode": "BGRB",
+          "name": "Bogura",
+          "stationCode": "BGR",
           "arrival": "10:43",
           "departure": "10:46"
         },
         {
           "sequence": 24,
           "nameBn": "কাহালু",
-          "name": "ahalu",
-          "stationCode": "KAHK",
+          "name": "Kahalu",
+          "stationCode": "KAH",
           "arrival": "11:01",
           "departure": "11:04"
         },
         {
           "sequence": 25,
           "nameBn": "পাঁচপীর মাজার",
-          "name": "achpirmazar",
-          "stationCode": "PACHP",
+          "name": "Pachpirmazar",
+          "stationCode": "PACH",
           "arrival": "11:10",
           "departure": "11:13"
         },
         {
           "sequence": 26,
           "nameBn": "তালোড়া",
-          "name": "alora",
-          "stationCode": "TALOT",
+          "name": "Talora",
+          "stationCode": "TALO",
           "arrival": "11:20",
           "departure": "11:23"
         },
         {
           "sequence": 27,
           "nameBn": "আলতাফ নগর",
-          "name": "ltaf Nagar",
-          "stationCode": "ALTA",
+          "name": "Altaf Nagar",
+          "stationCode": "ALT",
           "arrival": "11:38",
           "departure": "11:41"
         },
         {
           "sequence": 28,
           "nameBn": "নসরতপুর",
-          "name": "oshrotpur",
-          "stationCode": "NOSN",
+          "name": "Noshrotpur",
+          "stationCode": "NOS",
           "arrival": "11:48",
           "departure": "11:51"
         },
         {
           "sequence": 29,
           "nameBn": "আদমদীঘি",
-          "name": "damdighi",
-          "stationCode": "ADAA",
+          "name": "Adamdighi",
+          "stationCode": "ADA",
           "arrival": "11:56",
           "departure": "11:59"
         },
@@ -4581,144 +4581,144 @@
         {
           "sequence": 2,
           "nameBn": "বাদিয়াখালী",
-          "name": "adiakhali",
-          "stationCode": "BADIB",
+          "name": "Badiakhali",
+          "stationCode": "BADI",
           "arrival": "06:18",
           "departure": "06:21"
         },
         {
           "sequence": 3,
           "nameBn": "ত্রিমোহনী",
-          "name": "rimohini",
-          "stationCode": "TRIT",
+          "name": "Trimohini",
+          "stationCode": "TRI",
           "arrival": "06:28",
           "departure": "06:31"
         },
         {
           "sequence": 4,
           "nameBn": "গাইবান্ধা",
-          "name": "aibandha",
-          "stationCode": "GIBG",
+          "name": "Gaibandha",
+          "stationCode": "GIB",
           "arrival": "06:38",
           "departure": "06:41"
         },
         {
           "sequence": 5,
           "nameBn": "কুপতলা",
-          "name": "uptola",
-          "stationCode": "KUPK",
+          "name": "Kuptola",
+          "stationCode": "KUP",
           "arrival": "06:53",
           "departure": "06:56"
         },
         {
           "sequence": 6,
           "nameBn": "কামারপাড়া",
-          "name": "amarpara",
-          "stationCode": "KAMK",
+          "name": "Kamarpara",
+          "stationCode": "KAM",
           "arrival": "07:03",
           "departure": "07:06"
         },
         {
           "sequence": 7,
           "nameBn": "নলডাঙ্গা",
-          "name": "oldanga",
-          "stationCode": "NOLN",
+          "name": "Noldanga",
+          "stationCode": "NOL",
           "arrival": "07:14",
           "departure": "07:17"
         },
         {
           "sequence": 8,
           "nameBn": "বামনডাঙ্গা",
-          "name": "amondanga",
-          "stationCode": "BAMOB",
+          "name": "Bamondanga",
+          "stationCode": "BAMO",
           "arrival": "07:24",
           "departure": "07:27"
         },
         {
           "sequence": 9,
           "nameBn": "হাসানগঞ্জ",
-          "name": "asanganj",
-          "stationCode": "HASAH",
+          "name": "Hasanganj",
+          "stationCode": "HASA",
           "arrival": "07:51",
           "departure": "07:54"
         },
         {
           "sequence": 10,
           "nameBn": "চৌধুরানী",
-          "name": "howdhurani",
-          "stationCode": "CHOWC",
+          "name": "Chowdhurani",
+          "stationCode": "CHOW",
           "arrival": "08:00",
           "departure": "08:03"
         },
         {
           "sequence": 11,
           "nameBn": "পীরগাছা",
-          "name": "irgacha",
-          "stationCode": "PIRP",
+          "name": "Pirgacha",
+          "stationCode": "PIR",
           "arrival": "08:12",
           "departure": "08:15"
         },
         {
           "sequence": 12,
           "nameBn": "অন্নদা নগর",
-          "name": "nnoda Nagar",
-          "stationCode": "ONNO",
+          "name": "Onnoda Nagar",
+          "stationCode": "ONN",
           "arrival": "08:25",
           "departure": "08:28"
         },
         {
           "sequence": 13,
           "nameBn": "কাউনিয়া জংশন",
-          "name": "aunia Junction",
-          "stationCode": "KUNK",
+          "name": "Kaunia Junction",
+          "stationCode": "KUN",
           "arrival": "08:37",
           "departure": "08:40"
         },
         {
           "sequence": 14,
           "nameBn": "মীরবাগ",
-          "name": "irbagh",
-          "stationCode": "MIRM",
+          "name": "Mirbagh",
+          "stationCode": "MIR",
           "arrival": "09:07",
           "departure": "09:10"
         },
         {
           "sequence": 15,
           "nameBn": "রংপুর",
-          "name": "angpur",
-          "stationCode": "RNPR",
+          "name": "Rangpur",
+          "stationCode": "RNP",
           "arrival": "09:22",
           "departure": "09:25"
         },
         {
           "sequence": 16,
           "nameBn": "শ্যামপুর",
-          "name": "hyampur",
-          "stationCode": "SHYAS",
+          "name": "Shyampur",
+          "stationCode": "SHYA",
           "arrival": "09:40",
           "departure": "09:43"
         },
         {
           "sequence": 17,
           "nameBn": "আউলিয়াগঞ্জ",
-          "name": "uliaganj",
-          "stationCode": "AULIA",
+          "name": "Auliaganj",
+          "stationCode": "AULI",
           "arrival": "09:49",
           "departure": "09:52"
         },
         {
           "sequence": 18,
           "nameBn": "বদরগঞ্জ",
-          "name": "adarganj",
-          "stationCode": "BDRB",
+          "name": "Badarganj",
+          "stationCode": "BDR",
           "arrival": "09:58",
           "departure": "10:01"
         },
         {
           "sequence": 19,
           "nameBn": "খোলাহাটি",
-          "name": "holahati",
-          "stationCode": "KHOLK",
+          "name": "Kholahati",
+          "stationCode": "KHOL",
           "arrival": "10:19",
           "departure": "10:22"
         },
@@ -4754,48 +4754,48 @@
         {
           "sequence": 2,
           "nameBn": "দৌলতপুর",
-          "name": "aulatpur",
-          "stationCode": "DLPD",
+          "name": "Daulatpur",
+          "stationCode": "DLP",
           "arrival": "06:24",
           "departure": "06:27"
         },
         {
           "sequence": 3,
           "nameBn": "নওয়াপাড়া",
-          "name": "oapara",
-          "stationCode": "NBRN",
+          "name": "Noapara",
+          "stationCode": "NBR",
           "arrival": "06:49",
           "departure": "06:52"
         },
         {
           "sequence": 4,
           "nameBn": "সিঙ্গিয়া",
-          "name": "ingia",
-          "stationCode": "SINS",
+          "name": "Singia",
+          "stationCode": "SIN",
           "arrival": "07:05",
           "departure": "07:08"
         },
         {
           "sequence": 5,
           "nameBn": "যশোর জংশন",
-          "name": "ashore Junction",
-          "stationCode": "JSHJ",
+          "name": "Jashore Junction",
+          "stationCode": "JSH",
           "arrival": "07:23",
           "departure": "07:26"
         },
         {
           "sequence": 6,
           "nameBn": "ঝিকরগাছা",
-          "name": "hikargacha",
-          "stationCode": "JHDJ",
+          "name": "Jhikargacha",
+          "stationCode": "JHD",
           "arrival": "07:45",
           "departure": "07:48"
         },
         {
           "sequence": 7,
           "nameBn": "নাভারণ",
-          "name": "avaron",
-          "stationCode": "NAVN",
+          "name": "Navaron",
+          "stationCode": "NAV",
           "arrival": "08:05",
           "departure": "08:08"
         },
@@ -4831,88 +4831,88 @@
         {
           "sequence": 2,
           "nameBn": "মাইজগাঁও",
-          "name": "aijgaon",
-          "stationCode": "MRCM",
+          "name": "Maijgaon",
+          "stationCode": "MRC",
           "arrival": "06:55",
           "departure": "06:57"
         },
         {
           "sequence": 3,
           "nameBn": "কুলাউড়া জংশন",
-          "name": "ulaura Junction",
-          "stationCode": "KLRK",
+          "name": "Kulaura Junction",
+          "stationCode": "KLR",
           "arrival": "07:23",
           "departure": "07:26"
         },
         {
           "sequence": 4,
           "nameBn": "শমশেরনগর",
-          "name": "hamshernagar",
-          "stationCode": "SHAMS",
+          "name": "Shamshernagar",
+          "stationCode": "SHAM",
           "arrival": "07:50",
           "departure": "07:52"
         },
         {
           "sequence": 5,
           "nameBn": "শ্রীমঙ্গল",
-          "name": "rimangal",
-          "stationCode": "SRGS",
+          "name": "Srimangal",
+          "stationCode": "SRG",
           "arrival": "08:17",
           "departure": "08:20"
         },
         {
           "sequence": 6,
           "nameBn": "শায়েস্তাগঞ্জ",
-          "name": "haistaganj",
-          "stationCode": "SGAS",
+          "name": "Shaistaganj",
+          "stationCode": "SGA",
           "arrival": "08:57",
           "departure": "09:20"
         },
         {
           "sequence": 7,
           "nameBn": "হারাশপুর",
-          "name": "arashpur",
-          "stationCode": "HARAH",
+          "name": "Harashpur",
+          "stationCode": "HARA",
           "arrival": "09:52",
           "departure": "09:54"
         },
         {
           "sequence": 8,
           "nameBn": "আজমপুর",
-          "name": "zampur",
-          "stationCode": "AZAA",
+          "name": "Azampur",
+          "stationCode": "AZA",
           "arrival": "10:20",
           "departure": "10:22"
         },
         {
           "sequence": 9,
           "nameBn": "ব্রাহ্মণবাড়িয়া",
-          "name": "rahmanbaria",
-          "stationCode": "BBRB",
+          "name": "Brahmanbaria",
+          "stationCode": "BBR",
           "arrival": "10:48",
           "departure": "10:51"
         },
         {
           "sequence": 10,
           "nameBn": "ভৈরব বাজার জংশন",
-          "name": "hairab Bazar Junction",
-          "stationCode": "BHBB",
+          "name": "Bhairab Bazar Junction",
+          "stationCode": "BHB",
           "arrival": "11:10",
           "departure": "11:13"
         },
         {
           "sequence": 11,
           "nameBn": "নরসিংদী",
-          "name": "arsingdi",
-          "stationCode": "NRDN",
+          "name": "Narsingdi",
+          "stationCode": "NRD",
           "arrival": "11:43",
           "departure": "11:45"
         },
         {
           "sequence": 12,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "12:24",
           "departure": "12:27"
         },
@@ -4947,17 +4947,17 @@
         },
         {
           "sequence": 2,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "06:38",
           "departure": "06:43"
         },
         {
           "sequence": 3,
           "nameBn": "চট্টগ্রাম",
-          "name": "hattogram",
-          "stationCode": "CTGC",
+          "name": "Chattogram",
+          "stationCode": "CTG",
           "arrival": "11:20",
           "departure": "11:40"
         },
@@ -4992,73 +4992,73 @@
         },
         {
           "sequence": 2,
-          "nameBn": "ঢাকা বিমানবন্দর",
-          "name": "\\_AIRDhaka Airport (Biman Bandar)",
-          "stationCode": "DA",
+          "nameBn": "ঢাকা বিমানবন্দরDA\\_",
+          "name": "Dhaka Airport (Biman Bandar)",
+          "stationCode": "AIR",
           "arrival": "06:43",
           "departure": "06:48"
         },
         {
           "sequence": 3,
           "nameBn": "ভৈরব বাজার জংশন",
-          "name": "hairab Bazar Junction",
-          "stationCode": "BHBB",
+          "name": "Bhairab Bazar Junction",
+          "stationCode": "BHB",
           "arrival": "07:50",
           "departure": "07:55"
         },
         {
           "sequence": 4,
           "nameBn": "ব্রাহ্মণবাড়িয়া",
-          "name": "rahmanbaria",
-          "stationCode": "BBRB",
+          "name": "Brahmanbaria",
+          "stationCode": "BBR",
           "arrival": "08:18",
           "departure": "08:21"
         },
         {
           "sequence": 5,
           "nameBn": "আখাউড়া জংশন",
-          "name": "khaura Junction",
-          "stationCode": "AKHA",
+          "name": "Akhaura Junction",
+          "stationCode": "AKH",
           "arrival": "08:42",
           "departure": "08:45"
         },
         {
           "sequence": 6,
           "nameBn": "শায়েস্তাগঞ্জ জংশন",
-          "name": "hayestaganj Junction",
-          "stationCode": "SHAS",
+          "name": "Shayestaganj Junction",
+          "stationCode": "SHA",
           "arrival": "09:50",
           "departure": "09:53"
         },
         {
           "sequence": 7,
           "nameBn": "শ্রীমঙ্গল",
-          "name": "reemangal",
-          "stationCode": "SRMS",
+          "name": "Sreemangal",
+          "stationCode": "SRM",
           "arrival": "10:45",
           "departure": "10:50"
         },
         {
           "sequence": 8,
           "nameBn": "ভানুগাছ",
-          "name": "hanugach",
-          "stationCode": "BNGB",
+          "name": "Bhanugach",
+          "stationCode": "BNG",
           "arrival": "11:08",
           "departure": "11:10"
         },
         {
           "sequence": 9,
           "nameBn": "কুলাউড়া জংশন",
-          "name": "ulaura Junction",
-          "stationCode": "KLRK",
+          "name": "Kulaura Junction",
+          "stationCode": "KLR",
           "arrival": "11:40",
           "departure": "11:45"
         },
         {
           "sequence": 10,
           "nameBn": "মাইজগাঁও",
-          "name": "aijgaon",
-          "stationCode": "MRCM",
+          "name": "Maijgaon",
+          "stationCode": "MRC",
           "arrival": "12:15",
           "departure": "12:17"
         },
@@ -5094,128 +5094,128 @@
         {
           "sequence": 2,
           "nameBn": "আব্দুলপুর জংশন",
-          "name": "bdulpur Junction",
-          "stationCode": "ABRA",
+          "name": "Abdulpur Junction",
+          "stationCode": "ABR",
           "arrival": "07:00",
           "departure": "07:20"
         },
         {
           "sequence": 3,
           "nameBn": "নাটোর",
-          "name": "atore",
-          "stationCode": "NATN",
+          "name": "Natore",
+          "stationCode": "NAT",
           "arrival": "07:47",
           "departure": "07:51"
         },
         {
           "sequence": 4,
           "nameBn": "মাধনগর",
-          "name": "adhnagar",
-          "stationCode": "MADM",
+          "name": "Madhnagar",
+          "stationCode": "MAD",
           "arrival": "08:05",
           "departure": "08:07"
         },
         {
           "sequence": 5,
           "nameBn": "আহসানগঞ্জ",
-          "name": "hsanganj",
-          "stationCode": "AHMA",
+          "name": "Ahsanganj",
+          "stationCode": "AHM",
           "arrival": "08:16",
           "departure": "08:19"
         },
         {
           "sequence": 6,
           "nameBn": "সান্তাহার জংশন",
-          "name": "antahar Junction",
-          "stationCode": "SNTS",
+          "name": "Santahar Junction",
+          "stationCode": "SNT",
           "arrival": "08:45",
           "departure": "08:50"
         },
         {
           "sequence": 7,
           "nameBn": "আক্কেলপুর",
-          "name": "kkelpur",
-          "stationCode": "AKLA",
+          "name": "Akkelpur",
+          "stationCode": "AKL",
           "arrival": "09:10",
           "departure": "09:12"
         },
         {
           "sequence": 8,
           "nameBn": "জামালগঞ্জ",
-          "name": "amalganj",
-          "stationCode": "JAMJ",
+          "name": "Jamalganj",
+          "stationCode": "JAM",
           "arrival": "09:20",
           "departure": "09:22"
         },
         {
           "sequence": 9,
           "nameBn": "জয়পুরহাট",
-          "name": "oypurhat",
-          "stationCode": "JPTJ",
+          "name": "Joypurhat",
+          "stationCode": "JPT",
           "arrival": "09:30",
           "departure": "09:33"
         },
         {
           "sequence": 10,
-          "nameBn": "পাঁচবিবি",
-          "name": "\\_APanchbibi",
-          "stationCode": "PCH",
+          "nameBn": "পাঁচবিবিPCH\\_APanchbibi",
+          "name": null,
+          "stationCode": null,
           "arrival": "09:44",
           "departure": "09:46"
         },
         {
           "sequence": 11,
           "nameBn": "হিলি",
-          "name": "ili",
-          "stationCode": "HILH",
+          "name": "Hili",
+          "stationCode": "HIL",
           "arrival": "09:56",
           "departure": "09:58"
         },
         {
           "sequence": 12,
           "nameBn": "বিরামপুর",
-          "name": "irampur",
-          "stationCode": "BRPB",
+          "name": "Birampur",
+          "stationCode": "BRP",
           "arrival": "10:10",
           "departure": "10:13"
         },
         {
           "sequence": 13,
           "nameBn": "ফুলবাড়ী",
-          "name": "ulbari",
-          "stationCode": "FLBF",
+          "name": "Fulbari",
+          "stationCode": "FLB",
           "arrival": "10:31",
           "departure": "10:34"
         },
         {
           "sequence": 14,
           "nameBn": "পার্বতীপুর জংশন",
-          "name": "arbatipur Junction",
-          "stationCode": "PRBP",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
           "arrival": "11:10",
           "departure": "11:30"
         },
         {
           "sequence": 15,
           "nameBn": "সৈয়দপুর",
-          "name": "aidpur",
-          "stationCode": "SAIS",
+          "name": "Saidpur",
+          "stationCode": "SAI",
           "arrival": "11:47",
           "departure": "11:52"
         },
         {
           "sequence": 16,
           "nameBn": "নীলফামারী",
-          "name": "ilphamari",
-          "stationCode": "NLPN",
+          "name": "Nilphamari",
+          "stationCode": "NLP",
           "arrival": "12:11",
           "departure": "12:14"
         },
         {
           "sequence": 17,
           "nameBn": "ডোমার",
-          "name": "omar",
-          "stationCode": "DOMD",
+          "name": "Domar",
+          "stationCode": "DOM",
           "arrival": "12:30",
           "departure": "12:33"
         },
