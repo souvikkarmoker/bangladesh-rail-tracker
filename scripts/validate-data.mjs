@@ -30,7 +30,13 @@ assert.ok(gojatraRows.every(route => Array.isArray(route.stops) && route.stops.l
 assert.equal(new Set(gojatraPairKeys).size, gojatraPairKeys.length, "Duplicate Gojatra directed train/station pairs found; review source data");
 assert.equal(gojatraRows.filter(route => !route.trainNumber?.value).length, 5, "Expected five Gojatra pair rows without a published train number");
 assert.ok(gojatraRows.every(route => route.stops.every(stop => stop.stationId)), "Every Gojatra pair must retain both station IDs");
-assert.ok(active.routes.every(route => ["bangladesh-railway-train-details", "official-ministry-press-release"].includes(route.sourceType)), "Only approved official sources may enter the active route snapshot");
+assert.ok(active.routes.every(route => ["bangladesh-railway-train-details", "official-ministry-press-release", "third-party-schedule-crosscheck"].includes(route.sourceType)), "Active route snapshot contains an unrecognised source type");
+const thirdPartyRoutes = active.routes.filter(route => route.sourceType === "third-party-schedule-crosscheck");
+assert.equal(thirdPartyRoutes.length, 2, "Expected Drutojan 757/758 third-party timetable snapshots");
+assert.deepEqual(thirdPartyRoutes.map(route => route.trainNumber).sort(), ["757", "758"], "Expected only Drutojan 757 and 758 in third-party snapshots");
+assert.ok(thirdPartyRoutes.every(route => route.verified === false && route.scheduleVerified === false), "Third-party schedules must never be marked officially verified");
+assert.ok(thirdPartyRoutes.every(route => route.checkedOn === "2026-12-05" && route.stops.length === 24), "Drutojan snapshots must retain their check date and 24 listed stops");
+assert.ok(thirdPartyRoutes.every(route => route.sourceUrl && Array.isArray(route.crossCheckUrls) && route.crossCheckUrls.length >= 2), "Third-party routes must retain primary and cross-check source URLs");
 const ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");
 assert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");
 assert.deepEqual(ministryRoutes.map(route => route.trainNumber).sort(), ["807", "808"], "Expected Pabna Godhuli 807 and Pabna Provati 808");
@@ -41,8 +47,8 @@ assert.equal(stationFile.stations.length, 243, "Railo separate station file coun
 assert.equal(coaches.coachPlans.length, 2, "Railo coach-plan count changed");
 assert.equal(coaches.availabilitySnapshots.length, 8, "Archived coach snapshot count changed");
 
-assert.equal(active.routes.length, 30, "Active route snapshot count changed; review provenance");
-assert.equal(active.routes.filter(route => route.completeness === "full").length, 28, "Expected 28 full ordered routes");
+assert.equal(active.routes.length, 32, "Active route snapshot count changed; review provenance");
+assert.equal(active.routes.filter(route => route.completeness === "full").length, 30, "Expected 30 full ordered routes");
 assert.equal(active.routes.filter(route => route.completeness === "partial").length, 2, "Expected 2 partial route records");
 assert.equal(active.stations.length, 254, "Active station directory must contain 254 physical-station entries");
 assert.equal(active.stations.filter(station => station.name?.bn).length, 254, "Expected Bangla display labels for all 254 active stations");
@@ -57,7 +63,7 @@ assert.ok(active.excludedDirectoryEntries?.some(entry => entry.id === "gojatra-i
 const activeStationIds = new Set(active.stations.map(station => station.id));
 for (const route of active.routes) {
   assert.ok(route.sourceUrl, `Route ${route.trainNumber} is missing a source URL`);
-  assert.ok(route.serviceDate || route.validFrom, `Route ${route.trainNumber} is missing a service date or effective date`);
+  assert.ok(route.serviceDate || route.validFrom || route.checkedOn, `Route ${route.trainNumber} is missing a service date, effective date, or source check date`);
   assert.ok(Array.isArray(route.stops) && route.stops.length > 1, `Route ${route.trainNumber} has no ordered stops`);
   for (const stop of route.stops) assert.ok(activeStationIds.has(stop.stationId), `Missing station ID ${stop.stationId}`);
 }
