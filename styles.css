@@ -228,3 +228,37 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
 }
 
 .live3d-panel.is-fullscreen #brt3dExpand[hidden],.live3d-panel.is-fullscreen #brt3dExit[hidden]{display:none!important}
+
+/* Passenger review and PWA install UI */
+.header-actions{display:flex;align-items:center;gap:8px}
+.install-app-btn{border:0;border-radius:999px;padding:10px 14px;background:linear-gradient(135deg,#ffe29a,#e9b957);color:#182a36;font-weight:800;cursor:pointer}
+.install-app-btn[hidden]{display:none}
+.review-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.review-form-card,.review-list-card{padding:clamp(16px,3vw,24px);border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.review-form-card h3{margin:0 0 5px;font-size:19px}
+.review-form-card form{display:grid;gap:13px;margin-top:16px}
+.review-form-card input:not([type=radio]),.review-form-card textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.045);color:var(--text)}
+.review-form-card textarea{resize:vertical}
+.rating-field{margin:0;padding:0;border:0}
+.rating-field legend{font-size:13px;font-weight:750;margin-bottom:7px}
+.rating-options{display:flex;gap:9px}
+.rating-options label{position:relative;display:grid;justify-items:center;gap:1px;min-width:44px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.rating-options input{position:absolute;opacity:0;inset:0}
+.rating-options span{font-size:23px;color:#b9c4ca}
+.rating-options small{font-size:10px;color:var(--muted)}
+.rating-options label:has(input:checked){background:rgba(245,198,107,.13);border-color:var(--gold)}
+.rating-options label:has(input:checked) span,.review-rating,.review-summary #reviewStars{color:var(--gold)}
+.review-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.review-summary>div{display:grid;gap:2px}
+.review-summary strong{font-size:31px;line-height:1.1}
+.review-summary #reviewStars{font-size:17px;letter-spacing:2px}
+.review-summary small{color:var(--muted);font-size:11px}
+.review-list{display:grid;gap:10px;padding-top:13px}
+.review-item{padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.review-item-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.review-item-top small,.review-meta{color:var(--muted);font-size:10px}
+.review-rating{letter-spacing:2px;font-size:15px}
+.review-item p{margin:9px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.review-meta{display:block;margin-top:5px}
+#reviewSubmit:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){.review-layout{grid-template-columns:1fr}.header-actions{gap:5px}.install-app-btn{padding:8px 10px;font-size:11px}.topbar{padding-left:16px;padding-right:16px}}
