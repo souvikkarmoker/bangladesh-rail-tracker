@@ -19,6 +19,7 @@ let generatedAt=null;
 let osmStationFeatures=[];
 let osmStationDirectory=[];
 let railbdDetailRecords=[];
+let stationDirectoryLimit=120;
 const osmStationsReady=Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).then(async()=>{
  const response=await fetch("/data/osm-railway-stations-2026-11.geojson",{headers:{Accept:"application/geo+json,application/json"}});
  if(!response.ok)throw new Error("OSM station dataset HTTP "+response.status);
@@ -152,17 +153,25 @@ function renderStationDirectory(){
  const query=clean(stationDirectorySearch?.value).toLocaleLowerCase("bn");
  const matches=all.filter(item=>[item.nameBn,item.name,item.id,...(item.searchNames||[])].some(value=>clean(value).toLocaleLowerCase("bn").includes(query)));
  stationDirectoryList.replaceChildren();
+ stationDirectoryList.parentElement?.querySelector(".station-directory-more")?.remove();
  const banglaCount=all.filter(item=>item.nameBn&&item.nameBn!==item.name).length;
- stationDirectorySummary.textContent="মোট "+all.length+"টি স্টেশন/হল্ট · "+banglaCount+"টির বাংলা নাম আছে · "+(all.length-banglaCount)+"টির ক্ষেত্রে ইংরেজি নাম দেখানো হচ্ছে · OSM ম্যাপ-প্রার্থী: "+osmStationFeatures.length+"টি · দেখাচ্ছে "+Math.min(matches.length,120)+"টি";
+ const visibleCount=Math.min(matches.length,stationDirectoryLimit);
+ stationDirectorySummary.textContent="মোট "+all.length+"টি স্টেশন/হল্ট · "+banglaCount+"টির বাংলা নাম আছে · "+(all.length-banglaCount)+"টির ক্ষেত্রে ইংরেজি নাম দেখানো হচ্ছে · OSM ম্যাপ-প্রার্থী: "+osmStationFeatures.length+"টি · দেখাচ্ছে "+visibleCount+"টি";
  if(!all.length){stationDirectoryList.append(showEmpty("স্টেশন ডেটা পাওয়া যায়নি।"));return}
  if(!matches.length){stationDirectoryList.append(showEmpty("এই নামে কোনো স্টেশন পাওয়া যায়নি।"));return}
- matches.slice(0,120).forEach(item=>{
+ matches.slice(0,stationDirectoryLimit).forEach(item=>{
   const card=document.createElement("article");card.className="station-directory-item";
   const title=document.createElement("strong");title.textContent=item.nameBn;
   const english=document.createElement("small");english.textContent=item.name;
   const source=document.createElement("small");source.textContent=item.source==="OpenStreetMap"?"OSM মানচিত্র-চিহ্নিত · অফিসিয়াল স্টেশন রেজিস্টার নয় · "+item.lastVerified:(item.verified?"উৎস-চিহ্নিত":"যাচাই বাকি")+" · "+(item.lastVerified||"তারিখ উল্লেখ নেই");
   card.append(title,english,source);card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",item.nameBn+" স্টেশনটি ম্যাপে দেখুন");card.addEventListener("click",()=>{document.dispatchEvent(new CustomEvent("brt:select-station",{detail:{name:item.nameBn,english:item.name,id:item.id,searchNames:item.searchNames||[]}}));document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});});card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();card.click()}});stationDirectoryList.append(card);
  });
+ if(visibleCount<matches.length){
+  const more=document.createElement("button");more.type="button";more.className="station-directory-more";more.textContent="আরও "+Math.min(120,matches.length-visibleCount)+"টি স্টেশন দেখুন";
+  more.setAttribute("aria-label","আরও স্টেশন দেখুন");
+  more.addEventListener("click",()=>{stationDirectoryLimit+=120;renderStationDirectory();stationDirectoryList.lastElementChild?.scrollIntoView({behavior:"smooth",block:"nearest"})});
+  stationDirectoryList.after(more);
+ }
 }
 // Re-render the directory when the asynchronous Railo station snapshot becomes ready.
 Promise.all([Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null),osmStationsReady]).then(()=>renderStationDirectory());
@@ -270,7 +279,7 @@ form.addEventListener("submit",event=>{
 });
 document.querySelector("#swapBtn").addEventListener("click",()=>{const v=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=v});
 boardSelect.addEventListener("change",()=>renderBoard(boardSelect.value));
-stationDirectorySearch?.addEventListener("input",renderStationDirectory);
+stationDirectorySearch?.addEventListener("input",()=>{stationDirectoryLimit=120;renderStationDirectory()});
 document.querySelector("#lookupBtn").addEventListener("click",renderLookup);
 trainQuery.addEventListener("input",renderLookup);
 trainQuery.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();renderLookup()}});
