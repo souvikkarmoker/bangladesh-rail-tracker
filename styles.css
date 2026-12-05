@@ -270,3 +270,11 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
 .station-pair-item h3{font-size:15px;margin:0;overflow-wrap:anywhere}
 .station-pair-item p{margin:0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
 .station-pair-item small{color:var(--muted);font-size:10px;line-height:1.5}
+
+
+/* 3D train marker and extruded-map polish */
+.brt-train-marker{width:64px;height:56px;display:grid;place-items:center;background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.48));transform:translateY(-5px)}
+.brt-train-marker svg{width:64px;height:56px;overflow:visible}
+.brt-train-marker:after{content:"";position:absolute;left:24px;bottom:-2px;width:16px;height:5px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(3px)}
+.live3d-panel.is-fullscreen .brt-train-marker{width:72px;height:64px}
+.live3d-panel.is-fullscreen .brt-train-marker svg{width:72px;height:64px}
