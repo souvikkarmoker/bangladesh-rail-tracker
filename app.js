@@ -363,3 +363,39 @@ installAppBtn?.addEventListener("click",async()=>{
  pendingInstallPrompt=null;installAppBtn.hidden=true;
 });
 window.addEventListener("appinstalled",()=>{if(installAppBtn)installAppBtn.hidden=true});
+
+/* Referral link preview. Rewards are not credited until authenticated server-side referral and ledger APIs are deployed. */
+(()=> {
+ const codeNode=document.querySelector("#referralCode");
+ const status=document.querySelector("#referralStatus");
+ const share=document.querySelector("#shareReferralBtn");
+ const copy=document.querySelector("#copyReferralBtn");
+ if(!codeNode||!share||!copy)return;
+ const key="brt-referral-preview-v1";
+ let code="";
+ try{code=localStorage.getItem(key)||""}catch{}
+ if(!/^[A-Z0-9]{8}$/.test(code)){
+   const bytes=new Uint8Array(8);
+   if(window.crypto?.getRandomValues)crypto.getRandomValues(bytes);
+   else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+   code=Array.from(bytes,b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
+   try{localStorage.setItem(key,code)}catch{}
+ }
+ const inviteUrl=new URL(location.href);
+ inviteUrl.hash="";
+ inviteUrl.searchParams.set("ref",code);
+ const inviteText="বাংলাদেশের ট্রেনের সময়সূচি, স্টেশন ও 3D ট্র্যাকিং দেখতে BD Train Tracker ব্যবহার করুন: "+inviteUrl.toString();
+ codeNode.textContent=code;
+ const feedback=message=>{if(status)status.textContent=message};
+ share.addEventListener("click",async()=>{
+   try{
+     if(navigator.share)await navigator.share({title:"BD Train Tracker",text:"আমার আমন্ত্রণে BD Train Tracker দেখুন",url:inviteUrl.toString()});
+     else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(inviteText);feedback("আমন্ত্রণ লিংক কপি হয়েছে। Referral credit এখনো চালু হয়নি।")}
+     else feedback("এই ব্রাউজারে Share সুবিধা নেই। লিংকটি কপি করুন।");
+   }catch(error){if(error?.name!=="AbortError")feedback("শেয়ার করা যায়নি। আবার চেষ্টা করুন।")}
+ });
+ copy.addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(inviteUrl.toString());feedback("আমন্ত্রণ লিংক কপি হয়েছে। Referral tracking চালুর পরই সফল আমন্ত্রণ গণনা হবে।")}
+   catch{feedback("কপি করা যায়নি। ব্রাউজারের Share অপশন ব্যবহার করুন।")}
+ });
+})();
