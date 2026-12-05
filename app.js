@@ -198,7 +198,15 @@ function fillGpsTrains(){
  if(!gpsTrainSelect)return;
  const previous=gpsTrainSelect.value;
  gpsTrainSelect.replaceChildren(new Option("ট্রেন নির্বাচন করুন",""));
- trains.forEach(t=>{
+ const catalog=[...trains];
+ const known=new Set(catalog.map(gpsKey).filter(Boolean));
+ ["757","758"].forEach(number=>{
+  (window.BRT_RAILO?.lookup(number)||[]).forEach(route=>{
+   const key=gpsKey(route);
+   if(key&&!known.has(key)){catalog.push(route);known.add(key)}
+  });
+ });
+ catalog.forEach(t=>{
   const key=gpsKey(t); if(!key)return;
   const option=new Option(trainName(t)+" · "+stationName(t.origin)+" → "+stationName(t.destination),key);
   option.dataset.label=trainName(t);gpsTrainSelect.append(option);
