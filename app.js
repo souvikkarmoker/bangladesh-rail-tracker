@@ -99,6 +99,8 @@ function renderStationDirectory(){
   card.append(title,english,source);card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",item.nameBn+" স্টেশনটি ম্যাপে দেখুন");card.addEventListener("click",()=>{document.dispatchEvent(new CustomEvent("brt:select-station",{detail:{name:item.nameBn,english:item.name,id:item.id,searchNames:item.searchNames||[]}}));document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});});card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();card.click()}});stationDirectoryList.append(card);
  });
 }
+// Re-render the directory when the asynchronous Railo station snapshot becomes ready.
+window.BRT_RAILO?.ready?.then(()=>renderStationDirectory()).catch(()=>renderStationDirectory());
 function showEmpty(text){const p=document.createElement("p");p.className="empty-state";p.textContent=text;return p}
 function renderResults(items,summary){
  list.replaceChildren();document.querySelector("#resultSummary").textContent=summary;
