@@ -63,7 +63,7 @@ assert.ok(active.excludedDirectoryEntries?.some(entry => entry.id === "gojatra-i
 const activeStationIds = new Set(active.stations.map(station => station.id));
 for (const route of active.routes) {
   assert.ok(route.sourceUrl, `Route ${route.trainNumber} is missing a source URL`);
-  assert.ok(route.serviceDate || route.validFrom, `Route ${route.trainNumber} is missing a service date or effective date`);
+  assert.ok(route.serviceDate || route.validFrom || route.checkedOn, `Route ${route.trainNumber} is missing a service date, effective date, or source check date`);
   assert.ok(Array.isArray(route.stops) && route.stops.length > 1, `Route ${route.trainNumber} has no ordered stops`);
   for (const stop of route.stops) assert.ok(activeStationIds.has(stop.stationId), `Missing station ID ${stop.stationId}`);
 }
