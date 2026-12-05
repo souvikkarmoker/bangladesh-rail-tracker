@@ -70,7 +70,13 @@ function fillStationSelect(select,items){
  if(items.some(s=>s.name===previous))select.value=previous;
 }
 function selectedDay(date){return new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})}
-function runsOn(t,date){return !(Array.isArray(t.daysOff)&&t.daysOff.includes(selectedDay(date)))}
+function runsOn(t,date){
+ const day=selectedDay(date);
+ if(Array.isArray(t.daysOff))return !t.daysOff.includes(day);
+ if(t.weeklyOffDay==="No")return true;
+ if(t.weeklyOffDay)return t.weeklyOffDay!==day;
+ return false;
+}
 function directMatch(t,from,to){
  const a=stationName(t.origin),b=stationName(t.destination);
  if(a===from&&b===to)return true;
@@ -89,7 +95,7 @@ function makeCard(t){
  if(clean(t.trainType))parts.push("ধরন: "+t.trainType);
  if(Array.isArray(t.classes)&&t.classes.length)parts.push("ক্লাস: "+t.classes.join(", "));
  meta.textContent=parts.join(" · ")||"প্রকাশিত তালিকায় অতিরিক্ত তথ্য নেই";
- const off=document.createElement("small");off.textContent=t.weeklyOffDay==="No"?"সাপ্তাহিক বন্ধ: নেই":(Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই");
+ const off=document.createElement("small");off.textContent=t.weeklyOffDay==="No"?"সাপ্তাহিক বন্ধ: নেই":(Array.isArray(t.daysOff)&&t.daysOff.length?"সাপ্তাহিক বন্ধ: "+t.daysOff.join(", "):t.weeklyOffDay?"সাপ্তাহিক বন্ধ: "+t.weeklyOffDay:"সাপ্তাহিক বন্ধের দিন উল্লেখ নেই");
  card.append(h,route,meta,off);
  if(t.routeCompleteness==="partial"){
   const partial=document.createElement("small");partial.className="route-source-note";partial.textContent="আংশিক রুট তথ্য — সব মধ্যবর্তী স্টপেজ এই স্ন্যাপশটে নেই; রুট সার্চে ব্যবহার করা হয় না।";card.append(partial);
@@ -216,7 +222,7 @@ async function loadSchedules(){
   refreshGpsLatest();
  }catch(error){
   await railbdDetailsReady;
-  trains=railbdDetailRecords.map(detail=>({trainNameBn:detail.trainNameBn,trainName:detail.trainNameBn,trainNumber:detail.trainNumber||"",trainType:"",daysOff:[],classes:[],origin:{name:detail.routeStops[0]?.name||detail.routeStops[0]?.nameBn||"",nameBn:detail.routeStops[0]?.nameBn||detail.routeStops[0]?.name||""},destination:{name:detail.routeStops.at(-1)?.name||detail.routeStops.at(-1)?.nameBn||"",nameBn:detail.routeStops.at(-1)?.nameBn||detail.routeStops.at(-1)?.name||""},routeStops:detail.routeStops,routeCompleteness:detail.completeness,routeSourceLabel:detail.sourceLabel,routeSourceUrl:detail.sourceUrl,routeSnapshotDate:detail.checkedOn,routeSourceType:detail.sourceType}));
+  trains=railbdDetailRecords.map(detail=>({trainNameBn:detail.trainNameBn,trainName:detail.trainNameBn,trainNumber:detail.trainNumber||"",trainType:"",daysOff:detail.daysOff,weeklyOffDay:detail.weeklyOffDay,classes:[],origin:{name:detail.routeStops[0]?.name||detail.routeStops[0]?.nameBn||"",nameBn:detail.routeStops[0]?.nameBn||detail.routeStops[0]?.name||""},destination:{name:detail.routeStops.at(-1)?.name||detail.routeStops.at(-1)?.nameBn||"",nameBn:detail.routeStops.at(-1)?.nameBn||detail.routeStops.at(-1)?.name||""},routeStops:detail.routeStops,routeCompleteness:detail.completeness,routeSourceLabel:detail.sourceLabel,routeSourceUrl:detail.sourceUrl,routeSnapshotDate:detail.checkedOn,routeSourceType:detail.sourceType}));
   const fallbackStations=uniqueStations(trains);
   fillStationSelect(fromSelect,fallbackStations);fillStationSelect(toSelect,fallbackStations);fillStationSelect(boardSelect,fallbackStations);
   renderStationDirectory();
