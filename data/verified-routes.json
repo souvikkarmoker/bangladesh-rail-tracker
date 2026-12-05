@@ -2861,7 +2861,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "trainType": "আন্তঃনগর"
     },
     {
       "trainName": {
@@ -3029,7 +3030,8 @@
           "departure": null,
           "haltVerified": true
         }
-      ]
+      ],
+      "trainType": "আন্তঃনগর"
     }
   ],
   "stations": [
