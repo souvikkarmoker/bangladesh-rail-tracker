@@ -1,4 +1,5 @@
 const API_URL="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev/api/schedules";
+(()=>{const key="brt-theme";const button=document.querySelector("#themeBtn");let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch{};const apply=()=>{document.documentElement.dataset.theme=theme;if(button){button.textContent=theme==="dark"?"☀️ Light":"🌙 Dark";button.setAttribute("aria-pressed",String(theme==="light"))}};apply();button?.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch{};apply()})})();
 const API_SOURCE="https://app.rail.bd/open-data";
 const fromSelect=document.querySelector("#fromStation");
 const toSelect=document.querySelector("#toStation");
@@ -237,12 +238,12 @@ async function sendGpsReport(){
   refreshGpsLatest();
  }catch(e){gpsStatus.textContent=e.message||"লোকেশন রিপোর্ট পাঠানো যায়নি।"}
 }
-function stopGpsSharing(){
+function stopGpsSharing(statusText="লোকেশন শেয়ার বন্ধ করা হয়েছে।"){
  if(gpsWatchId!==null)navigator.geolocation.clearWatch(gpsWatchId);
  if(gpsShareInterval!==null)clearInterval(gpsShareInterval);
  gpsWatchId=null;gpsShareInterval=null;lastGpsPosition=null;gpsSelectedTrain=null;
  gpsStart.disabled=false;gpsStop.disabled=true;
- gpsStatus.textContent="লোকেশন শেয়ার বন্ধ করা হয়েছে।";
+ gpsStatus.textContent=statusText;
 }
 gpsStart?.addEventListener("click",()=>{
  const train=selectedGpsTrain();
@@ -254,7 +255,7 @@ gpsStart?.addEventListener("click",()=>{
  gpsWatchId=navigator.geolocation.watchPosition(position=>{
   lastGpsPosition=position;
   if(gpsShareInterval===null){sendGpsReport();gpsShareInterval=setInterval(sendGpsReport,60000)}
- },error=>{gpsStatus.textContent=error.message||"GPS লোকেশন পাওয়া যায়নি।";stopGpsSharing()},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+ },error=>{const reason=error.code===1?"লোকেশন ব্যবহারের অনুমতি দেওয়া হয়নি।":error.code===2?"GPS অবস্থান পাওয়া যাচ্ছে না।":error.code===3?"GPS অবস্থান পেতে সময় শেষ হয়েছে।":(error.message||"GPS লোকেশন পাওয়া যায়নি।");stopGpsSharing(reason)},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
 });
 gpsStop?.addEventListener("click",stopGpsSharing);
 gpsTrainSelect?.addEventListener("change",()=>{refreshGpsLatest();if(gpsWatchId!==null)stopGpsSharing()});
