@@ -136,7 +136,22 @@
     const requestId=++selectionRequest;
     if(!name){showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");return}
     if(!mapReady){setStatus("ম্যাপ প্রস্তুত হচ্ছে; স্টেশন নির্বাচন সংরক্ষিত হয়েছে…");return}
-    let feature=matchStation(name);if(!feature)feature=await geocodeStation(name,requestId);
+    const aliases=[name];
+    const directory=window.BRT_RAILO?.stationDirectory?.()||[];
+    const record=directory.find(item=>normaliseName(item.nameBn)===normaliseName(name)||normaliseName(item.name)===normaliseName(name));
+    if(record){aliases.push(record.nameBn,record.name,...(record.searchNames||[]))}
+    let feature=null;
+    for(const alias of [...new Set(aliases.filter(Boolean))]){
+      feature=matchStation(alias);
+      if(feature)break;
+    }
+    if(!feature){
+      for(const alias of [...new Set(aliases.filter(Boolean))]){
+        feature=await geocodeStation(alias,requestId);
+        if(feature)break;
+        if(requestId!==selectionRequest)return;
+      }
+    }
     if(requestId!==selectionRequest)return;
     if(feature){showSelection([feature],name);setStatus("নির্বাচিত স্টেশন ম্যাপে দেখানো হয়েছে")}
     else{showSelection([],name);setStatus("এই স্টেশনের নির্ভুল মানচিত্র অবস্থান পাওয়া যায়নি। ভুল অবস্থান দেখানো হয়নি।")}
