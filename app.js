@@ -118,9 +118,16 @@ function connectTrainCardToMap(card,t){
   document.dispatchEvent(new CustomEvent("brt:select-train",{detail:{label,origin,destination,routeStops:t.routeStops||t.stops||[]}}));
   document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});
  };
- card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",trainName(t)+" · রুট ম্যাপে দেখুন");
- card.addEventListener("click",select);
- card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();select()}});
+ // Keep links and expandable route details usable: only plain card clicks select the map.
+ const mapButton=document.createElement("button");
+ mapButton.type="button";mapButton.className="refresh-btn train-map-select";
+ mapButton.textContent="এই ট্রেনের রুট ম্যাপে দেখুন";
+ mapButton.addEventListener("click",select);
+ card.append(mapButton);
+ card.addEventListener("click",event=>{
+  if(event.target.closest("a,button,summary,details,input,select,textarea,label"))return;
+  select();
+ });
  return card;
 }
 function renderLookup(){
