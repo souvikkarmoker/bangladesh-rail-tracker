@@ -2,9 +2,9 @@
   "use strict";
   const API="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev";
   const STYLE_URL={version:8,sources:{"brt-osm-base":{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"brt-osm-base-layer",type:"raster",source:"brt-osm-base"}]};
-  const OVERPASS="https://overpass-api.de/api/interpreter";
+  const NOMINATIM="https://nominatim.openstreetmap.org/search";
   const BOUNDS="20.5,88.0,26.7,92.7";
-  let map=null, marker=null, mapReady=false, fallbackMap=null, fallbackReady=false, fallbackTrainMarker=null, fallbackSelectionLayer=null, fallbackStationsLayer=null, fallbackSatelliteLayer=null, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, lastSelectedTrain=null, lastSelectedStation=null, styleReadyHandled=false;
+  let map=null, marker=null, mapReady=false, fallbackMap=null, fallbackReady=false, fallbackTrainMarker=null, fallbackSelectionLayer=null, fallbackStationsLayer=null, fallbackSatelliteLayer=null, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, lastSelectedTrain=null, lastSelectedStation=null, styleReadyHandled=false, geocodeCache=new Map(), lastGeocodeAt=0;
   const $=s=>document.querySelector(s);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function buildPanel(){
@@ -145,14 +145,23 @@
     }
   }
   async function geocodeStation(name,requestId){
-    const safe=String(name||"").replace(/[^\u0980-\u09FFa-zA-Z0-9\s-]/g,"").slice(0,70);
-    if(!safe)return null;
-    const query='[out:json][timeout:15];(nwr["railway"~"station|halt"]["name"~"'+safe+'",i]('+BOUNDS+'););out center 10;';
+    const key=normaliseName(name);if(!key)return null;
+    if(geocodeCache.has(key))return geocodeCache.get(key);
+    try{const saved=JSON.parse(localStorage.getItem("brt-geocode-"+key)||"null");if(saved?.geometry){geocodeCache.set(key,saved);return saved}}catch{}
+    const aliases={"dhaka":"Kamalapur Railway Station Dhaka Bangladesh","ঢাকা":"Kamalapur Railway Station Dhaka Bangladesh","biman bandar":"Dhaka Airport Railway Station Bangladesh","বিমানবন্দর":"Dhaka Airport Railway Station Bangladesh"};
+    const query=aliases[key]||String(name).replace(/[_-]/g," ").trim()+" Railway Station Bangladesh";
+    const wait=Math.max(0,1100-(Date.now()-lastGeocodeAt));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+    if(requestId!==selectionRequest)return null;lastGeocodeAt=Date.now();
     try{
-      const response=await fetch(OVERPASS,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query),signal:AbortSignal.timeout(18000)});
-      if(!response.ok)throw new Error("OSM lookup "+response.status);
-      const data=await response.json();if(requestId!==selectionRequest)return null;
-      return (data.elements||[]).map(stationFeature).filter(Boolean)[0]||null;
+      const url=NOMINATIM+"?"+new URLSearchParams({q:query,format:"jsonv2",limit:"8",countrycodes:"bd"});
+      const response=await fetch(url,{headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("Geocoding HTTP "+response.status);
+      const results=await response.json();if(requestId!==selectionRequest)return null;
+      const result=(results||[]).find(item=>item.category==="railway"&&["station","halt","stop"].includes(item.type)&&Number.isFinite(Number(item.lat))&&Number.isFinite(Number(item.lon)));
+      if(!result)return null;
+      const feature={type:"Feature",geometry:{type:"Point",coordinates:[Number(result.lon),Number(result.lat)]},properties:{name:result.name||name,name_en:result.name||name,name_bn:"",alt_name:"",railway:"station",source:"OpenStreetMap / Nominatim"}};
+      geocodeCache.set(key,feature);try{localStorage.setItem("brt-geocode-"+key,JSON.stringify(feature))}catch{}
+      stationFeatures.push(feature);return feature;
     }catch{return null}
   }
   async function selectStationOnMap(name,details={}){
@@ -180,15 +189,16 @@
     if(feature){showSelection([feature],name);setStatus("নির্বাচিত স্টেশন ম্যাপে দেখানো হয়েছে")}
     else{showSelection([],name);setStatus("এই স্টেশনের নির্ভুল মানচিত্র অবস্থান পাওয়া যায়নি। ভুল অবস্থান দেখানো হয়নি।")}
   }
-  function showTrainRoute(train){
+  async function showTrainRoute(train){
     if(!train)return;
     lastSelectedTrain=train;lastSelectedStation=null;
     if(!mapReady&&!fallbackReady){pendingSelection={type:"train",value:train};setStatus("ম্যাপ প্রস্তুত হচ্ছে; নির্বাচিত ট্রেনের রুট দেখানো হবে…");return}
-    const directory=window.BRT_RAILO?.stationDirectory?.()||[];
+    const requestId=++selectionRequest,directory=window.BRT_RAILO?.stationDirectory?.()||[];
     const names=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false).map(s=>{const id=s.stationId||s.id;const byId=id&&directory.find(item=>String(item.id)===String(id));return s.nameBn||s.name||s.stationNameBn||s.stationName||byId?.nameBn||byId?.name||s.stationId}).filter(Boolean);
     if(!names.length)names.push(train.origin,train.destination);
-    const features=[...new Map(names.map(name=>matchStation(name)).filter(Boolean).map(f=>[f.properties.name+"|"+f.geometry.coordinates.join(","),f])).values()];
-    if(features.length){showSelection(features,train.label+" · রুট স্টেশন");setStatus("নির্বাচিত ট্রেনের পরিচিত স্টেশনগুলো ম্যাপে হাইলাইট করা হয়েছে · এটি GPS অবস্থান নয়")}
+    const features=[];
+    for(const name of names){let feature=matchStation(name);if(!feature)feature=await geocodeStation(name,requestId);if(requestId!==selectionRequest)return;if(feature&&!features.some(f=>f.geometry.coordinates.join(",")===feature.geometry.coordinates.join(","))){features.push(feature);showSelection(features,train.label+" · রুট স্টেশন")}}
+    if(features.length){showSelection(features,train.label+" · রুট স্টেশন");setStatus(features.length===names.length?"ট্রেনের "+features.length+"টি পরিচিত স্টেশন ম্যাপে দেখানো হয়েছে · এটি GPS অবস্থান নয়":features.length+"টি পরিচিত স্টেশন ম্যাপে দেখানো হয়েছে · বাকি স্টেশনের অবস্থান পাওয়া যায়নি")}
     else{showSelection([],train.label);setStatus("ট্রেন নির্বাচন হয়েছে; রুট স্টেশনের মানচিত্র অবস্থান পাওয়া যায়নি। বাস্তব GPS রিপোর্ট এলে ট্রেন মার্কার দেখাবে।")}
   }
   function clearMarker(){if(marker){marker.remove();marker=null}if(fallbackTrainMarker&&fallbackMap){fallbackMap.removeLayer(fallbackTrainMarker);fallbackTrainMarker=null}}
@@ -223,7 +233,7 @@
       if(!features.length)throw new Error("No station features");
       const geojson={type:"FeatureCollection",features};stationFeatures=features;stationCount=features.length;addStationLayer(geojson);updateStationCount();applyCurrentSelection();
       try{localStorage.setItem("brt-osm-stations",JSON.stringify({savedAt:Date.now(),data:geojson}))}catch{}
-    }catch(e){const label=$("#brt3dStationCount");if(label)label.textContent="স্টেশন ডেটা এখন পাওয়া যাচ্ছে না · আবার চেষ্টা করুন";const sub=$("#brt3dMapSubtitle");if(sub)sub.textContent="ম্যাপের বেস লেয়ার ও GPS রিপোর্ট ব্যবহার করা যাবে"}
+    }catch(e){const label=$("#brt3dStationCount");if(label)label.textContent="স্টেশন তালিকা লোড হয়নি · সার্চে অবস্থান খোঁজা যাবে";const sub=$("#brt3dMapSubtitle");if(sub)sub.textContent="স্টেশন সার্চ করলে OpenStreetMap থেকে অবস্থান খোঁজা হবে"}
   }
   function applyCurrentSelection(){
     if(lastSelectedTrain){showTrainRoute(lastSelectedTrain);return}
