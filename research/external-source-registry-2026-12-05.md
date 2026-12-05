@@ -41,6 +41,15 @@ Purpose: a provenance-first register for external railway, timetable, station an
 - Community tracking must remain clearly distinct from official GPS. No official public live-GPS feed has been established by this source review.
 - Rewards, reviews, passenger reports and GPS submissions require backend validation, consent, anti-abuse controls and clear moderation before being represented as verified/credited.
 
+## Verified imports completed (2026-12-05)
+
+- The GISGeeks GeoJSON archive was successfully downloaded after using the dataset page's browser-mediated signed download redirect. The downloaded 325,073-byte ZIP passed integrity parsing and its SHA-256 exactly matched the publisher's checksum `a0cbf69ec18b2af415ee9bb97cd67a29fd25624e83ace4dcdd281ccf2980af10`.
+- Imported 444 OSM station/halt points to `data/osm-railway-stations-2026-11.geojson`.
+- Imported 2,875 OSM `railway_group=operating` line features to ten GeoJSON chunks under `data/osm-railway-lines/`; 193 inactive and 108 other line features remain excluded.
+- Added `data/osm-railway-network-manifest.json`, `research/osm-railway-network-import-2026-12-05.md`, and `scripts/validate-osm-network.mjs`.
+- The station directory/search and both map engines now load the OSM station candidates and operating railway infrastructure; attribution and non-official status are displayed.
+- The rail.bd API was live-fetched and compared with the app's existing schedule worker: both returned the same 252 records. The API is independent, not a direct Bangladesh Railway API. It has 1 record without a usable positive numeric train number, 77 records without class data and 199 without fare data. These limitations are preserved; no missing fields are invented.
+
 ## Download/import attempt log (2026-12-05)
 
 - Opened the GISGeeks dataset page and confirmed the advertised GeoJSON ZIP, 317 KB, EPSG:4326, ODbL 1.0, snapshot date 2026-11-03/04, and published SHA-256 `a0cbf69ec18b2af415ee9bb97cd67a29fd25624e83ace4dcdd281ccf2980af10`.
