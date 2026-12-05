@@ -1,6 +1,6 @@
 :root{
   color-scheme:dark;
-  --bg:#07131f;--bg-soft:#0a1b2a;--panel:rgba(16,37,55,.78);--panel-strong:#10283b;
+  --bg:#07131f;--bg-soft:#0a1b2a;--panel:rgba(16,37,55,.78);--panel-strong:#10283b;--card:linear-gradient(145deg,rgba(18,43,64,.92),rgba(11,30,46,.92));
   --line:rgba(145,190,216,.16);--line-hover:rgba(104,213,208,.48);
   --text:#f1f7fb;--muted:#9bb1c2;--gold:#f5c66b;--cyan:#70ded5;
   --shadow:0 24px 70px rgba(0,0,0,.28);--ease:cubic-bezier(.2,.75,.25,1)
@@ -163,3 +163,17 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:23px max(5vw,20px);dis
 .live3d-map-wrap .maplibregl-ctrl-attrib{background:rgba(5,17,27,.8);color:#c9d6df}
 .live3d-map-wrap .maplibregl-ctrl-attrib a{color:#9fe7e0}
 @media(max-width:520px){.live3d-panel{padding:12px;border-radius:17px}.live3d-head{gap:8px}.live3d-map-wrap{height:390px}.live3d-pill{font-size:9px;padding:5px 8px}}
+
+/* Accessible persistent light theme */
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f7fa;--bg-soft:#eaf1f5;--panel:#fff;--panel-strong:#fff;--card:#fff;--line:rgba(25,57,78,.16);--line-hover:rgba(13,133,132,.42);--text:#152b3b;--muted:#587082;--gold:#9a6715;--cyan:#087f83;--shadow:0 20px 55px rgba(27,55,74,.12)}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#edf5f8,var(--bg) 70%);color:var(--text)}
+:root[data-theme="light"] .topbar{background:rgba(243,247,250,.88);border-color:var(--line)}
+:root[data-theme="light"] .search-card,:root[data-theme="light"] .service,:root[data-theme="light"] .train-card,:root[data-theme="light"] .station-board-card,:root[data-theme="light"] .lookup-card,:root[data-theme="light"] .tracking-card,:root[data-theme="light"] .station-directory-card{background:#fff}
+:root[data-theme="light"] .field select,:root[data-theme="light"] .field input,:root[data-theme="light"] .search-row input,:root[data-theme="light"] .lookup-row input{background:#f7fafc;color:var(--text);border-color:#c5d3dc;color-scheme:light}
+:root[data-theme="light"] .notice{background:#fff}
+:root[data-theme="light"] footer{background:#eaf1f5;border-color:var(--line)}
+:root[data-theme="light"] .live3d-panel{background:#eaf1f5}
+:root[data-theme="light"] .live3d-status,:root[data-theme="light"] .gps-latest{background:#fff;color:var(--text)}
+:root[data-theme="light"] .live3d-controls button{color:var(--text);background:#fff}
+@media(max-width:520px){.live3d-controls button{min-height:42px}.tracking-actions button{min-height:44px}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
