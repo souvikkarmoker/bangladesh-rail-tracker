@@ -32,8 +32,8 @@
   }
   function loadMapLibrary(){
     if(window.maplibregl){initMap();return}
-    const css=document.createElement("link");css.rel="stylesheet";css.href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css";document.head.append(css);
-    const script=document.createElement("script");script.src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js";script.onload=initMap;script.onerror=()=>setStatus("ম্যাপ লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ যাচাই করুন।");document.head.append(script);
+    const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css";document.head.append(css);
+    const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js";script.onload=initMap;script.onerror=()=>{const fallback=document.createElement("script");fallback.src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js";fallback.onload=initMap;fallback.onerror=()=>setStatus("ম্যাপ লাইব্রেরি লোড হয়নি। নেটওয়ার্ক/CDN সংযোগ পরীক্ষা করুন।");document.head.append(fallback)};document.head.append(script);
   }
   function add3DBuildings(){
     if(!mapReady||map.getLayer("brt-3d-buildings"))return;
