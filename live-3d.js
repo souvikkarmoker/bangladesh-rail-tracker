@@ -1,7 +1,7 @@
 (()=> {
   "use strict";
   const API="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev";
-  const STYLE_URL="https://tiles.openfreemap.org/styles/liberty";
+  const STYLE_URL={version:8,sources:{"brt-osm-base":{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"brt-osm-base-layer",type:"raster",source:"brt-osm-base"}]};
   const OVERPASS="https://overpass-api.de/api/interpreter";
   const BOUNDS="20.5,88.0,26.7,92.7";
   let map=null, marker=null, mapReady=false, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, styleReadyHandled=false;
@@ -52,10 +52,8 @@
     if(!mapReady||map.getSource("brt-satellite"))return;
     map.addSource("brt-satellite",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,
       attribution:"Satellite imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community"});
-    const layers=map.getStyle().layers||[];
-    const firstVector=layers.find(layer=>layer.type!=="background");
     map.addLayer({id:"brt-satellite-layer",type:"raster",source:"brt-satellite",layout:{visibility:satelliteEnabled?"visible":"none"},
-      paint:{"raster-opacity":1,"raster-fade-duration":180}},firstVector?.id);
+      paint:{"raster-opacity":1,"raster-fade-duration":180}});
     updateSatelliteButton();
   }
   function updateSatelliteButton(){
