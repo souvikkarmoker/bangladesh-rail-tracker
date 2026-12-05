@@ -177,3 +177,54 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:23px max(5vw,20px);dis
 :root[data-theme="light"] .live3d-controls button{color:var(--text);background:#fff}
 @media(max-width:520px){.live3d-controls button{min-height:42px}.tracking-actions button{min-height:44px}}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* Full-screen live journey map inspired by native railway tracking apps */
+.live3d-head-actions{display:flex;align-items:center;gap:8px;flex:none}
+.live3d-head-actions button,.live3d-controls button{border:1px solid rgba(112,222,213,.24);border-radius:999px;background:rgba(255,255,255,.07);color:var(--text);padding:9px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.live3d-map-wrap{isolation:isolate}
+.live3d-map-tools{position:absolute;z-index:4;right:12px;top:68px;display:grid;gap:8px}
+.live3d-map-tools button{min-width:46px;min-height:44px;border:0;border-radius:15px;background:#fff;color:#18384b;font:inherit;font-size:13px;font-weight:800;box-shadow:0 3px 14px #0018}
+.live3d-map-legend{position:absolute;z-index:3;left:12px;bottom:12px;display:flex;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(7,24,36,.82);color:#fff;font-size:10px;backdrop-filter:blur(8px)}
+.live3d-map-legend span{display:flex;align-items:center;gap:5px}
+.station-legend,.train-legend{display:inline-block;width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:#4a9d86}
+.train-legend{background:#d94e3d}
+.live3d-journey-card{margin-top:12px;padding:15px;border:1px solid rgba(112,222,213,.16);border-radius:18px;background:rgba(255,255,255,.045)}
+.live3d-journey-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.live3d-journey-top>div:first-child{display:grid;gap:4px;min-width:0}
+.live3d-journey-top small,.live3d-speed small{color:var(--muted);font-size:11px}
+.live3d-journey-top strong{font-size:20px;line-height:1.25}
+.live3d-journey-top span{color:var(--muted);font-size:11px}
+.live3d-speed{min-width:74px;min-height:74px;display:grid;align-content:center;justify-items:center;border-radius:18px;background:rgba(255,255,255,.07)}
+.live3d-speed b{font-size:25px}
+.live3d-station-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:10px}
+.brt-train-marker{width:42px;height:42px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#d64b3d;color:#fff;font-size:23px;box-shadow:0 3px 16px #001b}
+.live3d-panel.is-fullscreen{position:fixed;inset:0;z-index:10000;width:100%;height:100dvh;max-height:100dvh;margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column;gap:0;border:0;border-radius:0;background:#0b1b2b;box-shadow:none;overflow:hidden}
+.live3d-panel.is-fullscreen .live3d-head{flex:none;align-items:center;padding:10px 15px;margin:0;background:#0b1b2b}
+.live3d-panel.is-fullscreen .live3d-head h3{font-size:17px}
+.live3d-panel.is-fullscreen .live3d-head p{font-size:10px}
+.live3d-panel.is-fullscreen .live3d-head .eyebrow{display:none}
+.live3d-panel.is-fullscreen .live3d-head-actions .live3d-pill{display:none}
+.live3d-panel.is-fullscreen .live3d-head-actions button{background:#fff;color:#17384b;border:0;white-space:nowrap}
+.live3d-panel.is-fullscreen .live3d-map-wrap{flex:1;min-height:180px;height:auto;border:0;border-radius:0}
+.live3d-panel.is-fullscreen #brt3dMap{background:#173747}
+.live3d-panel.is-fullscreen .live3d-overlay{top:12px;left:12px}
+.live3d-panel.is-fullscreen .live3d-map-tools{top:76px;right:12px}
+.live3d-panel.is-fullscreen .live3d-map-tools button{border-radius:50%;width:48px;height:48px;min-width:48px;padding:0}
+.live3d-panel.is-fullscreen .live3d-journey-card{flex:none;margin:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:#fff;color:#172f40;box-shadow:0 -8px 28px #0015}
+.live3d-panel.is-fullscreen .live3d-journey-card .live3d-journey-top strong{font-size:22px;color:#152f40}
+.live3d-panel.is-fullscreen .live3d-journey-card .live3d-journey-top small,.live3d-panel.is-fullscreen .live3d-journey-card .live3d-journey-top span,.live3d-panel.is-fullscreen .live3d-station-info{color:#657984}
+.live3d-panel.is-fullscreen .live3d-speed{background:#f0f4f6}
+.live3d-panel.is-fullscreen .live3d-status{margin-top:10px;padding:9px 11px;background:#f3f7f5;border:0;color:#365b4a}
+.live3d-panel.is-fullscreen .live3d-controls{margin-top:10px}
+.live3d-panel.is-fullscreen .live3d-controls button{flex:1;min-height:43px;background:#edf2f5;color:#203b4d;border:0}
+.live3d-panel.is-fullscreen #brt3dExit{display:block}
+body.brt-map-open{overflow:hidden;overscroll-behavior:none}
+@media(max-width:520px){
+ .live3d-head-actions button{padding:8px 10px;font-size:11px}
+ .live3d-panel.is-fullscreen .live3d-head{padding:9px 12px}
+ .live3d-panel.is-fullscreen .live3d-map-legend{bottom:10px}
+ .live3d-panel.is-fullscreen .live3d-journey-card{padding-left:15px;padding-right:15px}
+ .live3d-panel.is-fullscreen .live3d-journey-top strong{font-size:19px}
+}
+
+.live3d-panel.is-fullscreen #brt3dExpand[hidden],.live3d-panel.is-fullscreen #brt3dExit[hidden]{display:none!important}
