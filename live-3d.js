@@ -194,10 +194,17 @@
     lastSelectedTrain=train;lastSelectedStation=null;
     if(!mapReady&&!fallbackReady){pendingSelection={type:"train",value:train};setStatus("ম্যাপ প্রস্তুত হচ্ছে; নির্বাচিত ট্রেনের রুট দেখানো হবে…");return}
     const requestId=++selectionRequest,directory=window.BRT_RAILO?.stationDirectory?.()||[];
-    const names=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false).map(s=>{const id=s.stationId||s.id;const byId=id&&directory.find(item=>String(item.id)===String(id));return s.nameBn||s.name||s.stationNameBn||s.stationName||byId?.nameBn||byId?.name||s.stationId}).filter(Boolean);
-    if(!names.length)names.push(train.origin,train.destination);
+    const stops=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false);
+    const names=stops.map(s=>{const id=s.stationId||s.id;const byId=id&&directory.find(item=>String(item.id)===String(id));return [...new Set([s.nameBn,s.name,s.stationNameBn,s.stationName,byId?.nameBn,byId?.name].filter(Boolean))] }).filter(list=>list.length);
+    if(!names.length)names.push([train.origin],[train.destination]);
     const features=[];
-    for(const name of names){let feature=matchStation(name);if(!feature)feature=await geocodeStation(name,requestId);if(requestId!==selectionRequest)return;if(feature&&!features.some(f=>f.geometry.coordinates.join(",")===feature.geometry.coordinates.join(","))){features.push(feature);showSelection(features,train.label+" · রুট স্টেশন")}}
+    for(const aliases of names){
+      let feature=null;
+      for(const name of aliases){feature=matchStation(name);if(feature)break}
+      if(!feature){for(const name of aliases){feature=await geocodeStation(name,requestId);if(feature)break;if(requestId!==selectionRequest)return}}
+      if(requestId!==selectionRequest)return;
+      if(feature&&!features.some(f=>f.geometry.coordinates.join(",")===feature.geometry.coordinates.join(","))){features.push(feature);showSelection(features,train.label+" · রুট স্টেশন")}
+    }
     if(features.length){showSelection(features,train.label+" · রুট স্টেশন");setStatus(features.length===names.length?"ট্রেনের "+features.length+"টি পরিচিত স্টেশন ম্যাপে দেখানো হয়েছে · এটি GPS অবস্থান নয়":features.length+"টি পরিচিত স্টেশন ম্যাপে দেখানো হয়েছে · বাকি স্টেশনের অবস্থান পাওয়া যায়নি")}
     else{showSelection([],train.label);setStatus("ট্রেন নির্বাচন হয়েছে; রুট স্টেশনের মানচিত্র অবস্থান পাওয়া যায়নি। বাস্তব GPS রিপোর্ট এলে ট্রেন মার্কার দেখাবে।")}
   }
