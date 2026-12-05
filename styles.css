@@ -293,3 +293,9 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
  .live3d-map-tools #brt3dSatellite{min-width:70px;padding:0 8px;font-size:10px}
  .live3d-sources{gap:8px;font-size:9px}
 }
+
+/* Longer isometric multi-coach train symbol */
+.brt-train-marker{width:112px;height:64px}
+.brt-train-marker svg{width:112px;height:64px}
+.live3d-panel.is-fullscreen .brt-train-marker{width:124px;height:70px}
+.live3d-panel.is-fullscreen .brt-train-marker svg{width:124px;height:70px}
