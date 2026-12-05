@@ -18,6 +18,7 @@ let trains=[];
 let generatedAt=null;
 let osmStationFeatures=[];
 let osmStationDirectory=[];
+let railbdDetailRecords=[];
 const osmStationsReady=Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).then(async()=>{
  const response=await fetch("/data/osm-railway-stations-2026-11.geojson",{headers:{Accept:"application/geo+json,application/json"}});
  if(!response.ok)throw new Error("OSM station dataset HTTP "+response.status);
@@ -34,6 +35,10 @@ const osmStationsReady=Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).
  }).filter(item=>item.name||item.nameBn);
  return osmStationFeatures;
 }).catch(error=>{console.warn("OSM station dataset unavailable:",error);return []});
+const railbdDetailsReady=fetch("/data/railbd-train-details-candidates.json",{headers:{Accept:"application/json"}})
+ .then(response=>{if(!response.ok)throw new Error("rail.bd detail candidates HTTP "+response.status);return response.json()})
+ .then(data=>{if(!Array.isArray(data.records))throw new Error("Invalid rail.bd detail candidate file");railbdDetailRecords=data.records;return railbdDetailRecords})
+ .catch(error=>{console.warn("rail.bd detail candidates unavailable:",error);return []});
 function stationDirectoryItems(){
  const base=window.BRT_RAILO?.stationDirectory?.()||[];
  const norm=value=>String(value||"").normalize("NFKC").toLocaleLowerCase("bn").replace(/[ঃ,.;:()\\[\\]{}'"]/g," ").replace(/[–—-]/g," ").replace(/\\s+/g," ").trim();
@@ -51,7 +56,10 @@ function stationName(s){return clean(s?.nameBn)||clean(s?.name)||""}
 function publishedTrainNumber(t){const value=clean(t.trainNumber);return /^[0-9]{1,5}$/.test(value)&&Number(value)>0?value:""}
 function uniqueStations(data){
  const map=new Map();
- data.forEach(t=>[t.origin,t.destination].forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})}));
+ data.forEach(t=>{
+  [t.origin,t.destination].forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})});
+  (t.routeStops||[]).forEach(s=>{const name=stationName(s);if(name&&!map.has(name))map.set(name,{name,english:clean(s.name)})});
+ });
  stationDirectoryItems().forEach(s=>{const name=s.nameBn||s.name;if(name&&!map.has(name))map.set(name,{name,english:s.name||""})});
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
 }
@@ -63,7 +71,15 @@ function fillStationSelect(select,items){
 }
 function selectedDay(date){return new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})}
 function runsOn(t,date){return !(Array.isArray(t.daysOff)&&t.daysOff.includes(selectedDay(date)))}
-function directMatch(t,from,to){const a=stationName(t.origin),b=stationName(t.destination);return a===from&&b===to}
+function directMatch(t,from,to){
+ const a=stationName(t.origin),b=stationName(t.destination);
+ if(a===from&&b===to)return true;
+ if(t.routeCompleteness==="partial")return false;
+ const stops=t.routeStops||[];
+ const start=stops.findIndex(s=>stationName(s)===from||clean(s.name)===from);
+ const end=stops.findIndex(s=>stationName(s)===to||clean(s.name)===to);
+ return start>=0&&end>start;
+}
 function makeCard(t){
  const card=document.createElement("article");card.className="train-card";
  const h=document.createElement("h3");h.textContent=trainName(t);
@@ -82,9 +98,9 @@ function makeCard(t){
   const details=document.createElement("details");details.className="verified-route-details";
   const summary=document.createElement("summary");summary.textContent="যাত্রাপথের স্টপেজ ও সময় ("+t.routeStops.length+")";details.append(summary);
   const stops=document.createElement("ol");stops.className="verified-stop-list";
-  t.routeStops.forEach(stop=>{const li=document.createElement("li");const timing=[stop.arrival?"আগমন "+stop.arrival:"",stop.departure?"ছাড়ে "+stop.departure:""].filter(Boolean).join(" · ");li.textContent=stop.nameBn+(stop.haltVerified?"":" · পাস-থ্রু")+(timing?" · "+timing:"");stops.append(li)});
+  t.routeStops.forEach(stop=>{const li=document.createElement("li");const timing=[stop.arrival?"আগমন "+stop.arrival:"",stop.departure?"ছাড়ে "+stop.departure:""].filter(Boolean).join(" · ");const stopStatus=stop.haltVerified===true?"":stop.haltVerified===false?" · পাস-থ্রু":" · উৎসে তালিকাভুক্ত";li.textContent=(stop.nameBn||stop.name||"স্টেশন")+stopStatus+(timing?" · "+timing:"");stops.append(li)});
   details.append(stops);card.append(details);
-  const source=document.createElement("small");source.className="route-source-note";source.textContent=t.routeSourceLabel==="রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা"?"সরকারি ঘোষণায় কার্যকর: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · মধ্যবর্তী সময় প্রকাশিত নয় · লাইভ নয়":(t.routeSourceLabel||"তারিখভিত্তিক রুট স্ন্যাপশট")+" · তথ্য যাচাই: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · লাইভ নয়";
+  const source=document.createElement("small");source.className="route-source-note";source.textContent=t.routeSourceLabel==="রেলপথ মন্ত্রণালয়ের সরকারি ঘোষণা"?"সরকারি ঘোষণায় কার্যকর: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · মধ্যবর্তী সময় প্রকাশিত নয় · লাইভ নয়":(t.routeSourceLabel||"তারিখভিত্তিক রুট স্ন্যাপশট")+" · উৎস পরীক্ষা: "+(t.routeSnapshotDate||"তারিখ অজানা")+" · স্বাধীন যাচাই প্রয়োজন · লাইভ নয়";
   const link=document.createElement("a");link.href=t.routeSourceUrl;link.target="_blank";link.rel="noopener";link.textContent=t.routeSourceLabel||"সরকারি রুট যাচাই";link.className="route-source-link";
   card.append(source,link);
  }
@@ -96,7 +112,7 @@ function renderLookup(){
  if(!query){lookupResults.append(showEmpty("ট্রেনের নাম বা নম্বর লিখে খুঁজুন।"));return}
  if(!trains.length&&!window.BRT_RAILO?.getSnapshotInfo()){lookupResults.append(showEmpty("প্রকাশিত ডেটা পাওয়া যাচ্ছে না।"));return}
  const primary=trains.filter(t=>{
-  const fields=[trainName(t),clean(t.trainName),publishedTrainNumber(t),stationName(t.origin),stationName(t.destination)];
+  const fields=[trainName(t),clean(t.trainName),publishedTrainNumber(t),stationName(t.origin),stationName(t.destination),...(t.routeStops||[]).flatMap(s=>[stationName(s),clean(s.name)])];
   return fields.some(value=>value.toLocaleLowerCase("bn").includes(query));
  });
  const supplemental=window.BRT_RAILO?.lookup(query)||[];
@@ -173,12 +189,20 @@ stationTrainIndexReady.then(()=>{if(boardSelect?.value)renderBoard(boardSelect.v
 async function loadSchedules(){
  dataStatus.textContent="ডেটা লোড হচ্ছে…";
  try{
-  await osmStationsReady;
+  await Promise.all([osmStationsReady,railbdDetailsReady]);
   const response=await fetch(API_URL,{headers:{Accept:"application/json"},cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const payload=await response.json();
   if(!Array.isArray(payload.trains))throw new Error("Invalid schedule format");
-  trains=payload.trains.filter(t=>t&&t.origin&&t.destination);
+  const sourceTrains=payload.trains.filter(t=>t&&t.origin&&t.destination);
+  const detailFor=t=>{
+   const number=publishedTrainNumber(t),name=clean(t.trainNameBn||t.trainName).normalize("NFKC").toLocaleLowerCase("bn");
+   return railbdDetailRecords.find(r=>number&&r.trainNumber===number)||railbdDetailRecords.find(r=>!number&&clean(r.trainNameBn).normalize("NFKC").toLocaleLowerCase("bn")===name&&stationName(r.routeStops?.[0])===stationName(t.origin)&&stationName(r.routeStops?.at(-1))===stationName(t.destination));
+  };
+  trains=sourceTrains.map(t=>{
+   const detail=detailFor(t);if(!detail)return t;
+   return {...t,routeStops:detail.routeStops,routeCompleteness:detail.completeness,routeSourceLabel:detail.sourceLabel,routeSourceUrl:detail.sourceUrl,routeSnapshotDate:detail.checkedOn,routeSourceType:detail.sourceType};
+  });
   generatedAt=payload.generatedAt||null;
   const stations=uniqueStations(trains);fillStationSelect(fromSelect,stations);fillStationSelect(toSelect,stations);fillStationSelect(boardSelect,stations);
   renderStationDirectory();
@@ -191,8 +215,9 @@ async function loadSchedules(){
   fillGpsTrains();
   refreshGpsLatest();
  }catch(error){
-  trains=[];
-  const fallbackStations=uniqueStations([]);
+  await railbdDetailsReady;
+  trains=railbdDetailRecords.map(detail=>({trainNameBn:detail.trainNameBn,trainName:detail.trainNameBn,trainNumber:detail.trainNumber||"",trainType:"",daysOff:[],classes:[],origin:{name:detail.routeStops[0]?.name||detail.routeStops[0]?.nameBn||"",nameBn:detail.routeStops[0]?.nameBn||detail.routeStops[0]?.name||""},destination:{name:detail.routeStops.at(-1)?.name||detail.routeStops.at(-1)?.nameBn||"",nameBn:detail.routeStops.at(-1)?.nameBn||detail.routeStops.at(-1)?.name||""},routeStops:detail.routeStops,routeCompleteness:detail.completeness,routeSourceLabel:detail.sourceLabel,routeSourceUrl:detail.sourceUrl,routeSnapshotDate:detail.checkedOn,routeSourceType:detail.sourceType}));
+  const fallbackStations=uniqueStations(trains);
   fillStationSelect(fromSelect,fallbackStations);fillStationSelect(toSelect,fallbackStations);fillStationSelect(boardSelect,fallbackStations);
   renderStationDirectory();
   dataStatus.textContent=window.BRT_RAILO?.getSnapshotInfo()?"আংশিক রুট ডেটা":"ডেটা পাওয়া যায়নি";
