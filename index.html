@@ -50,6 +50,7 @@
         <a class="service" href="#live-tracking"><span>📍</span><b>কমিউনিটি GPS</b><small>যাত্রীর স্বেচ্ছা-শেয়ার করা লোকেশন</small></a>
         <a class="service" href="#results"><span>🔎</span><b>ট্রেন অনুসন্ধান</b><small>প্রকাশিত সময়সূচির ডেটা</small></a>
         <a class="service" href="#reviews"><span>⭐</span><b>যাত্রী রিভিউ</b><small>অভিজ্ঞতা পড়ুন ও মতামত দিন</small></a>
+        <a class="service" href="#rewards"><span>🎁</span><b>পয়েন্ট ও রেফারেল</b><small>অবদান রাখুন, বন্ধু আমন্ত্রণ করুন</small></a>
       </div>
     </section>
     <section class="section" id="live-tracking">
@@ -62,6 +63,25 @@
         <div class="gps-latest"><b>সর্বশেষ রিপোর্ট</b><div id="gpsLatest" aria-live="polite">ট্রেন নির্বাচন করলে কমিউনিটি রিপোর্ট দেখা যাবে।</div></div>
         <p class="hint">গুরুত্বপূর্ণ: এটি যাত্রীদের স্বেচ্ছায় পাঠানো কমিউনিটি রিপোর্ট, বাংলাদেশ রেলওয়ের যাচাইকৃত GPS নয়। রিপোর্ট ভুল বা পুরোনো হতে পারে। রিপোর্ট ২৪ ঘণ্টার মধ্যে মুছে ফেলা হয়; শেয়ার বন্ধ করলে নতুন লোকেশন পাঠানো বন্ধ হবে।</p>
       </div>
+    </section>
+    <section class="section" id="rewards">
+      <div class="section-head"><div><p class="eyebrow">COMMUNITY REWARDS</p><h2>পয়েন্ট, রেফারেল ও রিওয়ার্ড</h2></div><span class="live-tag">নতুন উদ্যোগ</span></div>
+      <div class="rewards-hero">
+        <div class="rewards-copy"><span class="rewards-icon">🏆</span><div><h3>রেল কমিউনিটির অংশ হোন</h3><p>যাচাইকৃত তথ্য, সম্মতিভিত্তিক GPS এবং নতুন যাত্রী আমন্ত্রণের মাধ্যমে অবদান রাখুন। যোগ্য অবদানের পয়েন্ট ও রিওয়ার্ড চালুর প্রস্তুতি চলছে।</p></div></div>
+        <div class="rewards-stats"><div><b>০</b><small>যাচাইকৃত পয়েন্ট</small></div><div><b>—</b><small>আপনার র‍্যাঙ্ক</small></div><div><b>—</b><small>সফল রেফারেল</small></div></div>
+      </div>
+      <div class="rewards-grid">
+        <article class="reward-card"><span>📍</span><h3>GPS Contribution</h3><p>ট্রেনে থাকা অবস্থায় সম্মতি দিয়ে GPS শেয়ার করুন। রিপোর্টের মান, সময় ও যাচাইয়ের পর পয়েন্ট নির্ধারিত হবে।</p><small>শুধু যাচাইকৃত রিপোর্ট যোগ্য</small></article>
+        <article class="reward-card"><span>🧭</span><h3>তথ্য যাচাই</h3><p>স্টেশন, রুট, সময়সূচি বা ভুল তথ্যের প্রমাণসহ সংশোধন জমা দিন। অনুমোদিত অবদান পুরস্কারের যোগ্য হতে পারে।</p><small>প্রমাণ ও মডারেশন প্রয়োজন</small></article>
+        <article class="reward-card"><span>👥</span><h3>Referral Rewards</h3><p>নিজের আমন্ত্রণ লিংক বন্ধুদের পাঠান। বন্ধু অ্যাকাউন্ট খুলে নির্দিষ্ট যোগ্য কাজ সম্পন্ন করলে রেফারেল সফল হিসেবে গণ্য হবে।</p><small>Self-referral ও ভুয়া অ্যাকাউন্ট নিষিদ্ধ</small></article>
+        <article class="reward-card"><span>🥇</span><h3>Leaderboard</h3><p>সাপ্তাহিক ও মাসিক অবদানের তালিকায় নিজের অবস্থান দেখুন। সন্দেহজনক বা বাতিল অবদান র‍্যাঙ্কে গণনা হবে না।</p><small>স্বচ্ছ যাচাইকরণ ব্যবস্থা</small></article>
+      </div>
+      <div class="referral-card">
+        <div><p class="eyebrow">INVITE YOUR FRIENDS</p><h3>আপনার আমন্ত্রণ লিংক</h3><p class="hint">এই ব্রাউজারে একটি invite code তৈরি হবে। অ্যাকাউন্ট, সার্ভার-সাইড referral tracking ও অনুমোদিত reward ledger চালু না হওয়া পর্যন্ত এটি শেয়ার লিংকের প্রিভিউ—এখনো পয়েন্ট বা টাকা জমা হবে না।</p></div>
+        <div class="referral-actions"><code id="referralCode">কোড তৈরি হচ্ছে…</code><button id="shareReferralBtn" class="route-submit" type="button">বন্ধুকে আমন্ত্রণ করুন ↗</button><button id="copyReferralBtn" class="refresh-btn" type="button">লিংক কপি করুন</button></div>
+        <p id="referralStatus" class="hint" role="status" aria-live="polite">ব্যক্তিগত আমন্ত্রণ লিংক তৈরি করা হচ্ছে…</p>
+      </div>
+      <div class="rewards-rules"><b>রিওয়ার্ড নীতিমালা</b><p>পয়েন্টের হার, রেফারেল বোনাস, রিডিম করার নিয়ম এবং মাসিক সীমা আনুষ্ঠানিকভাবে ঘোষণা করা হবে। একই ব্যক্তি একাধিক অ্যাকাউন্ট, GPS spoofing, কৃত্রিম লোকেশন, স্প্যাম বা জাল তথ্য দিয়ে পয়েন্ট নিতে পারবেন না। পয়েন্টের কোনো নগদ মূল্য আছে—এমন প্রতিশ্রুতি এখন দেওয়া হচ্ছে না।</p></div>
     </section>
     <section class="section" id="train-lookup">
       <div class="section-head"><div><p class="eyebrow">TRAIN LOOKUP</p><h2>নাম বা নম্বর দিয়ে ট্রেন খুঁজুন</h2></div></div>
