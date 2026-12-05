@@ -8,6 +8,9 @@ on:
       - "reference/railo-source/**"
       - "scripts/**"
       - "app.js"
+      - "live-3d.js"
+      - "index.html"
+      - "styles.css"
       - "railo-routes.js"
       - ".github/workflows/data-quality.yml"
   pull_request:
@@ -31,6 +34,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate JavaScript syntax
+        run: |
+          node --check app.js
+          node --check live-3d.js
+          node --check railo-routes.js
       - name: Validate imported railway data and provenance
         run: node scripts/validate-data.mjs
 
