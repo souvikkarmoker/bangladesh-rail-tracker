@@ -75,7 +75,7 @@
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(fallbackMap);
       fallbackSatelliteLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Satellite imagery © Esri"});
       if(satelliteEnabled)fallbackSatelliteLayer.addTo(fallbackMap);
-      fallbackReady=true;updateSatelliteButton();setStatus("2D ম্যাপ প্রস্তুত · স্টেশন ও ট্রেন দেখুন");
+      fallbackReady=true;const badge=document.querySelector(".live3d-pill");if(badge)badge.textContent="2D MAP";const tilt=$("#brt3dTilt");if(tilt)tilt.disabled=true;updateSatelliteButton();setStatus("2D ম্যাপ প্রস্তুত · স্টেশন ও ট্রেন দেখুন");
       setTimeout(()=>fallbackMap?.invalidateSize(),250);
       loadStations();
       if(pendingSelection){const pending=pendingSelection;pendingSelection=null;if(pending.type==="train")showTrainRoute(pending.value);else selectStationOnMap(pending.value.name,pending.value)}else if(getSelected())refresh();
@@ -148,7 +148,7 @@
     const key=normaliseName(name);if(!key)return null;
     if(geocodeCache.has(key))return geocodeCache.get(key);
     try{const saved=JSON.parse(localStorage.getItem("brt-geocode-"+key)||"null");if(saved?.geometry){geocodeCache.set(key,saved);return saved}}catch{}
-    const aliases={"dhaka":"Kamalapur Railway Station Dhaka Bangladesh","ঢাকা":"Kamalapur Railway Station Dhaka Bangladesh","biman bandar":"Dhaka Airport Railway Station Bangladesh","বিমানবন্দর":"Dhaka Airport Railway Station Bangladesh"};
+    const aliases={"dhaka":"Kamalapur Railway Station Dhaka Bangladesh","ঢাকা":"Kamalapur Railway Station Dhaka Bangladesh","biman bandar":"Dhaka Airport Railway Station Bangladesh","বিমানবন্দর":"Dhaka Airport Railway Station Bangladesh","bhairab bazar":"Bhairab Bazar Junction Bangladesh","ভৈরব বাজার":"Bhairab Bazar Junction Bangladesh"};
     const query=aliases[key]||String(name).replace(/[_-]/g," ").trim()+" Railway Station Bangladesh";
     const wait=Math.max(0,1100-(Date.now()-lastGeocodeAt));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
     if(requestId!==selectionRequest)return null;lastGeocodeAt=Date.now();
