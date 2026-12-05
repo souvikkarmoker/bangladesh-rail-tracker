@@ -21,7 +21,15 @@
           "nameBn": "ঢাকা",
           "name": "Dhaka",
           "stationCode": "DA",
-          "arrival": "00:15",
+          "arrival": null,
+          "departure": "00:15"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "সিজিপিওয়াই",
+          "name": "CGPY (সিজিপিওয়াই)",
+          "stationCode": "CGP",
+          "arrival": "09:20",
           "departure": null
         }
       ]
