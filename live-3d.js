@@ -4,7 +4,7 @@
   const STYLE_URL="https://tiles.openfreemap.org/styles/liberty";
   const OVERPASS="https://overpass-api.de/api/interpreter";
   const BOUNDS="20.5,88.0,26.7,92.7";
-  let map=null, marker=null, mapReady=false, currentTrain="", stationCount=0, satelliteEnabled=true;
+  let map=null, marker=null, mapReady=false, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0;
   const $=s=>document.querySelector(s);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function buildPanel(){
@@ -84,7 +84,70 @@
   }
   function getSelected(){
     const select=$("#gpsTrainSelect"),opt=select?.selectedOptions?.[0];
-    return opt&&opt.value?{key:opt.value,label:opt.dataset.label||opt.textContent}:null;
+    if(!opt||!opt.value)return null;
+    let routeStops=[];try{routeStops=JSON.parse(opt.dataset.routeStops||"[]")}catch{}
+    return {key:opt.value,label:opt.dataset.label||opt.textContent,origin:opt.dataset.origin||"",destination:opt.dataset.destination||"",routeStops};
+  }
+  function normaliseName(value){
+    return String(value||"").normalize("NFKC").toLocaleLowerCase("bn").replace(/[ঃ,.;:()\[\]{}'"]/g," ").replace(/[–—-]/g," ").replace(/\s+/g," ").trim();
+  }
+  function matchStation(name){
+    const wanted=normaliseName(name);if(!wanted)return null;
+    const exact=stationFeatures.find(f=>{const p=f.properties||{};return [p.name,p.name_bn,p.name_en,p.alt_name].filter(Boolean).some(v=>normaliseName(v)===wanted)});
+    if(exact)return exact;
+    return stationFeatures.find(f=>{const p=f.properties||{};return [p.name,p.name_bn,p.name_en,p.alt_name].filter(Boolean).some(v=>{const n=normaliseName(v);return n.length>3&&(n.includes(wanted)||wanted.includes(n))})})||null;
+  }
+  function ensureSelectionLayer(){
+    if(!mapReady)return;
+    if(!map.getSource("brt-selection"))map.addSource("brt-selection",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+    if(!map.getLayer("brt-selection-halo"))map.addLayer({id:"brt-selection-halo",type:"circle",source:"brt-selection",paint:{"circle-radius":17,"circle-color":"#f5bd42","circle-opacity":0.22,"circle-stroke-color":"#f5bd42","circle-stroke-width":2}});
+    if(!map.getLayer("brt-selection-point"))map.addLayer({id:"brt-selection-point",type:"circle",source:"brt-selection",paint:{"circle-radius":7,"circle-color":"#f5bd42","circle-stroke-color":"#fff","circle-stroke-width":2.5}});
+    if(!map.getLayer("brt-selection-label"))map.addLayer({id:"brt-selection-label",type:"symbol",source:"brt-selection",layout:{"text-field":["coalesce",["get","name_bn"],["get","name"],"Selected"],"text-size":12,"text-offset":[0,1.7],"text-anchor":"top","text-allow-overlap":true},paint:{"text-color":"#fff","text-halo-color":"#17394b","text-halo-width":2}});
+  }
+  function showSelection(features,label){
+    if(!mapReady)return;
+    ensureSelectionLayer();
+    const valid=(features||[]).filter(f=>f?.geometry?.coordinates?.length===2);
+    map.getSource("brt-selection").setData({type:"FeatureCollection",features:valid});
+    const title=$("#brt3dMapTitle"),subtitle=$("#brt3dMapSubtitle");
+    if(title)title.textContent=label||"নির্বাচিত স্টেশন";
+    if(subtitle)subtitle.textContent=valid.length?valid.length+"টি নির্বাচিত স্টেশন ম্যাপে দেখানো হচ্ছে":"নির্বাচিত স্থানের অবস্থান পাওয়া যায়নি";
+    if(valid.length===1){
+      const [lon,lat]=valid[0].geometry.coordinates,p=valid[0].properties||{};
+      map.flyTo({center:[lon,lat],zoom:Math.max(12,map.getZoom()),pitch:58,bearing:-12,duration:900});
+      new maplibregl.Popup({offset:14,closeButton:false}).setLngLat([lon,lat]).setHTML("<strong>"+esc(p.name_bn||p.name||label)+"</strong><br><small>স্টেশন অবস্থান · OpenStreetMap</small>").addTo(map);
+    }else if(valid.length>1){
+      const bounds=new maplibregl.LngLatBounds();valid.forEach(f=>bounds.extend(f.geometry.coordinates));
+      map.fitBounds(bounds,{padding:70,maxZoom:11,duration:1000,pitch:48});
+    }
+  }
+  async function geocodeStation(name,requestId){
+    const safe=String(name||"").replace(/[^\u0980-\u09FFa-zA-Z0-9\s-]/g,"").slice(0,70);
+    if(!safe)return null;
+    const query='[out:json][timeout:15];(nwr["railway"~"station|halt"]["name"~"'+safe+'",i]('+BOUNDS+'););out center 10;';
+    try{
+      const response=await fetch(OVERPASS,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query),signal:AbortSignal.timeout(18000)});
+      if(!response.ok)throw new Error("OSM lookup "+response.status);
+      const data=await response.json();if(requestId!==selectionRequest)return null;
+      return (data.elements||[]).map(stationFeature).filter(Boolean)[0]||null;
+    }catch{return null}
+  }
+  async function selectStationOnMap(name){
+    const requestId=++selectionRequest;
+    if(!name){showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");return}
+    if(!mapReady){setStatus("ম্যাপ প্রস্তুত হচ্ছে; স্টেশন নির্বাচন সংরক্ষিত হয়েছে…");return}
+    let feature=matchStation(name);if(!feature)feature=await geocodeStation(name,requestId);
+    if(requestId!==selectionRequest)return;
+    if(feature){showSelection([feature],name);setStatus("নির্বাচিত স্টেশন ম্যাপে দেখানো হয়েছে")}
+    else{showSelection([],name);setStatus("এই স্টেশনের নির্ভুল মানচিত্র অবস্থান পাওয়া যায়নি। ভুল অবস্থান দেখানো হয়নি।")}
+  }
+  function showTrainRoute(train){
+    if(!mapReady||!train)return;
+    const names=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false).map(s=>s.nameBn||s.name).filter(Boolean);
+    if(!names.length)names.push(train.origin,train.destination);
+    const features=[...new Map(names.map(name=>matchStation(name)).filter(Boolean).map(f=>[f.properties.name+"|"+f.geometry.coordinates.join(","),f])).values()];
+    if(features.length){showSelection(features,train.label+" · রুট স্টেশন");setStatus("নির্বাচিত ট্রেনের পরিচিত স্টেশনগুলো ম্যাপে হাইলাইট করা হয়েছে · এটি GPS অবস্থান নয়")}
+    else{showSelection([],train.label);setStatus("ট্রেন নির্বাচন হয়েছে; রুট স্টেশনের মানচিত্র অবস্থান পাওয়া যায়নি। বাস্তব GPS রিপোর্ট এলে ট্রেন মার্কার দেখাবে।")}
   }
   function clearMarker(){if(marker){marker.remove();marker=null}}
   function addStationLayer(geojson){
@@ -103,11 +166,11 @@
   function stationFeature(element){
     const tags=element.tags||{},lat=Number(element.lat??element.center?.lat),lon=Number(element.lon??element.center?.lon);
     if(!Number.isFinite(lat)||!Number.isFinite(lon))return null;
-    return {type:"Feature",geometry:{type:"Point",coordinates:[lon,lat]},properties:{name:tags.name||tags["name:en"]||"Railway station",name_bn:tags["name:bn"]||tags["name:local"]||"",railway:tags.railway||"station"}};
+    return {type:"Feature",geometry:{type:"Point",coordinates:[lon,lat]},properties:{name:tags.name||tags["name:en"]||"Railway station",name_en:tags["name:en"]||"",name_bn:tags["name:bn"]||tags["name:local"]||"",alt_name:tags.alt_name||tags["alt_name:en"]||"",railway:tags.railway||"station"}};
   }
   async function loadStations(){
     const cached=(()=>{try{const v=JSON.parse(localStorage.getItem("brt-osm-stations")||"null");return v&&Date.now()-v.savedAt<86400000?v.data:null}catch{return null}})();
-    if(cached){stationCount=cached.features.length;addStationLayer(cached);updateStationCount();return}
+    if(cached){stationFeatures=cached.features;stationCount=cached.features.length;addStationLayer(cached);updateStationCount();applyCurrentSelection();return}
     try{
       const query='[out:json][timeout:25];(node["railway"~"station|halt"]('+BOUNDS+'););out body;';
       const response=await fetch(OVERPASS,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query),signal:AbortSignal.timeout(30000)});
@@ -115,9 +178,14 @@
       const data=await response.json();
       const features=(data.elements||[]).map(stationFeature).filter(Boolean);
       if(!features.length)throw new Error("No station features");
-      const geojson={type:"FeatureCollection",features};stationCount=features.length;addStationLayer(geojson);updateStationCount();
+      const geojson={type:"FeatureCollection",features};stationFeatures=features;stationCount=features.length;addStationLayer(geojson);updateStationCount();applyCurrentSelection();
       try{localStorage.setItem("brt-osm-stations",JSON.stringify({savedAt:Date.now(),data:geojson}))}catch{}
     }catch(e){const label=$("#brt3dStationCount");if(label)label.textContent="স্টেশন ডেটা এখন পাওয়া যাচ্ছে না · আবার চেষ্টা করুন";const sub=$("#brt3dMapSubtitle");if(sub)sub.textContent="ম্যাপের বেস লেয়ার ও GPS রিপোর্ট ব্যবহার করা যাবে"}
+  }
+  function applyCurrentSelection(){
+    const train=getSelected();if(train){showTrainRoute(train);return}
+    const selected=$("#boardStation")?.value||$("#fromStation")?.value||$("#toStation")?.value||"";
+    if(selected)selectStationOnMap(selected);
   }
   function updateStationCount(){
     const label=$("#brt3dStationCount"),sub=$("#brt3dMapSubtitle");
@@ -132,7 +200,7 @@
       const response=await fetch(API+"/api/latest?train="+encodeURIComponent(train.key),{headers:{Accept:"application/json"},cache:"no-store"});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"API error");
       if(currentTrain!==train.key)return;
-      if(!data.available||!data.report){clearMarker();$("#brt3dUpdated").textContent="এখনো কোনো রিপোর্ট নেই";$("#brt3dSpeed").textContent="—";setStatus("এই ট্রেনের কোনো যাত্রী GPS শেয়ার করেননি। বাস্তব রিপোর্ট ছাড়া ট্রেনের অবস্থান দেখানো হবে না।");return}
+      if(!data.available||!data.report){clearMarker();$("#brt3dUpdated").textContent="এখনো কোনো রিপোর্ট নেই";$("#brt3dSpeed").textContent="—";showTrainRoute(train);setStatus("লাইভ GPS রিপোর্ট নেই · পরিচিত রুট স্টেশনগুলো দেখানো হয়েছে; ট্রেনের বর্তমান অবস্থান নয়");return}
       const r=data.report,lat=Number(r.lat),lon=Number(r.lon);
       if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("Invalid coordinates");
       if(!mapReady){setStatus("ম্যাপ লোড হচ্ছে; রিপোর্ট পাওয়া গেছে…");return}
@@ -145,7 +213,7 @@
       $("#brt3dUpdated").textContent=(stale?"পুরোনো রিপোর্ট · ":"রিপোর্ট সময় · ")+age+" · accuracy "+Math.round(Number(r.accuracy_m)||0)+"m";
       $("#brt3dSpeed").textContent="—";
       setStatus(stale?"রিপোর্টটি পুরোনো — অবস্থান বর্তমান নাও হতে পারে":"বাস্তব কমিউনিটি GPS পাওয়া গেছে · অফিসিয়াল রেলওয়ে GPS নয়",!stale);
-    }catch(e){clearMarker();setStatus("কমিউনিটি GPS সার্ভারে সংযোগ করা যাচ্ছে না।");$("#brt3dUpdated").textContent="সার্ভার/নেটওয়ার্ক সমস্যা"}
+    }catch(e){clearMarker();showTrainRoute(train);setStatus("GPS সার্ভারে সংযোগ করা যাচ্ছে না · পরিচিত রুট স্টেশন দেখানো হয়েছে");$("#brt3dUpdated").textContent="সার্ভার/নেটওয়ার্ক সমস্যা"}
   }
   function start(){
     buildPanel();loadMapLibrary();
@@ -156,12 +224,14 @@
     $("#brt3dTop")?.addEventListener("click",()=>map?.easeTo({pitch:0,bearing:0,duration:700}));
     $("#brt3dLocate")?.addEventListener("click",()=>{if(marker)map?.easeTo({center:marker.getLngLat(),zoom:13,duration:700});else setStatus("এই ট্রেনের বাস্তব GPS রিপোর্ট পাওয়া যায়নি।")});
     $("#brt3dRefresh")?.addEventListener("click",()=>{loadStations();refresh()});
-    $("#gpsTrainSelect")?.addEventListener("change",()=>setTimeout(refresh,100));
+    $("#gpsTrainSelect")?.addEventListener("change",()=>{const selected=getSelected();if(selected)showTrainRoute(selected);else showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");setTimeout(refresh,100)});
+    ["#fromStation","#toStation","#boardStation"].forEach(selector=>$(selector)?.addEventListener("change",event=>selectStationOnMap(event.target.value)));
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     window.addEventListener("hashchange",()=>{if(location.hash!=="#live-map"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     setInterval(()=>{if($("#gpsTrainSelect")?.value)refresh()},30000);
     const select=$("#gpsTrainSelect");
-    if(select&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{if(select.value)refresh()}).observe(select,{childList:true});
+    if(select&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{if(select.value){const chosen=getSelected();if(chosen)showTrainRoute(chosen);refresh()}}).observe(select,{childList:true});
+    ["#fromStation","#toStation","#boardStation"].forEach(selector=>{const node=$(selector);if(node?.value)selectStationOnMap(node.value)});
     setTimeout(refresh,1800);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
