@@ -1,0 +1,5225 @@
+{
+  "schemaVersion": 1,
+  "notice": "Secondary rail.bd train-detail-page extraction, checked 2026-12-05. Independent third-party publication, not Bangladesh Railway's direct API. Only pages crawled in this batch are included; missing pages are not assumed absent. Detailed route stops are candidate timetable facts, not official verification or live GPS.",
+  "source": "https://app.rail.bd/open-data",
+  "sourcePolicy": "ODC-BY 1.0 applies to the published open-data API; this detail-page-derived stop catalogue is kept clearly attributed and secondary. Verify travel details with Bangladesh Railway before use.",
+  "checkedOn": "2026-12-05",
+  "records": [
+    {
+      "trainNameBn": "কন্টেইনার এক্সপ্রেস",
+      "trainNumber": "602",
+      "sourceUrl": "https://app.rail.bd/trains/container-express-602",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "partial",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "00:15",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "ভাওয়াল মেইল",
+      "trainNumber": "56",
+      "sourceUrl": "https://app.rail.bd/trains/bhawal-mail-56",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "দেওয়ানগঞ্জ বাজার",
+          "name": "Dewanganj Bazar",
+          "stationCode": "DEW",
+          "arrival": null,
+          "departure": "01:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "মোশারফগঞ্জ",
+          "name": "osharofganj",
+          "stationCode": "MOSHM",
+          "arrival": "01:07",
+          "departure": "01:10"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ইসলামপুর বাজার",
+          "name": "slampur Bazar",
+          "stationCode": "ISLI",
+          "arrival": "01:17",
+          "departure": "01:20"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "দুর্মুট",
+          "name": "urmuth",
+          "stationCode": "DURD",
+          "arrival": "01:31",
+          "departure": "01:34"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "মেলান্দহ বাজার",
+          "name": "elandah Bazar",
+          "stationCode": "MELM",
+          "arrival": "01:44",
+          "departure": "01:47"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "জামালপুর",
+          "name": "amalpur",
+          "stationCode": "JMLJ",
+          "arrival": "02:09",
+          "departure": "02:12"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "নান্দিনা",
+          "name": "andina",
+          "stationCode": "NANN",
+          "arrival": "02:37",
+          "departure": "02:40"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "নারুন্দি",
+          "name": "arundi",
+          "stationCode": "NARUN",
+          "arrival": "02:55",
+          "departure": "02:58"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "পিয়ারপুর",
+          "name": "iyarpur",
+          "stationCode": "PIYP",
+          "arrival": "03:09",
+          "departure": "03:12"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "ময়মনসিংহ",
+          "name": "ymensingh",
+          "stationCode": "MYMM",
+          "arrival": "03:47",
+          "departure": "03:50"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "কৃষি বিশ্ববিদ্যালয়",
+          "name": "gri Univ",
+          "stationCode": "AGRA",
+          "arrival": "04:03",
+          "departure": "04:06"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "সুতিয়াখালী",
+          "name": "utiakhali",
+          "stationCode": "SUTS",
+          "arrival": "04:12",
+          "departure": "04:15"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "ফাতেমা নগর",
+          "name": "atema Nagar",
+          "stationCode": "FATF",
+          "arrival": "04:24",
+          "departure": "04:27"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "আহমদবাড়ি",
+          "name": "hmodbari",
+          "stationCode": "AHMOA",
+          "arrival": "04:33",
+          "departure": "04:36"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "আউলিয়া নগর",
+          "name": "ulia Nagar",
+          "stationCode": "AULA",
+          "arrival": "04:43",
+          "departure": "04:46"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "ঢোলা",
+          "name": "hola",
+          "stationCode": "DHOD",
+          "arrival": "05:11",
+          "departure": "05:14"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "গফরগাঁও",
+          "name": "afargaon",
+          "stationCode": "GFGG",
+          "arrival": "05:29",
+          "departure": "05:32"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "মোশাখালী",
+          "name": "oshakhali",
+          "stationCode": "MOSM",
+          "arrival": "05:47",
+          "departure": "05:50"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "কাওরাইদ",
+          "name": "aoraid",
+          "stationCode": "KAOK",
+          "arrival": "06:04",
+          "departure": "06:07"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "শাটখামাইর",
+          "name": "hatkhamair",
+          "stationCode": "SHATS",
+          "arrival": "06:25",
+          "departure": "06:28"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "শ্রীপুর",
+          "name": "reepur",
+          "stationCode": "SRES",
+          "arrival": "06:47",
+          "departure": "06:50"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "ইজ্জতপুর",
+          "name": "jjatpur",
+          "stationCode": "IJJI",
+          "arrival": "07:23",
+          "departure": "07:26"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "রাজেন্দ্রপুর",
+          "name": "ajendrapur",
+          "stationCode": "RAJER",
+          "arrival": "07:33",
+          "departure": "07:36"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "ভাওয়াল গাজীপুর",
+          "name": "hawal Gazipur",
+          "stationCode": "BHAWB",
+          "arrival": "07:43",
+          "departure": "07:46"
+        },
+        {
+          "sequence": 25,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "07:55",
+          "departure": "07:58"
+        },
+        {
+          "sequence": 26,
+          "nameBn": "ধীরাশ্রম",
+          "name": "hirasrom",
+          "stationCode": "DHID",
+          "arrival": "08:07",
+          "departure": "08:10"
+        },
+        {
+          "sequence": 27,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "08:23",
+          "departure": "08:26"
+        },
+        {
+          "sequence": 28,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "08:35",
+          "departure": "08:38"
+        },
+        {
+          "sequence": 29,
+          "nameBn": "ঢাকা ক্যান্টনমেন্ট",
+          "name": "haka Cantonment",
+          "stationCode": "DNCD",
+          "arrival": "08:47",
+          "departure": "08:50"
+        },
+        {
+          "sequence": 30,
+          "nameBn": "তেজগাঁও",
+          "name": "ejgao",
+          "stationCode": "TEJT",
+          "arrival": "09:02",
+          "departure": "09:05"
+        },
+        {
+          "sequence": 31,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "09:20",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "যমুনা এক্সপ্রেস",
+      "trainNumber": "746",
+      "sourceUrl": "https://app.rail.bd/trains/jamuna-express-746",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "তারাকান্দি",
+          "name": "Tarakandi",
+          "stationCode": "TRK",
+          "arrival": null,
+          "departure": "02:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "সরিষাবাড়ী",
+          "name": "arishabari",
+          "stationCode": "SRIS",
+          "arrival": "02:15",
+          "departure": "02:18"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "জামালপুর",
+          "name": "amalpur",
+          "stationCode": "JMLJ",
+          "arrival": "03:06",
+          "departure": "03:11"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "নারুন্দি",
+          "name": "arundi",
+          "stationCode": "NARUN",
+          "arrival": "03:33",
+          "departure": "03:35"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "পিয়ারপুর",
+          "name": "iyarpur",
+          "stationCode": "PIYP",
+          "arrival": "03:46",
+          "departure": "03:48"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "বিদ্যাগঞ্জ",
+          "name": "idyaganj",
+          "stationCode": "BIDB",
+          "arrival": "04:01",
+          "departure": "04:03"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "ময়মনসিংহ",
+          "name": "ymensingh",
+          "stationCode": "MYMM",
+          "arrival": "04:25",
+          "departure": "04:30"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "গফরগাঁও",
+          "name": "afargaon",
+          "stationCode": "GFGG",
+          "arrival": "05:16",
+          "departure": "05:18"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "কাওরাইদ",
+          "name": "aoraid",
+          "stationCode": "KAOK",
+          "arrival": "05:42",
+          "departure": "05:45"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "শ্রীপুর",
+          "name": "reepur",
+          "stationCode": "SRES",
+          "arrival": "06:15",
+          "departure": "06:18"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "06:55",
+          "departure": "06:57"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "07:23",
+          "departure": "07:26"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "08:00",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "ময়মনসিংহ মেইল",
+      "trainNumber": "38",
+      "sourceUrl": "https://app.rail.bd/trains/mymensingh-mail-38",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ইব্রাহিমাবাদ",
+          "name": "Ibrahimabad",
+          "stationCode": "IBR",
+          "arrival": null,
+          "departure": "03:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ভূঞাপুর",
+          "name": "huapur",
+          "stationCode": "BHUB",
+          "arrival": "03:15",
+          "departure": "03:18"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "হেমনগর",
+          "name": "emnagar",
+          "stationCode": "HEMH",
+          "arrival": "03:34",
+          "departure": "03:37"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "বড়ই পটল",
+          "name": "oroi Potol",
+          "stationCode": "BOROB",
+          "arrival": "03:49",
+          "departure": "03:52"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "জগন্নাথগঞ্জ বাজার",
+          "name": "agannathgonj Bazar",
+          "stationCode": "JAGJ",
+          "arrival": "04:00",
+          "departure": "04:03"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "তারাকান্দি",
+          "name": "arakandi",
+          "stationCode": "TRKT",
+          "arrival": "04:14",
+          "departure": "04:17"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "সরিষাবাড়ী",
+          "name": "arishabari",
+          "stationCode": "SRIS",
+          "arrival": "04:47",
+          "departure": "04:50"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "বাউশি",
+          "name": "aushi",
+          "stationCode": "BAUSB",
+          "arrival": "05:05",
+          "departure": "05:08"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "জাফরশাহী",
+          "name": "aforshahi",
+          "stationCode": "JAFJ",
+          "arrival": "05:20",
+          "departure": "05:23"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "কেন্দুয়া বাজার",
+          "name": "endua Bazar",
+          "stationCode": "KENK",
+          "arrival": "05:37",
+          "departure": "05:40"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "জামালপুর",
+          "name": "amalpur",
+          "stationCode": "JMLJ",
+          "arrival": "06:32",
+          "departure": "06:35"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "নান্দিনা",
+          "name": "andina",
+          "stationCode": "NANN",
+          "arrival": "06:55",
+          "departure": "06:58"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "নারুন্দি",
+          "name": "arundi",
+          "stationCode": "NARUN",
+          "arrival": "07:09",
+          "departure": "07:12"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "পিয়ারপুর",
+          "name": "iyarpur",
+          "stationCode": "PIYP",
+          "arrival": "07:22",
+          "departure": "07:25"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "ময়মনসিংহ",
+          "name": "ymensingh",
+          "stationCode": "MYMM",
+          "arrival": "08:07",
+          "departure": "08:10"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "শম্ভুগঞ্জ",
+          "name": "hombhuganj",
+          "stationCode": "SHOMS",
+          "arrival": "08:39",
+          "departure": "08:42"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "গৌরীপুর",
+          "name": "ouripur Myn",
+          "stationCode": "GOUG",
+          "arrival": "08:57",
+          "departure": "09:00"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "ঈশ্বরগঞ্জ",
+          "name": "shwarganj",
+          "stationCode": "ISHI",
+          "arrival": "09:32",
+          "departure": "09:35"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "সোহাগী",
+          "name": "hohagi",
+          "stationCode": "SHOHS",
+          "arrival": "09:45",
+          "departure": "09:48"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "আঠারবাড়ি",
+          "name": "tharabari",
+          "stationCode": "ATHA",
+          "arrival": "10:01",
+          "departure": "10:04"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "নান্দাইল রোড",
+          "name": "andail Road",
+          "stationCode": "NANDN",
+          "arrival": "10:25",
+          "departure": "10:28"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "নীলগঞ্জ",
+          "name": "ilganj",
+          "stationCode": "NILN",
+          "arrival": "10:45",
+          "departure": "10:48"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "কিশোরগঞ্জ",
+          "name": "ishoreganj",
+          "stationCode": "KSGK",
+          "arrival": "11:02",
+          "departure": "11:05"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "গাছিহাটা",
+          "name": "achihata",
+          "stationCode": "GACG",
+          "arrival": "11:27",
+          "departure": "11:30"
+        },
+        {
+          "sequence": 25,
+          "nameBn": "মানিকখালী",
+          "name": "anikkhali",
+          "stationCode": "MANM",
+          "arrival": "11:39",
+          "departure": "11:42"
+        },
+        {
+          "sequence": 26,
+          "nameBn": "সরারচর",
+          "name": "ararchar",
+          "stationCode": "SARS",
+          "arrival": "11:57",
+          "departure": "12:00"
+        },
+        {
+          "sequence": 27,
+          "nameBn": "বাজিতপুর",
+          "name": "ajitpur",
+          "stationCode": "BJB",
+          "arrival": "12:09",
+          "departure": "12:12"
+        },
+        {
+          "sequence": 28,
+          "nameBn": "কুলিয়ারচর",
+          "name": "uliarchar",
+          "stationCode": "KULK",
+          "arrival": "12:19",
+          "departure": "12:22"
+        },
+        {
+          "sequence": 29,
+          "nameBn": "কালিকাপ্রসাদ",
+          "name": "alikaprosad",
+          "stationCode": "KALIK",
+          "arrival": "12:35",
+          "departure": "12:38"
+        },
+        {
+          "sequence": 30,
+          "nameBn": "ভৈরব বাজার জংশন",
+          "name": "hairab Bazar Junction",
+          "stationCode": "BHBB",
+          "arrival": "12:52",
+          "departure": "12:55"
+        },
+        {
+          "sequence": 31,
+          "nameBn": "আশুগঞ্জ",
+          "name": "shuganj",
+          "stationCode": "ASHA",
+          "arrival": "13:12",
+          "departure": "13:15"
+        },
+        {
+          "sequence": 32,
+          "nameBn": "ব্রাহ্মণবাড়িয়া",
+          "name": "rahmanbaria",
+          "stationCode": "BBRB",
+          "arrival": "13:34",
+          "departure": "13:37"
+        },
+        {
+          "sequence": 33,
+          "nameBn": "আখাউড়া জংশন",
+          "name": "khaura Junction",
+          "stationCode": "AKHA",
+          "arrival": "14:14",
+          "departure": "14:17"
+        },
+        {
+          "sequence": 34,
+          "nameBn": "গঙ্গাসাগর",
+          "name": "angashagor",
+          "stationCode": "GANG",
+          "arrival": "14:32",
+          "departure": "14:35"
+        },
+        {
+          "sequence": 35,
+          "nameBn": "ইমামবাড়ি",
+          "name": "mambari",
+          "stationCode": "IMAI",
+          "arrival": "14:43",
+          "departure": "14:46"
+        },
+        {
+          "sequence": 36,
+          "nameBn": "কসবা",
+          "name": "uasba",
+          "stationCode": "QASQ",
+          "arrival": "14:54",
+          "departure": "14:57"
+        },
+        {
+          "sequence": 37,
+          "nameBn": "মন্দভাগ",
+          "name": "ondobag",
+          "stationCode": "MONDM",
+          "arrival": "15:05",
+          "departure": "15:08"
+        },
+        {
+          "sequence": 38,
+          "nameBn": "শশীদল",
+          "name": "hashidal",
+          "stationCode": "SHASS",
+          "arrival": "15:15",
+          "departure": "15:18"
+        },
+        {
+          "sequence": 39,
+          "nameBn": "রাজাপুর",
+          "name": "ajapur",
+          "stationCode": "RAJAR",
+          "arrival": "15:26",
+          "departure": "15:29"
+        },
+        {
+          "sequence": 40,
+          "nameBn": "সদর রসুলপুর",
+          "name": "hodor Roshulpur",
+          "stationCode": "SHODS",
+          "arrival": "15:40",
+          "departure": "15:43"
+        },
+        {
+          "sequence": 41,
+          "nameBn": "কুমিল্লা",
+          "name": "umilla",
+          "stationCode": "CMLC",
+          "arrival": "15:51",
+          "departure": "15:54"
+        },
+        {
+          "sequence": 42,
+          "nameBn": "লালমাই",
+          "name": "almai",
+          "stationCode": "LALML",
+          "arrival": "16:11",
+          "departure": "16:14"
+        },
+        {
+          "sequence": 43,
+          "nameBn": "লাকসাম জং",
+          "name": "aksam Jn",
+          "stationCode": "LKML",
+          "arrival": "16:27",
+          "departure": "16:30"
+        },
+        {
+          "sequence": 44,
+          "nameBn": "নাঙ্গলকোট",
+          "name": "angalkot",
+          "stationCode": "NAKN",
+          "arrival": "17:05",
+          "departure": "17:08"
+        },
+        {
+          "sequence": 45,
+          "nameBn": "হাসানপুর",
+          "name": "asanpur",
+          "stationCode": "HASH",
+          "arrival": "17:15",
+          "departure": "17:18"
+        },
+        {
+          "sequence": 46,
+          "nameBn": "গুণবতী",
+          "name": "unoboti",
+          "stationCode": "GUNOG",
+          "arrival": "17:28",
+          "departure": "17:31"
+        },
+        {
+          "sequence": 47,
+          "nameBn": "ফেনী জংশন",
+          "name": "eni Junction",
+          "stationCode": "FENF",
+          "arrival": "17:46",
+          "departure": "17:49"
+        },
+        {
+          "sequence": 48,
+          "nameBn": "ফাজিলপুর",
+          "name": "ajilpur",
+          "stationCode": "FAJF",
+          "arrival": "18:05",
+          "departure": "18:08"
+        },
+        {
+          "sequence": 49,
+          "nameBn": "মুহুরীগঞ্জ",
+          "name": "uhuriganj",
+          "stationCode": "MUHM",
+          "arrival": "18:14",
+          "departure": "18:17"
+        },
+        {
+          "sequence": 50,
+          "nameBn": "চিনকি আস্তানা",
+          "name": "hinki Astana",
+          "stationCode": "CHINC",
+          "arrival": "18:27",
+          "departure": "18:30"
+        },
+        {
+          "sequence": 51,
+          "nameBn": "বড়াটকিয়া",
+          "name": "aratkia",
+          "stationCode": "BARAB",
+          "arrival": "18:54",
+          "departure": "18:57"
+        },
+        {
+          "sequence": 52,
+          "nameBn": "সীতাকুণ্ড",
+          "name": "hitakundo",
+          "stationCode": "SHIS",
+          "arrival": "19:12",
+          "departure": "19:15"
+        },
+        {
+          "sequence": 53,
+          "nameBn": "কুমিরা",
+          "name": "umira",
+          "stationCode": "KUMIK",
+          "arrival": "19:31",
+          "departure": "19:34"
+        },
+        {
+          "sequence": 54,
+          "nameBn": "ভাটিয়ারী",
+          "name": "hatiari",
+          "stationCode": "BQMB",
+          "arrival": "19:45",
+          "departure": "19:48"
+        },
+        {
+          "sequence": 55,
+          "nameBn": "পাহাড়তলী",
+          "name": "ahartoli",
+          "stationCode": "PAHP",
+          "arrival": "20:00",
+          "departure": "20:03"
+        },
+        {
+          "sequence": 56,
+          "nameBn": "চট্টগ্রাম",
+          "name": "Chattogram",
+          "stationCode": "CTG",
+          "arrival": "20:20",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "উত্তরা এক্সপ্রেস",
+      "trainNumber": "32",
+      "sourceUrl": "https://app.rail.bd/trains/uttara-32",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
+          "arrival": null,
+          "departure": "03:20"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ভবানীপুর",
+          "name": "hobanipur",
+          "stationCode": "BHOBB",
+          "arrival": "03:27",
+          "departure": "03:30"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ফুলবাড়ী",
+          "name": "ulbari",
+          "stationCode": "FLBF",
+          "arrival": "03:48",
+          "departure": "03:51"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "বিরামপুর",
+          "name": "irampur",
+          "stationCode": "BRPB",
+          "arrival": "04:02",
+          "departure": "04:05"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "পাঁচবিবি",
+          "name": "\\_APanchbibi",
+          "stationCode": "PCH",
+          "arrival": "04:38",
+          "departure": "04:41"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "জয়পুরহাট",
+          "name": "oypurhat",
+          "stationCode": "JPTJ",
+          "arrival": "04:52",
+          "departure": "04:55"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "জামালগঞ্জ",
+          "name": "amalganj",
+          "stationCode": "JAMJ",
+          "arrival": "05:10",
+          "departure": "05:13"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "আক্কেলপুর",
+          "name": "kkelpur",
+          "stationCode": "AKLA",
+          "arrival": "05:21",
+          "departure": "05:24"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "জাফরপুর",
+          "name": "aforpur",
+          "stationCode": "JAFOJ",
+          "arrival": "05:32",
+          "departure": "05:35"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "তিলকপুর",
+          "name": "ilokpur",
+          "stationCode": "TILOT",
+          "arrival": "05:42",
+          "departure": "05:45"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "সান্তাহার জংশন",
+          "name": "antahar Junction",
+          "stationCode": "SNTS",
+          "arrival": "05:57",
+          "departure": "06:00"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "রানী নগর",
+          "name": "ani Nagar",
+          "stationCode": "RANR",
+          "arrival": "06:21",
+          "departure": "06:24"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "শাহাগোলা",
+          "name": "hahagola",
+          "stationCode": "SHA3S",
+          "arrival": "06:32",
+          "departure": "06:35"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "আত্রাই",
+          "name": "trai",
+          "stationCode": "ATRA",
+          "arrival": "06:44",
+          "departure": "06:47"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "বিরকুটশা",
+          "name": "irkutsha",
+          "stationCode": "BIRKB",
+          "arrival": "06:57",
+          "departure": "07:00"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "মাধনগর",
+          "name": "adhnagar",
+          "stationCode": "MADM",
+          "arrival": "07:04",
+          "departure": "07:07"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "নলডাঙ্গাহাট",
+          "name": "oldangarhat",
+          "stationCode": "NOLDN",
+          "arrival": "07:12",
+          "departure": "07:15"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "বাসুদেবপুর",
+          "name": "ashudebpur",
+          "stationCode": "BASB",
+          "arrival": "07:23",
+          "departure": "07:26"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "নাটোর",
+          "name": "atore",
+          "stationCode": "NATN",
+          "arrival": "07:32",
+          "departure": "07:35"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "ইয়াসিনপুর",
+          "name": "asinpur",
+          "stationCode": "YASY",
+          "arrival": "07:57",
+          "departure": "08:00"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "মালঞ্চি",
+          "name": "alonchi",
+          "stationCode": "MALM",
+          "arrival": "08:07",
+          "departure": "08:10"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "আব্দুলপুর জংশন",
+          "name": "bdulpur Junction",
+          "stationCode": "ABRA",
+          "arrival": "08:17",
+          "departure": "08:20"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "লোকমানপুর",
+          "name": "okmanpur",
+          "stationCode": "LOKL",
+          "arrival": "08:44",
+          "departure": "08:47"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "আড়ানি",
+          "name": "rani",
+          "stationCode": "ARAA",
+          "arrival": "08:53",
+          "departure": "08:56"
+        },
+        {
+          "sequence": 25,
+          "nameBn": "নন্দীগাছি",
+          "name": "andigachi",
+          "stationCode": "NAN",
+          "arrival": "09:13",
+          "departure": "09:16"
+        },
+        {
+          "sequence": 26,
+          "nameBn": "সারদা রোড",
+          "name": "ardah Road",
+          "stationCode": "SARDS",
+          "arrival": "09:23",
+          "departure": "09:26"
+        },
+        {
+          "sequence": 27,
+          "nameBn": "হরিয়ান",
+          "name": "oryan",
+          "stationCode": "HORYH",
+          "arrival": "09:35",
+          "departure": "09:38"
+        },
+        {
+          "sequence": 28,
+          "nameBn": "রাজশাহী বিশ্ববিদ্যালয়",
+          "name": "aj Univ",
+          "stationCode": "RAJUR",
+          "arrival": "09:43",
+          "departure": "09:46"
+        },
+        {
+          "sequence": 29,
+          "nameBn": "রাজশাহী",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
+          "arrival": "10:00",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "কন্টেইনার এক্সপ্রেস",
+      "trainNumber": "604",
+      "sourceUrl": "https://app.rail.bd/trains/container-express-604",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "partial",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "04:30"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "সিজিপিওয়াই",
+          "name": "CGPY (সিজিপিওয়াই)",
+          "stationCode": "CGP",
+          "arrival": "14:15",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "ঢাকা-নারায়ণগঞ্জ কমিউটার",
+      "trainNumber": "1102",
+      "sourceUrl": "https://app.rail.bd/trains/danrg-04-30-1102",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "04:30"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "গেন্ডারিয়া",
+          "name": "endaria",
+          "stationCode": "GNZG",
+          "arrival": "04:35",
+          "departure": "04:38"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "শ্যামপুর বড়ইতলা",
+          "name": "hyampur Baraitala",
+          "stationCode": "SHBRS",
+          "arrival": "04:41",
+          "departure": "04:44"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "পাগলা",
+          "name": "agla",
+          "stationCode": "PAGLAP",
+          "arrival": "04:48",
+          "departure": "04:51"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "ফতুল্লা",
+          "name": "atulla",
+          "stationCode": "FLAF",
+          "arrival": "04:57",
+          "departure": "05:00"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "চাষাঢ়া",
+          "name": "hashara",
+          "stationCode": "CAHC",
+          "arrival": "05:07",
+          "departure": "05:10"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "নারায়ণগঞ্জ",
+          "name": "Narayanganj",
+          "stationCode": "NARA",
+          "arrival": "05:25",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "বলাকা কমিউটার",
+      "trainNumber": "49",
+      "sourceUrl": "https://app.rail.bd/trains/balaka-commuter-49",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "04:45"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "তেজগাঁও",
+          "name": "ejgao",
+          "stationCode": "TEJT",
+          "arrival": "04:53",
+          "departure": "04:56"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "05:10",
+          "departure": "05:13"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "05:21",
+          "departure": "05:24"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "05:38",
+          "departure": "05:41"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "রাজেন্দ্রপুর",
+          "name": "ajendrapur",
+          "stationCode": "RAJER",
+          "arrival": "05:54",
+          "departure": "05:57"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "শ্রীপুর",
+          "name": "reepur",
+          "stationCode": "SRES",
+          "arrival": "06:13",
+          "departure": "06:16"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "শাটখামাইর",
+          "name": "hatkhamair",
+          "stationCode": "SHATS",
+          "arrival": "06:28",
+          "departure": "06:31"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "কাওরাইদ",
+          "name": "aoraid",
+          "stationCode": "KAOK",
+          "arrival": "06:48",
+          "departure": "06:51"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "মোশাখালী",
+          "name": "oshakhali",
+          "stationCode": "MOSM",
+          "arrival": "07:04",
+          "departure": "07:07"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "গফরগাঁও",
+          "name": "afargaon",
+          "stationCode": "GFGG",
+          "arrival": "07:19",
+          "departure": "07:22"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ঢোলা",
+          "name": "hola",
+          "stationCode": "DHOD",
+          "arrival": "07:35",
+          "departure": "07:38"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "আউলিয়া নগর",
+          "name": "ulia Nagar",
+          "stationCode": "AULA",
+          "arrival": "07:45",
+          "departure": "07:48"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "ফাতেমা নগর",
+          "name": "atema Nagar",
+          "stationCode": "FATF",
+          "arrival": "08:05",
+          "departure": "08:08"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "ময়মনসিংহ",
+          "name": "ymensingh",
+          "stationCode": "MYMM",
+          "arrival": "08:32",
+          "departure": "08:35"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "গৌরীপুর",
+          "name": "ouripur Myn",
+          "stationCode": "GOUG",
+          "arrival": "09:17",
+          "departure": "09:20"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "শ্যামগঞ্জ",
+          "name": "hyamgonj",
+          "stationCode": "SHYS",
+          "arrival": "09:43",
+          "departure": "09:46"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "জলসুকা",
+          "name": "alsuka",
+          "stationCode": "JALJ",
+          "arrival": "09:58",
+          "departure": "10:01"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "পূর্বধলা",
+          "name": "urbadhola",
+          "stationCode": "PURP",
+          "arrival": "10:09",
+          "departure": "10:12"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "জারিয়াঝাঞ্জেল",
+          "name": "Jariajhanzile",
+          "stationCode": "JAR",
+          "arrival": "10:40",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "বরেন্দ্র এক্সপ্রেস",
+      "trainNumber": "732",
+      "sourceUrl": "https://app.rail.bd/trains/barendra-express-732",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "চিলাহাটি",
+          "name": "Chilahati",
+          "stationCode": "CHL",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ডোমার",
+          "name": "omar",
+          "stationCode": "DOMD",
+          "arrival": "05:18",
+          "departure": "05:21"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "নীলফামারী",
+          "name": "ilphamari",
+          "stationCode": "NLPN",
+          "arrival": "05:36",
+          "departure": "05:39"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "সৈয়দপুর",
+          "name": "aidpur",
+          "stationCode": "SAIS",
+          "arrival": "06:04",
+          "departure": "06:08"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "arbatipur Junction",
+          "stationCode": "PRBP",
+          "arrival": "06:25",
+          "departure": "06:45"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "ফুলবাড়ী",
+          "name": "ulbari",
+          "stationCode": "FLBF",
+          "arrival": "07:03",
+          "departure": "07:06"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "বিরামপুর",
+          "name": "irampur",
+          "stationCode": "BRPB",
+          "arrival": "07:17",
+          "departure": "07:20"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "হিলি",
+          "name": "ili",
+          "stationCode": "HILH",
+          "arrival": "07:33",
+          "departure": "07:36"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "পাঁচবিবি",
+          "name": "\\_APanchbibi",
+          "stationCode": "PCH",
+          "arrival": "07:45",
+          "departure": "07:47"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "জয়পুরহাট",
+          "name": "oypurhat",
+          "stationCode": "JPTJ",
+          "arrival": "07:58",
+          "departure": "08:01"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "আক্কেলপুর",
+          "name": "kkelpur",
+          "stationCode": "AKLA",
+          "arrival": "08:15",
+          "departure": "08:17"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "সান্তাহার জংশন",
+          "name": "antahar Junction",
+          "stationCode": "SNTS",
+          "arrival": "08:40",
+          "departure": "08:45"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "আহসানগঞ্জ",
+          "name": "hsanganj",
+          "stationCode": "AHMA",
+          "arrival": "09:07",
+          "departure": "09:10"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "মাধনগর",
+          "name": "adhnagar",
+          "stationCode": "MADM",
+          "arrival": "09:19",
+          "departure": "09:21"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "নাটোর",
+          "name": "atore",
+          "stationCode": "NATN",
+          "arrival": "09:32",
+          "departure": "09:35"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "আব্দুলপুর জংশন",
+          "name": "bdulpur Junction",
+          "stationCode": "ABRA",
+          "arrival": "09:55",
+          "departure": "10:15"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "রাজশাহী",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
+          "arrival": "11:10",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "চন্দনা কমিউটার",
+      "trainNumber": "121",
+      "sourceUrl": "https://app.rail.bd/trains/chandana-com-121",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "partial",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "রাজবাড়ী",
+          "name": "Rajbari",
+          "stationCode": "RJB",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ভাঙ্গা জংশন",
+          "name": "Bhanga Junction",
+          "stationCode": "BGM",
+          "arrival": "06:15",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "কন্টেইনার এক্সপ্রেস",
+      "trainNumber": "601",
+      "sourceUrl": "https://app.rail.bd/trains/container-express-601",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "partial",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "সিজিপিওয়াই",
+          "name": "CGPY (সিজিপিওয়াই)",
+          "stationCode": "CGP",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "14:30",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "ঢাকা মেইল / কমিউটার",
+      "trainNumber": "99",
+      "sourceUrl": "https://app.rail.bd/trains/dhaka-com-99",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঈশ্বরদী জংশন",
+          "name": "Ishwardi Junction",
+          "stationCode": "ISW",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "মাঝগ্রাম",
+          "name": "ajhgram",
+          "stationCode": "MAJM",
+          "arrival": "05:09",
+          "departure": "05:12"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "মুলাডুলি",
+          "name": "uladhuli",
+          "stationCode": "MULM",
+          "arrival": "05:20",
+          "departure": "05:23"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "গফুরাবাদ",
+          "name": "ofurabad",
+          "stationCode": "GOFG",
+          "arrival": "05:32",
+          "departure": "05:35"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "চাটমোহর",
+          "name": "hatmohar",
+          "stationCode": "CGBC",
+          "arrival": "05:42",
+          "departure": "05:45"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "গুয়াখাড়া",
+          "name": "uakhara",
+          "stationCode": "GUAG",
+          "arrival": "05:53",
+          "departure": "05:56"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "ভাঙ্গুড়া",
+          "name": "hangura",
+          "stationCode": "BHANB",
+          "arrival": "06:03",
+          "departure": "06:06"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "বড়াল ব্রিজ",
+          "name": "oral Bridge",
+          "stationCode": "BDGB",
+          "arrival": "06:11",
+          "departure": "06:14"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "শরৎ নগর",
+          "name": "harat Nagar",
+          "stationCode": "SHARS",
+          "arrival": "06:19",
+          "departure": "06:22"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "দিলপাশার",
+          "name": "ilpashar",
+          "stationCode": "DILD",
+          "arrival": "06:28",
+          "departure": "06:31"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "লাহিড়ী মোহনপুর",
+          "name": "ahiri Mohonpur",
+          "stationCode": "LAHL",
+          "arrival": "06:38",
+          "departure": "06:41"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "উল্লাপাড়া",
+          "name": "llapara",
+          "stationCode": "ULPU",
+          "arrival": "06:49",
+          "departure": "06:52"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "শলপ",
+          "name": "holop",
+          "stationCode": "SHOLS",
+          "arrival": "06:59",
+          "departure": "07:02"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "জামতৈল",
+          "name": "amtoil",
+          "stationCode": "JMDJ",
+          "arrival": "07:10",
+          "departure": "07:13"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "শহীদ এম মনসুর আলী",
+          "name": "M Monsur Ali",
+          "stationCode": "SHSH",
+          "arrival": "07:21",
+          "departure": "07:24"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "সয়দাবাদ",
+          "name": "oydabad",
+          "stationCode": "SOYS",
+          "arrival": "07:36",
+          "departure": "07:39"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "ইব্রাহিমাবাদ",
+          "name": "brahimabad",
+          "stationCode": "IBRI",
+          "arrival": "07:50",
+          "departure": "07:53"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "টাঙ্গাইল",
+          "name": "angail",
+          "stationCode": "TGLT",
+          "arrival": "08:29",
+          "departure": "08:32"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "সোনালিয়া করটিয়া",
+          "name": "orotia",
+          "stationCode": "KORK",
+          "arrival": "08:42",
+          "departure": "08:45"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "মহেরা",
+          "name": "ohera",
+          "stationCode": "MOHEM",
+          "arrival": "08:54",
+          "departure": "08:57"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "মির্জাপুর",
+          "name": "irzapur",
+          "stationCode": "MRZM",
+          "arrival": "09:08",
+          "departure": "09:11"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "মাওচাক",
+          "name": "owchak",
+          "stationCode": "MOWM",
+          "arrival": "09:32",
+          "departure": "09:35"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "09:54",
+          "departure": "09:57"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "10:24",
+          "departure": "10:27"
+        },
+        {
+          "sequence": 25,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "10:34",
+          "departure": "10:37"
+        },
+        {
+          "sequence": 26,
+          "nameBn": "তেজগাঁও",
+          "name": "ejgao",
+          "stationCode": "TEJT",
+          "arrival": "10:50",
+          "departure": "10:53"
+        },
+        {
+          "sequence": 27,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "11:05",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "জামালপুর কমিউটার",
+      "trainNumber": "52",
+      "sourceUrl": "https://app.rail.bd/trains/jamalpur-commuter-52",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "দেওয়ানগঞ্জ বাজার",
+          "name": "Dewanganj Bazar",
+          "stationCode": "DEW",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ইসলামপুর বাজার",
+          "name": "slampur Bazar",
+          "stationCode": "ISLI",
+          "arrival": "05:11",
+          "departure": "05:14"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "দুর্মুট",
+          "name": "urmuth",
+          "stationCode": "DURD",
+          "arrival": "05:22",
+          "departure": "05:25"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "মেলান্দহ বাজার",
+          "name": "elandah Bazar",
+          "stationCode": "MELM",
+          "arrival": "05:34",
+          "departure": "05:37"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "জামালপুর",
+          "name": "amalpur",
+          "stationCode": "JMLJ",
+          "arrival": "05:53",
+          "departure": "05:56"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "নান্দিনা",
+          "name": "andina",
+          "stationCode": "NANN",
+          "arrival": "06:08",
+          "departure": "06:11"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "নারুন্দি",
+          "name": "arundi",
+          "stationCode": "NARUN",
+          "arrival": "06:22",
+          "departure": "06:25"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "পিয়ারপুর",
+          "name": "iyarpur",
+          "stationCode": "PIYP",
+          "arrival": "06:35",
+          "departure": "06:38"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "বিদ্দাগঞ্জ",
+          "name": "iddaganj",
+          "stationCode": "BIDDB",
+          "arrival": "06:51",
+          "departure": "06:54"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "ময়মনসিংহ",
+          "name": "ymensingh",
+          "stationCode": "MYMM",
+          "arrival": "07:17",
+          "departure": "07:20"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "আউলিয়া নগর",
+          "name": "ulia Nagar",
+          "stationCode": "AULA",
+          "arrival": "07:49",
+          "departure": "07:52"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ঢোলা",
+          "name": "hola",
+          "stationCode": "DHOD",
+          "arrival": "07:58",
+          "departure": "08:01"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "গফরগাঁও",
+          "name": "afargaon",
+          "stationCode": "GFGG",
+          "arrival": "08:13",
+          "departure": "08:16"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "মোশাখালী",
+          "name": "oshakhali",
+          "stationCode": "MOSM",
+          "arrival": "08:27",
+          "departure": "08:30"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "কাওরাইদ",
+          "name": "aoraid",
+          "stationCode": "KAOK",
+          "arrival": "08:42",
+          "departure": "08:45"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "শ্রীপুর",
+          "name": "reepur",
+          "stationCode": "SRES",
+          "arrival": "09:20",
+          "departure": "09:23"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "09:48",
+          "departure": "09:51"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "10:10",
+          "departure": "10:13"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "10:20",
+          "departure": "10:23"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "তেজগাঁও",
+          "name": "ejgao",
+          "stationCode": "TEJT",
+          "arrival": "10:35",
+          "departure": "10:38"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "10:50",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "মেঘনা এক্সপ্রেস",
+      "trainNumber": "730",
+      "sourceUrl": "https://app.rail.bd/trains/meghna-express-730",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "চাঁদপুর",
+          "name": "Chandpur",
+          "stationCode": "CHP",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "চাঁদপুর কোর্ট",
+          "name": "handpur Court",
+          "stationCode": "CHANC",
+          "arrival": "05:05",
+          "departure": "05:07"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "মধু রোড",
+          "name": "odhu Road",
+          "stationCode": "MODM",
+          "arrival": "05:22",
+          "departure": "05:24"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "হাজীগঞ্জ",
+          "name": "ajiganj",
+          "stationCode": "MJMH",
+          "arrival": "05:35",
+          "departure": "05:37"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "মেহের",
+          "name": "eher",
+          "stationCode": "MEHM",
+          "arrival": "05:50",
+          "departure": "05:52"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "চিতোশী রোড",
+          "name": "hitoshi Road",
+          "stationCode": "CHITC",
+          "arrival": "06:04",
+          "departure": "06:06"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "লাকসাম জং",
+          "name": "aksam Jn",
+          "stationCode": "LKML",
+          "arrival": "06:20",
+          "departure": "06:40"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "নাঙ্গলকোট",
+          "name": "angalkot",
+          "stationCode": "NAKN",
+          "arrival": "06:54",
+          "departure": "06:56"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "হাসানপুর",
+          "name": "asanpur",
+          "stationCode": "HASH",
+          "arrival": "07:03",
+          "departure": "07:05"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "ফেনী জংশন",
+          "name": "eni Junction",
+          "stationCode": "FENF",
+          "arrival": "07:27",
+          "departure": "07:30"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "কুমিরা",
+          "name": "umira",
+          "stationCode": "KUMIK",
+          "arrival": "08:30",
+          "departure": "08:32"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "চট্টগ্রাম",
+          "name": "Chattogram",
+          "stationCode": "CTG",
+          "arrival": "09:00",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "তিতাস কমিউটার",
+      "trainNumber": "33",
+      "sourceUrl": "https://app.rail.bd/trains/titash-commuter-33",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "আখাউড়া জংশন",
+          "name": "Akhaura Junction",
+          "stationCode": "AKH",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "পাগাছোং",
+          "name": "aghachong",
+          "stationCode": "PAGP",
+          "arrival": "05:09",
+          "departure": "05:12"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ব্রাহ্মণবাড়িয়া",
+          "name": "rahmanbaria",
+          "stationCode": "BBRB",
+          "arrival": "05:20",
+          "departure": "05:23"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "আশুগঞ্জ",
+          "name": "shuganj",
+          "stationCode": "ASHA",
+          "arrival": "05:37",
+          "departure": "05:40"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "ভৈরব বাজার জংশন",
+          "name": "hairab Bazar Junction",
+          "stationCode": "BHBB",
+          "arrival": "05:47",
+          "departure": "05:50"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "দৌলতকান্দি",
+          "name": "oulatkandi",
+          "stationCode": "DOULD",
+          "arrival": "05:55",
+          "departure": "05:58"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "শ্রীনিধি",
+          "name": "hrinidhi",
+          "stationCode": "SHRS",
+          "arrival": "06:04",
+          "departure": "06:07"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "মেথিকান্দা",
+          "name": "ethikanda",
+          "stationCode": "METM",
+          "arrival": "06:12",
+          "departure": "06:15"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "খানবাড়ি",
+          "name": "hanbari",
+          "stationCode": "KHAK",
+          "arrival": "06:25",
+          "departure": "06:28"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "আমিরগঞ্জ",
+          "name": "mirganj",
+          "stationCode": "AMIRA",
+          "arrival": "06:33",
+          "departure": "06:36"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "নরসিংদী",
+          "name": "arsingdi",
+          "stationCode": "NRDN",
+          "arrival": "06:42",
+          "departure": "06:45"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ঘোড়াশাল ফ্ল্যাগ",
+          "name": "horashal Flag",
+          "stationCode": "GHORG",
+          "arrival": "07:00",
+          "departure": "07:03"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "আড়িখোলা",
+          "name": "rikhola",
+          "stationCode": "ARIA",
+          "arrival": "07:13",
+          "departure": "07:16"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "পুবাইল",
+          "name": "ubail",
+          "stationCode": "PUBP",
+          "arrival": "07:27",
+          "departure": "07:30"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "07:42",
+          "departure": "07:45"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "07:53",
+          "departure": "07:56"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "তেজগাঁও",
+          "name": "ejgao",
+          "stationCode": "TEJT",
+          "arrival": "08:17",
+          "departure": "08:20"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "08:35",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "তুরাগ অরুণা কমিউটার",
+      "trainNumber": "1001",
+      "sourceUrl": "https://app.rail.bd/trains/turag-aruna-1001",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "05:20",
+          "departure": "05:23"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "05:32",
+          "departure": "05:35"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
+          "arrival": "06:00",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "তুরাগ কমিউটার-1",
+      "trainNumber": null,
+      "sourceUrl": "https://app.rail.bd/trains/turag-commuter-1",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "partial",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "05:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "জয়দেবপুর",
+          "name": "Joydebpur",
+          "stationCode": "JYD",
+          "arrival": "06:00",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "জয়দেবপুর কমিউটার-1",
+      "trainNumber": null,
+      "sourceUrl": "https://app.rail.bd/trains/joydebpur-commuter-1--20",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "partial",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "05:25"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "জয়দেবপুর",
+          "name": "Joydebpur",
+          "stationCode": "JYD",
+          "arrival": "06:25",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "জয়দেবপুর কমিউটার অরুণা",
+      "trainNumber": "2001",
+      "sourceUrl": "https://app.rail.bd/trains/joydevpur-com-aruna-2001",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "05:25"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "05:45",
+          "departure": "05:48"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "05:57",
+          "departure": "06:00"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "Joydebpur Junction",
+          "stationCode": "JOY",
+          "arrival": "06:25",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "দেওয়ানগঞ্জ কমিউটার",
+      "trainNumber": "47",
+      "sourceUrl": "https://app.rail.bd/trains/dewanganj-commuter-47",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "05:40"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "তেজগাঁও",
+          "name": "ejgao",
+          "stationCode": "TEJT",
+          "arrival": "05:48",
+          "departure": "05:51"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "06:04",
+          "departure": "06:07"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "টঙ্গী জংশন",
+          "name": "ongi Junction",
+          "stationCode": "TNGT",
+          "arrival": "06:15",
+          "departure": "06:18"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "06:33",
+          "departure": "06:36"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "শ্রীপুর",
+          "name": "reepur",
+          "stationCode": "SRES",
+          "arrival": "07:09",
+          "departure": "07:12"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "কাওরাইদ",
+          "name": "aoraid",
+          "stationCode": "KAOK",
+          "arrival": "07:41",
+          "departure": "07:44"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "মোশাখালী",
+          "name": "oshakhali",
+          "stationCode": "MOSM",
+          "arrival": "07:57",
+          "departure": "08:00"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "গফরগাঁও",
+          "name": "afargaon",
+          "stationCode": "GFGG",
+          "arrival": "08:11",
+          "departure": "08:14"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "ময়মনসিংহ",
+          "name": "ymensingh",
+          "stationCode": "MYMM",
+          "arrival": "09:14",
+          "departure": "09:17"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "বিদ্দাগঞ্জ",
+          "name": "iddaganj",
+          "stationCode": "BIDDB",
+          "arrival": "09:36",
+          "departure": "09:39"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "পিয়ারপুর",
+          "name": "iyarpur",
+          "stationCode": "PIYP",
+          "arrival": "09:49",
+          "departure": "09:52"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "নারুন্দি",
+          "name": "arundi",
+          "stationCode": "NARUN",
+          "arrival": "10:02",
+          "departure": "10:05"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "নান্দিনা",
+          "name": "andina",
+          "stationCode": "NANN",
+          "arrival": "10:15",
+          "departure": "10:18"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "জামালপুর",
+          "name": "amalpur",
+          "stationCode": "JMLJ",
+          "arrival": "10:30",
+          "departure": "10:33"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "মেলান্দহ বাজার",
+          "name": "elandah Bazar",
+          "stationCode": "MELM",
+          "arrival": "10:48",
+          "departure": "10:51"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "দুর্মুট",
+          "name": "urmuth",
+          "stationCode": "DURD",
+          "arrival": "11:00",
+          "departure": "11:03"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "ইসলামপুর বাজার",
+          "name": "slampur Bazar",
+          "stationCode": "ISLI",
+          "arrival": "11:11",
+          "departure": "11:14"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "দেওয়ানগঞ্জ বাজার",
+          "name": "Dewanganj Bazar",
+          "stationCode": "DEW",
+          "arrival": "11:50",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "নারায়ণগঞ্জ-ঢাকা কমিউটার",
+      "trainNumber": "1101",
+      "sourceUrl": "https://app.rail.bd/trains/nrgda-05-45-1101",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "নারায়ণগঞ্জ",
+          "name": "Narayanganj",
+          "stationCode": "NARA",
+          "arrival": null,
+          "departure": "05:45"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "চাষাঢ়া",
+          "name": "hashara",
+          "stationCode": "CAHC",
+          "arrival": "05:47",
+          "departure": "05:50"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ফতুল্লা",
+          "name": "atulla",
+          "stationCode": "FLAF",
+          "arrival": "05:57",
+          "departure": "06:00"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "পাগলা",
+          "name": "agla",
+          "stationCode": "PAGLAP",
+          "arrival": "06:02",
+          "departure": "06:05"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "শ্যামপুর বড়ইতলা",
+          "name": "hyampur Baraitala",
+          "stationCode": "SHBRS",
+          "arrival": "06:09",
+          "departure": "06:12"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "গেন্ডারিয়া",
+          "name": "endaria",
+          "stationCode": "GNZG",
+          "arrival": "06:21",
+          "departure": "06:24"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "06:35",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "শৈকত এক্সপ্রেস",
+      "trainNumber": "821",
+      "sourceUrl": "https://app.rail.bd/trains/shaikat-express-821",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "চট্টগ্রাম",
+          "name": "Chattogram",
+          "stationCode": "CTG",
+          "arrival": null,
+          "departure": "05:50"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ষোলশহর",
+          "name": "holoshohor",
+          "stationCode": "SHOS",
+          "arrival": "06:00",
+          "departure": "06:02"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "জনালী হাট",
+          "name": "anali Hat",
+          "stationCode": "JANJ",
+          "arrival": "06:14",
+          "departure": "06:16"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "পটিয়া",
+          "name": "atiya",
+          "stationCode": "PATIP",
+          "arrival": "06:40",
+          "departure": "06:42"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "দোহাজারী",
+          "name": "ohazari",
+          "stationCode": "DOHD",
+          "arrival": "07:04",
+          "departure": "07:06"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "সাতকানিয়া",
+          "name": "atkania",
+          "stationCode": "SATKS",
+          "arrival": "07:17",
+          "departure": "07:19"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "হারবাং",
+          "name": null,
+          "stationCode": "HARHARBANG",
+          "arrival": "07:56",
+          "departure": "07:59"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "চকোরিয়া",
+          "name": "hakaria",
+          "stationCode": "CKRC",
+          "arrival": "08:10",
+          "departure": "08:12"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "ডুলাহাজারা",
+          "name": "ulahazara",
+          "stationCode": "DULD",
+          "arrival": "08:33",
+          "departure": "08:35"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "রামু",
+          "name": "amu",
+          "stationCode": "RMUR",
+          "arrival": "09:06",
+          "departure": "09:08"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "কক্সবাজার",
+          "name": "Cox’s Bazar",
+          "stationCode": "COX",
+          "arrival": "09:25",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "বনলতা এক্সপ্রেস",
+      "trainNumber": "792",
+      "sourceUrl": "https://app.rail.bd/trains/banalata-express-792",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "চাঁপাইনবাবগঞ্জ",
+          "name": "Chapainawabganj",
+          "stationCode": "CPN",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "রাজশাহী",
+          "name": "ajshahi",
+          "stationCode": "RJQR",
+          "arrival": "06:50",
+          "departure": "07:00"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "11:35",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "চট্টলা এক্সপ্রেস",
+      "trainNumber": "801",
+      "sourceUrl": "https://app.rail.bd/trains/chattala-express-801",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "চট্টগ্রাম",
+          "name": "Chattogram",
+          "stationCode": "CTG",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "কুমিরা",
+          "name": "umira",
+          "stationCode": "KUMIK",
+          "arrival": "06:26",
+          "departure": "06:28"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ফেনী জংশন",
+          "name": "eni Junction",
+          "stationCode": "FENF",
+          "arrival": "07:28",
+          "departure": "07:31"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "হাসানপুর",
+          "name": "asanpur",
+          "stationCode": "HASH",
+          "arrival": "07:52",
+          "departure": "07:54"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "নাঙ্গলকোট",
+          "name": "angalkot",
+          "stationCode": "NAKN",
+          "arrival": "08:02",
+          "departure": "08:04"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "লাকসাম জং",
+          "name": "aksam Jn",
+          "stationCode": "LKML",
+          "arrival": "08:17",
+          "departure": "08:20"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "কুমিল্লা",
+          "name": "umilla",
+          "stationCode": "CMLC",
+          "arrival": "08:41",
+          "departure": "08:44"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "শশীদল",
+          "name": "hashidal",
+          "stationCode": "SHASS",
+          "arrival": "09:05",
+          "departure": "09:07"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "কসবা",
+          "name": "uasba",
+          "stationCode": "QASQ",
+          "arrival": "09:39",
+          "departure": "09:41"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "আখাউড়া জংশন",
+          "name": "khaura Junction",
+          "stationCode": "AKHA",
+          "arrival": "10:05",
+          "departure": "10:08"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "ব্রাহ্মণবাড়িয়া",
+          "name": "rahmanbaria",
+          "stationCode": "BBRB",
+          "arrival": "10:26",
+          "departure": "10:29"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ভৈরব বাজার জংশন",
+          "name": "hairab Bazar Junction",
+          "stationCode": "BHBB",
+          "arrival": "10:50",
+          "departure": "10:53"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "মেথিকান্দা",
+          "name": "ethikanda",
+          "stationCode": "METM",
+          "arrival": "11:08",
+          "departure": "11:10"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "নরসিংদী",
+          "name": "arsingdi",
+          "stationCode": "NRDN",
+          "arrival": "11:27",
+          "departure": "11:30"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "12:10",
+          "departure": "12:13"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "12:40",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "চিলাহাটি এক্সপ্রেস",
+      "trainNumber": "806",
+      "sourceUrl": "https://app.rail.bd/trains/chilahati-express-806",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "চিলাহাটি",
+          "name": "Chilahati",
+          "stationCode": "CHL",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ডোমার",
+          "name": "omar",
+          "stationCode": "DOMD",
+          "arrival": "06:18",
+          "departure": "06:21"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "নীলফামারী",
+          "name": "ilphamari",
+          "stationCode": "NLPN",
+          "arrival": "06:37",
+          "departure": "06:40"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "সৈয়দপুর",
+          "name": "aidpur",
+          "stationCode": "SAIS",
+          "arrival": "06:59",
+          "departure": "07:04"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "arbatipur Junction",
+          "stationCode": "PRBP",
+          "arrival": "07:20",
+          "departure": "07:30"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "ফুলবাড়ী",
+          "name": "ulbari",
+          "stationCode": "FLBF",
+          "arrival": "07:48",
+          "departure": "07:50"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "বিরামপুর",
+          "name": "irampur",
+          "stationCode": "BRPB",
+          "arrival": "08:01",
+          "departure": "08:03"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "জয়পুরহাট",
+          "name": "oypurhat",
+          "stationCode": "JPTJ",
+          "arrival": "08:32",
+          "departure": "08:35"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "আক্কেলপুর",
+          "name": "kkelpur",
+          "stationCode": "AKLA",
+          "arrival": "08:46",
+          "departure": "08:48"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "সান্তাহার জংশন",
+          "name": "antahar Junction",
+          "stationCode": "SNTS",
+          "arrival": "09:15",
+          "departure": "09:20"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "নাটোর",
+          "name": "atore",
+          "stationCode": "NATN",
+          "arrival": "10:01",
+          "departure": "10:04"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "আজিম নগর",
+          "name": "zim Nagar",
+          "stationCode": "AZIA",
+          "arrival": "10:28",
+          "departure": "10:30"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "ঈশ্বরদী বাইপাস",
+          "name": "\\_BIshwardi Bypass",
+          "stationCode": "ISW",
+          "arrival": "10:39",
+          "departure": "10:41"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "13:52",
+          "departure": "13:55"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "14:55",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "ধূমকেতু এক্সপ্রেস",
+      "trainNumber": "769",
+      "sourceUrl": "https://app.rail.bd/trains/dhumketu-express-769",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "06:23",
+          "departure": "06:28"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "06:51",
+          "departure": "06:53"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "টাঙ্গাইল",
+          "name": "angail",
+          "stationCode": "TGLT",
+          "arrival": "07:47",
+          "departure": "07:49"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "ইব্রাহিমাবাদ",
+          "name": "brahimabad",
+          "stationCode": "IBRI",
+          "arrival": "08:09",
+          "departure": "08:11"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "শহীদ এম মনসুর আলী",
+          "name": "M Monsur Ali",
+          "stationCode": "SHSH",
+          "arrival": "08:27",
+          "departure": "08:30"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "জামতৈল",
+          "name": "amtoil",
+          "stationCode": "JMDJ",
+          "arrival": "08:38",
+          "departure": "08:44"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "উল্লাপাড়া",
+          "name": "llapara",
+          "stationCode": "ULPU",
+          "arrival": "08:56",
+          "departure": "08:59"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "বড়াল ব্রিজ",
+          "name": "oral Bridge",
+          "stationCode": "BDGB",
+          "arrival": "09:28",
+          "departure": "09:31"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "চাটমোহর",
+          "name": "hatmohar",
+          "stationCode": "CGBC",
+          "arrival": "09:44",
+          "departure": "09:47"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "ঈশ্বরদী বাইপাস",
+          "name": "\\_BIshwardi Bypass",
+          "stationCode": "ISW",
+          "arrival": "10:12",
+          "departure": "10:15"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "আব্দুলপুর জংশন",
+          "name": "bdulpur Junction",
+          "stationCode": "ABRA",
+          "arrival": "10:33",
+          "departure": "10:36"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "আড়ানি",
+          "name": "rani",
+          "stationCode": "ARAA",
+          "arrival": "10:47",
+          "departure": "10:49"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "রাজশাহী",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
+          "arrival": "11:40",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "দোলনচাঁপা এক্সপ্রেস",
+      "trainNumber": "768",
+      "sourceUrl": "https://app.rail.bd/trains/dolonchapa-express-768",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "পঞ্চগড় (বীর মুক্তিযোদ্ধা সিরাজুল ইসলাম)",
+          "name": "Panchagarh (Bir Muktijoddha Sirajul Islam)",
+          "stationCode": "PCH",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "কিসমত",
+          "name": "ismat",
+          "stationCode": "KISK",
+          "arrival": "06:21",
+          "departure": "06:24"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "রুহিয়া",
+          "name": "uhea",
+          "stationCode": "RUR",
+          "arrival": "06:33",
+          "departure": "06:35"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "ঠাকুরগাঁও রোড",
+          "name": "hakurgaon Road",
+          "stationCode": "TKHT",
+          "arrival": "06:51",
+          "departure": "06:54"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "ভোমরাদহ",
+          "name": "homradah",
+          "stationCode": "BFAB",
+          "arrival": "07:13",
+          "departure": "07:15"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "পীরগঞ্জ",
+          "name": "\\_PPirganj",
+          "stationCode": "PRD",
+          "arrival": "07:25",
+          "departure": "07:27"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "সেতাবগঞ্জ",
+          "name": "etabganj",
+          "stationCode": "SETS",
+          "arrival": "07:43",
+          "departure": "07:46"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "দিনাজপুর",
+          "name": "inajpur",
+          "stationCode": "DNJD",
+          "arrival": "08:21",
+          "departure": "08:31"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "চিরিরবন্দর",
+          "name": "hirirbandar",
+          "stationCode": "CHIC",
+          "arrival": "08:50",
+          "departure": "08:52"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "arbatipur Junction",
+          "stationCode": "PRBP",
+          "arrival": "09:15",
+          "departure": "09:40"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "খোলাহাটি",
+          "name": "holahati",
+          "stationCode": "KHOLK",
+          "arrival": "09:52",
+          "departure": "09:55"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "বদরগঞ্জ",
+          "name": "adarganj",
+          "stationCode": "BDRB",
+          "arrival": "10:05",
+          "departure": "10:08"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "রংপুর",
+          "name": "angpur",
+          "stationCode": "RNPR",
+          "arrival": "10:35",
+          "departure": "10:40"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "কাউনিয়া জংশন",
+          "name": "aunia Junction",
+          "stationCode": "KUNK",
+          "arrival": "11:05",
+          "departure": "11:25"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "পীরগাছা",
+          "name": "irgacha",
+          "stationCode": "PIRP",
+          "arrival": "11:42",
+          "departure": "11:45"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "বামনডাঙ্গা",
+          "name": "amondanga",
+          "stationCode": "BAMOB",
+          "arrival": "12:04",
+          "departure": "12:07"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "গাইবান্ধা",
+          "name": "aibandha",
+          "stationCode": "GIBG",
+          "arrival": "12:52",
+          "departure": "12:57"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "বাদিয়াখালী",
+          "name": "adiakhali",
+          "stationCode": "BADIB",
+          "arrival": "13:13",
+          "departure": "13:33"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "বোনারপাড়া জংশন",
+          "name": "onarpara Junction",
+          "stationCode": "BONB",
+          "arrival": "13:43",
+          "departure": "13:48"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "মহিমাগঞ্জ",
+          "name": "ahimaganj",
+          "stationCode": "MAHIM",
+          "arrival": "13:57",
+          "departure": "14:00"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "সোনাতলা",
+          "name": "onatola",
+          "stationCode": "SONAS",
+          "arrival": "14:10",
+          "departure": "14:12"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "বগুড়া",
+          "name": "ogura",
+          "stationCode": "BGRB",
+          "arrival": "14:49",
+          "departure": "15:05"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "তালোড়া",
+          "name": "alora",
+          "stationCode": "TALOT",
+          "arrival": "15:43",
+          "departure": "15:46"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "সান্তাহার জংশন",
+          "name": "Santahar Junction",
+          "stationCode": "SNT",
+          "arrival": "16:15",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "জাহানাবাদ এক্সপ্রেস",
+      "trainNumber": "825",
+      "sourceUrl": "https://app.rail.bd/trains/jahanabad-express-825",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "খুলনা",
+          "name": "Khulna",
+          "stationCode": "KLN",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "নওয়াপাড়া",
+          "name": "oapara",
+          "stationCode": "NBRN",
+          "arrival": "06:33",
+          "departure": "06:36"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "সিঙ্গিয়া",
+          "name": "ingia",
+          "stationCode": "SINS",
+          "arrival": "06:51",
+          "departure": "06:53"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "নড়াইল",
+          "name": "arail",
+          "stationCode": "NARN",
+          "arrival": "07:13",
+          "departure": "07:16"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "লোহাগোড়া",
+          "name": "ohagora",
+          "stationCode": "LOHAL",
+          "arrival": "07:29",
+          "departure": "07:31"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "কাশিয়ানী জংশন",
+          "name": "ashiani Junction",
+          "stationCode": "KSHK",
+          "arrival": "07:41",
+          "departure": "07:44"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "ভাঙ্গা জংশন",
+          "name": "hanga Junction",
+          "stationCode": "BGMB",
+          "arrival": "08:13",
+          "departure": "08:16"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "09:45",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "লালমনি এক্সপ্রেস",
+      "trainNumber": "64",
+      "sourceUrl": "https://app.rail.bd/trains/lalmoni-com-2-64",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "খোলাহাটি",
+          "name": "holahati",
+          "stationCode": "KHOLK",
+          "arrival": "06:09",
+          "departure": "06:12"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "বদরগঞ্জ",
+          "name": "adarganj",
+          "stationCode": "BDRB",
+          "arrival": "06:22",
+          "departure": "06:25"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "শ্যামপুর",
+          "name": "hyampur",
+          "stationCode": "SHYAS",
+          "arrival": "06:37",
+          "departure": "06:40"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "রংপুর",
+          "name": "angpur",
+          "stationCode": "RNPR",
+          "arrival": "06:54",
+          "departure": "06:57"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "মীরবাগ",
+          "name": "irbagh",
+          "stationCode": "MIRM",
+          "arrival": "07:12",
+          "departure": "07:15"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "কাউনিয়া জংশন",
+          "name": "aunia Junction",
+          "stationCode": "KUNK",
+          "arrival": "07:38",
+          "departure": "07:41"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "তিস্তা জংশন",
+          "name": "eesta Junction",
+          "stationCode": "TEET",
+          "arrival": "07:59",
+          "departure": "08:02"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "মহেন্দ্রনগর",
+          "name": "ahendranagar",
+          "stationCode": "MAHM",
+          "arrival": "08:12",
+          "departure": "08:15"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "লালমনিরহাট",
+          "name": "Lalmonirhat",
+          "stationCode": "LAL",
+          "arrival": "08:30",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "মহানন্দা এক্সপ্রেস",
+      "trainNumber": "16",
+      "sourceUrl": "https://app.rail.bd/trains/mahananda-dn-16",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "রোহানপুর",
+          "name": "Rohanpur",
+          "stationCode": "ROH",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "গোলাবাড়ি",
+          "name": "olabari",
+          "stationCode": "GOLG",
+          "arrival": "06:07",
+          "departure": "06:10"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "নাচোল",
+          "name": "achole",
+          "stationCode": "NACN",
+          "arrival": "06:17",
+          "departure": "06:20"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "নিজামপুর",
+          "name": "izampur",
+          "stationCode": "NIZN",
+          "arrival": "06:26",
+          "departure": "06:29"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "আমনুরা জং",
+          "name": "mnura Jn",
+          "stationCode": "AMNA",
+          "arrival": "06:38",
+          "departure": "06:41"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "ললিতনগর",
+          "name": "olitnagar",
+          "stationCode": "LOLL",
+          "arrival": "07:02",
+          "departure": "07:05"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "কাকনহাট",
+          "name": "akonhat",
+          "stationCode": "KAKK",
+          "arrival": "07:12",
+          "departure": "07:15"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "চব্বিশ নগর",
+          "name": "habbish Nagar",
+          "stationCode": "CHABC",
+          "arrival": "07:21",
+          "departure": "07:24"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "শীতলাই",
+          "name": "hitolai",
+          "stationCode": "SHITS",
+          "arrival": "07:31",
+          "departure": "07:34"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "রাজশাহী কোর্ট",
+          "name": "\\_CRajshahi Court",
+          "stationCode": "RJQ",
+          "arrival": "07:41",
+          "departure": "07:44"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "রাজশাহী",
+          "name": "ajshahi",
+          "stationCode": "RJQR",
+          "arrival": "07:52",
+          "departure": "07:55"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "রাজশাহী বিশ্ববিদ্যালয়",
+          "name": "aj Univ",
+          "stationCode": "RAJUR",
+          "arrival": "08:08",
+          "departure": "08:11"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "হরিয়ান",
+          "name": "oryan",
+          "stationCode": "HORYH",
+          "arrival": "08:16",
+          "departure": "08:19"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "সারদা রোড",
+          "name": "ardah Road",
+          "stationCode": "SARDS",
+          "arrival": "08:27",
+          "departure": "08:30"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "নন্দীগাছি",
+          "name": "andigachi",
+          "stationCode": "NAN",
+          "arrival": "08:45",
+          "departure": "08:48"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "আড়ানি",
+          "name": "rani",
+          "stationCode": "ARAA",
+          "arrival": "08:58",
+          "departure": "09:01"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "লোকমানপুর",
+          "name": "okmanpur",
+          "stationCode": "LOKL",
+          "arrival": "09:07",
+          "departure": "09:10"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "আব্দুলপুর জংশন",
+          "name": "bdulpur Junction",
+          "stationCode": "ABRA",
+          "arrival": "09:17",
+          "departure": "09:20"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "আজিম নগর",
+          "name": "zim Nagar",
+          "stationCode": "AZIA",
+          "arrival": "09:27",
+          "departure": "09:30"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "ঈশ্বরদী জংশন",
+          "name": "shwardi Junction",
+          "stationCode": "ISWI",
+          "arrival": "09:42",
+          "departure": "09:45"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "পাকশী",
+          "name": "aksey",
+          "stationCode": "PAKP",
+          "arrival": "10:12",
+          "departure": "10:15"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "ভেড়ামারা",
+          "name": "heramara",
+          "stationCode": "BRMB",
+          "arrival": "10:25",
+          "departure": "10:28"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "মিরপুর",
+          "name": "irpur",
+          "stationCode": "MIRPM",
+          "arrival": "10:38",
+          "departure": "10:41"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "পোড়াদহ জং",
+          "name": "oradah Jn",
+          "stationCode": "PORP",
+          "arrival": "10:51",
+          "departure": "10:54"
+        },
+        {
+          "sequence": 25,
+          "nameBn": "হালসা",
+          "name": "alsa",
+          "stationCode": "HALH",
+          "arrival": "11:03",
+          "departure": "11:06"
+        },
+        {
+          "sequence": 26,
+          "nameBn": "আলমডাঙ্গা",
+          "name": "lamdanga",
+          "stationCode": "ALMA",
+          "arrival": "11:14",
+          "departure": "11:17"
+        },
+        {
+          "sequence": 27,
+          "nameBn": "মুন্সিগঞ্জ (চুয়াডাঙ্গা)",
+          "name": "unshiganj (Chuadanga)",
+          "stationCode": "MUNM",
+          "arrival": "11:24",
+          "departure": "11:27"
+        },
+        {
+          "sequence": 28,
+          "nameBn": "মোমিনপুর",
+          "name": "ominpur",
+          "stationCode": "MOMM",
+          "arrival": "11:32",
+          "departure": "11:35"
+        },
+        {
+          "sequence": 29,
+          "nameBn": "চুয়াডাঙ্গা",
+          "name": "huadanga",
+          "stationCode": "CDGC",
+          "arrival": "11:41",
+          "departure": "11:44"
+        },
+        {
+          "sequence": 30,
+          "nameBn": "জয়রামপুর",
+          "name": "oyrampur",
+          "stationCode": "JOYRJ",
+          "arrival": "11:55",
+          "departure": "11:58"
+        },
+        {
+          "sequence": 31,
+          "nameBn": "দর্শনা হল্ট",
+          "name": "arshana Halt",
+          "stationCode": "DRSD",
+          "arrival": "12:08",
+          "departure": "12:11"
+        },
+        {
+          "sequence": 32,
+          "nameBn": "উথলী",
+          "name": "tholi",
+          "stationCode": "UTHU",
+          "arrival": "12:18",
+          "departure": "12:21"
+        },
+        {
+          "sequence": 33,
+          "nameBn": "আনসারবাড়িয়া",
+          "name": "nsarbaria",
+          "stationCode": "ANSA",
+          "arrival": "12:26",
+          "departure": "12:29"
+        },
+        {
+          "sequence": 34,
+          "nameBn": "সফদারপুর",
+          "name": "afdarpur",
+          "stationCode": "SAFS",
+          "arrival": "12:37",
+          "departure": "12:40"
+        },
+        {
+          "sequence": 35,
+          "nameBn": "কোট চাঁদপুর",
+          "name": "ot Chandpur",
+          "stationCode": "KOTK",
+          "arrival": "12:48",
+          "departure": "12:51"
+        },
+        {
+          "sequence": 36,
+          "nameBn": "সুন্দরপুর",
+          "name": "hundarpur",
+          "stationCode": "SHUS",
+          "arrival": "12:58",
+          "departure": "13:01"
+        },
+        {
+          "sequence": 37,
+          "nameBn": "মুবারকগঞ্জ",
+          "name": "ubarakganj",
+          "stationCode": "MUBM",
+          "arrival": "13:07",
+          "departure": "13:10"
+        },
+        {
+          "sequence": 38,
+          "nameBn": "বড়বাজার",
+          "name": "arobazar",
+          "stationCode": "BAROB",
+          "arrival": "13:57",
+          "departure": "14:00"
+        },
+        {
+          "sequence": 39,
+          "nameBn": "যশোর ক্যান্ট",
+          "name": "ashore Cantt",
+          "stationCode": "JASJ",
+          "arrival": "14:27",
+          "departure": "14:30"
+        },
+        {
+          "sequence": 40,
+          "nameBn": "যশোর জংশন",
+          "name": "ashore Junction",
+          "stationCode": "JSHJ",
+          "arrival": "14:39",
+          "departure": "14:42"
+        },
+        {
+          "sequence": 41,
+          "nameBn": "সিঙ্গিয়া",
+          "name": "ingia",
+          "stationCode": "SINS",
+          "arrival": "14:59",
+          "departure": "15:02"
+        },
+        {
+          "sequence": 42,
+          "nameBn": "নওয়াপাড়া",
+          "name": "oapara",
+          "stationCode": "NBRN",
+          "arrival": "15:16",
+          "departure": "15:19"
+        },
+        {
+          "sequence": 43,
+          "nameBn": "বেজেরডাঙ্গা",
+          "name": "ejerdanga",
+          "stationCode": "BEJB",
+          "arrival": "15:31",
+          "departure": "15:34"
+        },
+        {
+          "sequence": 44,
+          "nameBn": "ফুলতলা",
+          "name": "ultola",
+          "stationCode": "FULTF",
+          "arrival": "15:40",
+          "departure": "15:43"
+        },
+        {
+          "sequence": 45,
+          "nameBn": "দৌলতপুর",
+          "name": "aulatpur",
+          "stationCode": "DLPD",
+          "arrival": "15:55",
+          "departure": "15:58"
+        },
+        {
+          "sequence": 46,
+          "nameBn": "খুলনা",
+          "name": "Khulna",
+          "stationCode": "KLN",
+          "arrival": "16:40",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "সাগরদাঁড়ি এক্সপ্রেস",
+      "trainNumber": "762",
+      "sourceUrl": "https://app.rail.bd/trains/sagardari-express-762",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "রাজশাহী",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "আব্দুলপুর জংশন",
+          "name": "bdulpur Junction",
+          "stationCode": "ABRA",
+          "arrival": "06:40",
+          "departure": "06:42"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ঈশ্বরদী জংশন",
+          "name": "shwardi Junction",
+          "stationCode": "ISWI",
+          "arrival": "07:05",
+          "departure": "07:15"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "ভেড়ামারা",
+          "name": "heramara",
+          "stationCode": "BRMB",
+          "arrival": "07:38",
+          "departure": "07:40"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "পোড়াদহ জংশন",
+          "name": "oradaha Junction",
+          "stationCode": "PRDP",
+          "arrival": "08:00",
+          "departure": "08:05"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "আলমডাঙ্গা",
+          "name": "lamdanga",
+          "stationCode": "ALMA",
+          "arrival": "08:24",
+          "departure": "08:26"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "চুয়াডাঙ্গা",
+          "name": "huadanga",
+          "stationCode": "CDGC",
+          "arrival": "08:42",
+          "departure": "08:45"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "দর্শনা হল্ট",
+          "name": "arshana Halt",
+          "stationCode": "DRSD",
+          "arrival": "09:05",
+          "departure": "09:07"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "কোটচাঁদপুর",
+          "name": "otchandpur",
+          "stationCode": "KTCK",
+          "arrival": "09:28",
+          "departure": "09:30"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "মুবারকগঞ্জ",
+          "name": "ubarakganj",
+          "stationCode": "MUBM",
+          "arrival": "09:48",
+          "departure": "09:50"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "যশোর জংশন",
+          "name": "ashore Junction",
+          "stationCode": "JSHJ",
+          "arrival": "10:25",
+          "departure": "10:30"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "নওয়াপাড়া",
+          "name": "oapara",
+          "stationCode": "NBRN",
+          "arrival": "11:00",
+          "departure": "11:02"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "খুলনা",
+          "name": "Khulna",
+          "stationCode": "KLN",
+          "arrival": "12:10",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "সিরাজগঞ্জ এক্সপ্রেস",
+      "trainNumber": "775",
+      "sourceUrl": "https://app.rail.bd/trains/sirajganj-express-775",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "সিরাজগঞ্জ বাজার",
+          "name": "Sirajganj Bazar",
+          "stationCode": "SRJ",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "সিরাজগঞ্জ রায়পুর",
+          "name": "irajganjraipur",
+          "stationCode": "SIRAS",
+          "arrival": "06:08",
+          "departure": "06:10"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "জামতৈল",
+          "name": "amtoil",
+          "stationCode": "JMDJ",
+          "arrival": "06:25",
+          "departure": "06:45"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "শহীদ এম মনসুর আলী",
+          "name": "M Monsur Ali",
+          "stationCode": "SHSH",
+          "arrival": "06:53",
+          "departure": "06:56"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "সয়দাবাদ",
+          "name": "oydabad",
+          "stationCode": "SOYS",
+          "arrival": "07:03",
+          "departure": "07:06"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "ইব্রাহিমাবাদ",
+          "name": "brahimabad",
+          "stationCode": "IBRI",
+          "arrival": "07:18",
+          "departure": "07:20"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "টাঙ্গাইল",
+          "name": "angail",
+          "stationCode": "TGLT",
+          "arrival": "07:40",
+          "departure": "07:48"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "মির্জাপুর",
+          "name": "irzapur",
+          "stationCode": "MRZM",
+          "arrival": "08:12",
+          "departure": "08:12"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "হাই-টেক সিটি",
+          "name": "-Hi-Tech City",
+          "stationCode": "HI",
+          "arrival": "08:31",
+          "departure": "08:33"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "জয়দেবপুর জংশন",
+          "name": "oydebpur Junction",
+          "stationCode": "JOYJ",
+          "arrival": "09:14",
+          "departure": "09:17"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "09:43",
+          "departure": "09:46"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "10:15",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "উপকূল এক্সপ্রেস",
+      "trainNumber": "711",
+      "sourceUrl": "https://app.rail.bd/trains/upakul-express-711",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "নোয়াখালী",
+          "name": "Noakhali",
+          "stationCode": "NOA",
+          "arrival": null,
+          "departure": "06:00"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "মাইজদী কোর্ট",
+          "name": "aijdee Court",
+          "stationCode": "MJZM",
+          "arrival": "06:07",
+          "departure": "06:09"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "চৌমুহনী",
+          "name": "houmuhani",
+          "stationCode": "CHOUC",
+          "arrival": "06:23",
+          "departure": "06:25"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "বাজরা",
+          "name": "ajra",
+          "stationCode": "BAJB",
+          "arrival": "06:34",
+          "departure": "06:36"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "সোনাইমুড়ী",
+          "name": "onaimuri",
+          "stationCode": "SONS",
+          "arrival": "06:45",
+          "departure": "06:47"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "নাথেরপেটুয়া",
+          "name": "atherpetua",
+          "stationCode": "NATHN",
+          "arrival": "07:00",
+          "departure": "07:02"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "লাকসাম জং",
+          "name": "aksam Jn",
+          "stationCode": "LKML",
+          "arrival": "07:25",
+          "departure": "07:30"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "কুমিল্লা",
+          "name": "umilla",
+          "stationCode": "CMLC",
+          "arrival": "07:52",
+          "departure": "07:54"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "কসবা",
+          "name": "uasba",
+          "stationCode": "QASQ",
+          "arrival": "08:24",
+          "departure": "08:26"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "আখাউড়া জংশন",
+          "name": "khaura Junction",
+          "stationCode": "AKHA",
+          "arrival": "08:50",
+          "departure": "08:53"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "ব্রাহ্মণবাড়িয়া",
+          "name": "rahmanbaria",
+          "stationCode": "BBRB",
+          "arrival": "09:11",
+          "departure": "09:15"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "আশুগঞ্জ",
+          "name": "shuganj",
+          "stationCode": "ASHA",
+          "arrival": "09:30",
+          "departure": "09:32"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "নরসিংদী",
+          "name": "arsingdi",
+          "stationCode": "NRDN",
+          "arrival": "10:05",
+          "departure": "10:07"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "10:47",
+          "departure": "10:50"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "11:20",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "বগুড়া কমিউটার",
+      "trainNumber": "20",
+      "sourceUrl": "https://app.rail.bd/trains/bogura-com-20",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "লালমনিরহাট",
+          "name": "Lalmonirhat",
+          "stationCode": "LAL",
+          "arrival": null,
+          "departure": "06:10"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "মহেন্দ্রনগর",
+          "name": "ahendranagar",
+          "stationCode": "MAHM",
+          "arrival": "06:14",
+          "departure": "06:17"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "তিস্তা জংশন",
+          "name": "eesta Junction",
+          "stationCode": "TEET",
+          "arrival": "06:27",
+          "departure": "06:30"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "কাউনিয়া জংশন",
+          "name": "aunia Junction",
+          "stationCode": "KUNK",
+          "arrival": "06:40",
+          "departure": "06:43"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "অন্নদা নগর",
+          "name": "nnoda Nagar",
+          "stationCode": "ONNO",
+          "arrival": "06:57",
+          "departure": "07:00"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "পীরগাছা",
+          "name": "irgacha",
+          "stationCode": "PIRP",
+          "arrival": "07:10",
+          "departure": "07:13"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "চৌধুরানী",
+          "name": "howdhurani",
+          "stationCode": "CHOWC",
+          "arrival": "07:21",
+          "departure": "07:24"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "হাসানগঞ্জ",
+          "name": "asanganj",
+          "stationCode": "HASAH",
+          "arrival": "07:30",
+          "departure": "07:33"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "বামনডাঙ্গা",
+          "name": "amondanga",
+          "stationCode": "BAMOB",
+          "arrival": "07:39",
+          "departure": "07:42"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "নলডাঙ্গা",
+          "name": "oldanga",
+          "stationCode": "NOLN",
+          "arrival": "07:51",
+          "departure": "07:54"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "কামারপাড়া",
+          "name": "amarpara",
+          "stationCode": "KAMK",
+          "arrival": "08:02",
+          "departure": "08:05"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "কুপতলা",
+          "name": "uptola",
+          "stationCode": "KUPK",
+          "arrival": "08:12",
+          "departure": "08:15"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "গাইবান্ধা",
+          "name": "aibandha",
+          "stationCode": "GIBG",
+          "arrival": "08:24",
+          "departure": "08:27"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "ত্রিমোহনী",
+          "name": "rimohini",
+          "stationCode": "TRIT",
+          "arrival": "08:37",
+          "departure": "08:40"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "বাদিয়াখালী",
+          "name": "adiakhali",
+          "stationCode": "BADIB",
+          "arrival": "08:47",
+          "departure": "08:50"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "বোনারপাড়া জংশন",
+          "name": "onarpara Junction",
+          "stationCode": "BONB",
+          "arrival": "08:59",
+          "departure": "09:02"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "মহিমাগঞ্জ",
+          "name": "ahimaganj",
+          "stationCode": "MAHIM",
+          "arrival": "09:20",
+          "departure": "09:23"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "সোনাতলা",
+          "name": "onatola",
+          "stationCode": "SONAS",
+          "arrival": "09:37",
+          "departure": "09:40"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "ভেলুরপাড়া",
+          "name": "elurpara",
+          "stationCode": "VELV",
+          "arrival": "09:49",
+          "departure": "09:52"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "সৈয়দ আহমেদ কলেজ",
+          "name": "ayedahmed College",
+          "stationCode": "SAYS",
+          "arrival": "09:59",
+          "departure": "10:02"
+        },
+        {
+          "sequence": 21,
+          "nameBn": "সুখানপুকুর",
+          "name": "ukhanpukur",
+          "stationCode": "SUKS",
+          "arrival": "10:06",
+          "departure": "10:09"
+        },
+        {
+          "sequence": 22,
+          "nameBn": "গাবতলী",
+          "name": "abtoli",
+          "stationCode": "GABG",
+          "arrival": "10:17",
+          "departure": "10:20"
+        },
+        {
+          "sequence": 23,
+          "nameBn": "বগুড়া",
+          "name": "ogura",
+          "stationCode": "BGRB",
+          "arrival": "10:43",
+          "departure": "10:46"
+        },
+        {
+          "sequence": 24,
+          "nameBn": "কাহালু",
+          "name": "ahalu",
+          "stationCode": "KAHK",
+          "arrival": "11:01",
+          "departure": "11:04"
+        },
+        {
+          "sequence": 25,
+          "nameBn": "পাঁচপীর মাজার",
+          "name": "achpirmazar",
+          "stationCode": "PACHP",
+          "arrival": "11:10",
+          "departure": "11:13"
+        },
+        {
+          "sequence": 26,
+          "nameBn": "তালোড়া",
+          "name": "alora",
+          "stationCode": "TALOT",
+          "arrival": "11:20",
+          "departure": "11:23"
+        },
+        {
+          "sequence": 27,
+          "nameBn": "আলতাফ নগর",
+          "name": "ltaf Nagar",
+          "stationCode": "ALTA",
+          "arrival": "11:38",
+          "departure": "11:41"
+        },
+        {
+          "sequence": 28,
+          "nameBn": "নসরতপুর",
+          "name": "oshrotpur",
+          "stationCode": "NOSN",
+          "arrival": "11:48",
+          "departure": "11:51"
+        },
+        {
+          "sequence": 29,
+          "nameBn": "আদমদীঘি",
+          "name": "damdighi",
+          "stationCode": "ADAA",
+          "arrival": "11:56",
+          "departure": "11:59"
+        },
+        {
+          "sequence": 30,
+          "nameBn": "সান্তাহার জংশন",
+          "name": "Santahar Junction",
+          "stationCode": "SNT",
+          "arrival": "12:15",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "রামসাগর এক্সপ্রেস",
+      "trainNumber": "59",
+      "sourceUrl": "https://app.rail.bd/trains/ramsagar-59",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "বোনারপাড়া জংশন",
+          "name": "Bonarpara Junction",
+          "stationCode": "BON",
+          "arrival": null,
+          "departure": "06:10"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "বাদিয়াখালী",
+          "name": "adiakhali",
+          "stationCode": "BADIB",
+          "arrival": "06:18",
+          "departure": "06:21"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ত্রিমোহনী",
+          "name": "rimohini",
+          "stationCode": "TRIT",
+          "arrival": "06:28",
+          "departure": "06:31"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "গাইবান্ধা",
+          "name": "aibandha",
+          "stationCode": "GIBG",
+          "arrival": "06:38",
+          "departure": "06:41"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "কুপতলা",
+          "name": "uptola",
+          "stationCode": "KUPK",
+          "arrival": "06:53",
+          "departure": "06:56"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "কামারপাড়া",
+          "name": "amarpara",
+          "stationCode": "KAMK",
+          "arrival": "07:03",
+          "departure": "07:06"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "নলডাঙ্গা",
+          "name": "oldanga",
+          "stationCode": "NOLN",
+          "arrival": "07:14",
+          "departure": "07:17"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "বামনডাঙ্গা",
+          "name": "amondanga",
+          "stationCode": "BAMOB",
+          "arrival": "07:24",
+          "departure": "07:27"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "হাসানগঞ্জ",
+          "name": "asanganj",
+          "stationCode": "HASAH",
+          "arrival": "07:51",
+          "departure": "07:54"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "চৌধুরানী",
+          "name": "howdhurani",
+          "stationCode": "CHOWC",
+          "arrival": "08:00",
+          "departure": "08:03"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "পীরগাছা",
+          "name": "irgacha",
+          "stationCode": "PIRP",
+          "arrival": "08:12",
+          "departure": "08:15"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "অন্নদা নগর",
+          "name": "nnoda Nagar",
+          "stationCode": "ONNO",
+          "arrival": "08:25",
+          "departure": "08:28"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "কাউনিয়া জংশন",
+          "name": "aunia Junction",
+          "stationCode": "KUNK",
+          "arrival": "08:37",
+          "departure": "08:40"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "মীরবাগ",
+          "name": "irbagh",
+          "stationCode": "MIRM",
+          "arrival": "09:07",
+          "departure": "09:10"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "রংপুর",
+          "name": "angpur",
+          "stationCode": "RNPR",
+          "arrival": "09:22",
+          "departure": "09:25"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "শ্যামপুর",
+          "name": "hyampur",
+          "stationCode": "SHYAS",
+          "arrival": "09:40",
+          "departure": "09:43"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "আউলিয়াগঞ্জ",
+          "name": "uliaganj",
+          "stationCode": "AULIA",
+          "arrival": "09:49",
+          "departure": "09:52"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "বদরগঞ্জ",
+          "name": "adarganj",
+          "stationCode": "BDRB",
+          "arrival": "09:58",
+          "departure": "10:01"
+        },
+        {
+          "sequence": 19,
+          "nameBn": "খোলাহাটি",
+          "name": "holahati",
+          "stationCode": "KHOLK",
+          "arrival": "10:19",
+          "departure": "10:22"
+        },
+        {
+          "sequence": 20,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "Parbatipur Junction",
+          "stationCode": "PRB",
+          "arrival": "10:40",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "বেতনা কমিউটার",
+      "trainNumber": "53",
+      "sourceUrl": "https://app.rail.bd/trains/betona-com-53",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "খুলনা",
+          "name": "Khulna",
+          "stationCode": "KLN",
+          "arrival": null,
+          "departure": "06:15"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "দৌলতপুর",
+          "name": "aulatpur",
+          "stationCode": "DLPD",
+          "arrival": "06:24",
+          "departure": "06:27"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "নওয়াপাড়া",
+          "name": "oapara",
+          "stationCode": "NBRN",
+          "arrival": "06:49",
+          "departure": "06:52"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "সিঙ্গিয়া",
+          "name": "ingia",
+          "stationCode": "SINS",
+          "arrival": "07:05",
+          "departure": "07:08"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "যশোর জংশন",
+          "name": "ashore Junction",
+          "stationCode": "JSHJ",
+          "arrival": "07:23",
+          "departure": "07:26"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "ঝিকরগাছা",
+          "name": "hikargacha",
+          "stationCode": "JHDJ",
+          "arrival": "07:45",
+          "departure": "07:48"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "নাভারণ",
+          "name": "avaron",
+          "stationCode": "NAVN",
+          "arrival": "08:05",
+          "departure": "08:08"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "বেনাপোল",
+          "name": "Benapole",
+          "stationCode": "BEN",
+          "arrival": "08:30",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "কালনী এক্সপ্রেস",
+      "trainNumber": "774",
+      "sourceUrl": "https://app.rail.bd/trains/kalni-express-774",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "সিলেট",
+          "name": "Sylhet",
+          "stationCode": "SYL",
+          "arrival": null,
+          "departure": "06:15"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "মাইজগাঁও",
+          "name": "aijgaon",
+          "stationCode": "MRCM",
+          "arrival": "06:55",
+          "departure": "06:57"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "কুলাউড়া জংশন",
+          "name": "ulaura Junction",
+          "stationCode": "KLRK",
+          "arrival": "07:23",
+          "departure": "07:26"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "শমশেরনগর",
+          "name": "hamshernagar",
+          "stationCode": "SHAMS",
+          "arrival": "07:50",
+          "departure": "07:52"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "শ্রীমঙ্গল",
+          "name": "rimangal",
+          "stationCode": "SRGS",
+          "arrival": "08:17",
+          "departure": "08:20"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "শায়েস্তাগঞ্জ",
+          "name": "haistaganj",
+          "stationCode": "SGAS",
+          "arrival": "08:57",
+          "departure": "09:20"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "হারাশপুর",
+          "name": "arashpur",
+          "stationCode": "HARAH",
+          "arrival": "09:52",
+          "departure": "09:54"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "আজমপুর",
+          "name": "zampur",
+          "stationCode": "AZAA",
+          "arrival": "10:20",
+          "departure": "10:22"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "ব্রাহ্মণবাড়িয়া",
+          "name": "rahmanbaria",
+          "stationCode": "BBRB",
+          "arrival": "10:48",
+          "departure": "10:51"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "ভৈরব বাজার জংশন",
+          "name": "hairab Bazar Junction",
+          "stationCode": "BHBB",
+          "arrival": "11:10",
+          "departure": "11:13"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "নরসিংদী",
+          "name": "arsingdi",
+          "stationCode": "NRDN",
+          "arrival": "11:43",
+          "departure": "11:45"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "12:24",
+          "departure": "12:27"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": "12:55",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "পর্যটক এক্সপ্রেস",
+      "trainNumber": "816",
+      "sourceUrl": "https://app.rail.bd/trains/parjatak-express-816",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "06:15"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "06:38",
+          "departure": "06:43"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "চট্টগ্রাম",
+          "name": "hattogram",
+          "stationCode": "CTGC",
+          "arrival": "11:20",
+          "departure": "11:40"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "কক্সবাজার",
+          "name": "Cox’s Bazar",
+          "stationCode": "COX",
+          "arrival": "14:40",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "পারাবত এক্সপ্রেস",
+      "trainNumber": "709",
+      "sourceUrl": "https://app.rail.bd/trains/parabat-express-709",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "ঢাকা",
+          "name": "Dhaka",
+          "stationCode": "DA",
+          "arrival": null,
+          "departure": "06:20"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "ঢাকা বিমানবন্দর",
+          "name": "\\_AIRDhaka Airport (Biman Bandar)",
+          "stationCode": "DA",
+          "arrival": "06:43",
+          "departure": "06:48"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "ভৈরব বাজার জংশন",
+          "name": "hairab Bazar Junction",
+          "stationCode": "BHBB",
+          "arrival": "07:50",
+          "departure": "07:55"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "ব্রাহ্মণবাড়িয়া",
+          "name": "rahmanbaria",
+          "stationCode": "BBRB",
+          "arrival": "08:18",
+          "departure": "08:21"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "আখাউড়া জংশন",
+          "name": "khaura Junction",
+          "stationCode": "AKHA",
+          "arrival": "08:42",
+          "departure": "08:45"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "শায়েস্তাগঞ্জ জংশন",
+          "name": "hayestaganj Junction",
+          "stationCode": "SHAS",
+          "arrival": "09:50",
+          "departure": "09:53"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "শ্রীমঙ্গল",
+          "name": "reemangal",
+          "stationCode": "SRMS",
+          "arrival": "10:45",
+          "departure": "10:50"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "ভানুগাছ",
+          "name": "hanugach",
+          "stationCode": "BNGB",
+          "arrival": "11:08",
+          "departure": "11:10"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "কুলাউড়া জংশন",
+          "name": "ulaura Junction",
+          "stationCode": "KLRK",
+          "arrival": "11:40",
+          "departure": "11:45"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "মাইজগাঁও",
+          "name": "aijgaon",
+          "stationCode": "MRCM",
+          "arrival": "12:15",
+          "departure": "12:17"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "সিলেট",
+          "name": "Sylhet",
+          "stationCode": "SYL",
+          "arrival": "13:00",
+          "departure": null
+        }
+      ]
+    },
+    {
+      "trainNameBn": "তিতুমীর এক্সপ্রেস",
+      "trainNumber": "733",
+      "sourceUrl": "https://app.rail.bd/trains/titumir-express-733",
+      "checkedOn": "2026-12-05",
+      "sourceType": "third-party-detail-page",
+      "sourceLabel": "rail.bd বিস্তারিত সময়সূচি (তৃতীয়-পক্ষের প্রকাশনা)",
+      "completeness": "secondary-detailed",
+      "scheduleVerified": false,
+      "officiallyVerified": false,
+      "routeStops": [
+        {
+          "sequence": 1,
+          "nameBn": "রাজশাহী",
+          "name": "Rajshahi",
+          "stationCode": "RJQ",
+          "arrival": null,
+          "departure": "06:20"
+        },
+        {
+          "sequence": 2,
+          "nameBn": "আব্দুলপুর জংশন",
+          "name": "bdulpur Junction",
+          "stationCode": "ABRA",
+          "arrival": "07:00",
+          "departure": "07:20"
+        },
+        {
+          "sequence": 3,
+          "nameBn": "নাটোর",
+          "name": "atore",
+          "stationCode": "NATN",
+          "arrival": "07:47",
+          "departure": "07:51"
+        },
+        {
+          "sequence": 4,
+          "nameBn": "মাধনগর",
+          "name": "adhnagar",
+          "stationCode": "MADM",
+          "arrival": "08:05",
+          "departure": "08:07"
+        },
+        {
+          "sequence": 5,
+          "nameBn": "আহসানগঞ্জ",
+          "name": "hsanganj",
+          "stationCode": "AHMA",
+          "arrival": "08:16",
+          "departure": "08:19"
+        },
+        {
+          "sequence": 6,
+          "nameBn": "সান্তাহার জংশন",
+          "name": "antahar Junction",
+          "stationCode": "SNTS",
+          "arrival": "08:45",
+          "departure": "08:50"
+        },
+        {
+          "sequence": 7,
+          "nameBn": "আক্কেলপুর",
+          "name": "kkelpur",
+          "stationCode": "AKLA",
+          "arrival": "09:10",
+          "departure": "09:12"
+        },
+        {
+          "sequence": 8,
+          "nameBn": "জামালগঞ্জ",
+          "name": "amalganj",
+          "stationCode": "JAMJ",
+          "arrival": "09:20",
+          "departure": "09:22"
+        },
+        {
+          "sequence": 9,
+          "nameBn": "জয়পুরহাট",
+          "name": "oypurhat",
+          "stationCode": "JPTJ",
+          "arrival": "09:30",
+          "departure": "09:33"
+        },
+        {
+          "sequence": 10,
+          "nameBn": "পাঁচবিবি",
+          "name": "\\_APanchbibi",
+          "stationCode": "PCH",
+          "arrival": "09:44",
+          "departure": "09:46"
+        },
+        {
+          "sequence": 11,
+          "nameBn": "হিলি",
+          "name": "ili",
+          "stationCode": "HILH",
+          "arrival": "09:56",
+          "departure": "09:58"
+        },
+        {
+          "sequence": 12,
+          "nameBn": "বিরামপুর",
+          "name": "irampur",
+          "stationCode": "BRPB",
+          "arrival": "10:10",
+          "departure": "10:13"
+        },
+        {
+          "sequence": 13,
+          "nameBn": "ফুলবাড়ী",
+          "name": "ulbari",
+          "stationCode": "FLBF",
+          "arrival": "10:31",
+          "departure": "10:34"
+        },
+        {
+          "sequence": 14,
+          "nameBn": "পার্বতীপুর জংশন",
+          "name": "arbatipur Junction",
+          "stationCode": "PRBP",
+          "arrival": "11:10",
+          "departure": "11:30"
+        },
+        {
+          "sequence": 15,
+          "nameBn": "সৈয়দপুর",
+          "name": "aidpur",
+          "stationCode": "SAIS",
+          "arrival": "11:47",
+          "departure": "11:52"
+        },
+        {
+          "sequence": 16,
+          "nameBn": "নীলফামারী",
+          "name": "ilphamari",
+          "stationCode": "NLPN",
+          "arrival": "12:11",
+          "departure": "12:14"
+        },
+        {
+          "sequence": 17,
+          "nameBn": "ডোমার",
+          "name": "omar",
+          "stationCode": "DOMD",
+          "arrival": "12:30",
+          "departure": "12:33"
+        },
+        {
+          "sequence": 18,
+          "nameBn": "চিলাহাটি",
+          "name": "Chilahati",
+          "stationCode": "CHL",
+          "arrival": "13:00",
+          "departure": null
+        }
+      ]
+    }
+  ]
+}
