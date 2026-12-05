@@ -4,7 +4,7 @@
   const STYLE_URL={version:8,sources:{"brt-osm-base":{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"brt-osm-base-layer",type:"raster",source:"brt-osm-base"}]};
   const OVERPASS="https://overpass-api.de/api/interpreter";
   const BOUNDS="20.5,88.0,26.7,92.7";
-  let map=null, marker=null, mapReady=false, fallbackMap=null, fallbackReady=false, fallbackTrainMarker=null, fallbackSelectionLayer=null, fallbackStationsLayer=null, fallbackSatelliteLayer=null, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, styleReadyHandled=false;
+  let map=null, marker=null, mapReady=false, fallbackMap=null, fallbackReady=false, fallbackTrainMarker=null, fallbackSelectionLayer=null, fallbackStationsLayer=null, fallbackSatelliteLayer=null, currentTrain="", stationCount=0, satelliteEnabled=true, stationFeatures=[], selectionRequest=0, pendingSelection=null, lastSelectedTrain=null, lastSelectedStation=null, styleReadyHandled=false;
   const $=s=>document.querySelector(s);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function buildPanel(){
@@ -64,11 +64,9 @@
     button.title=satelliteEnabled?"স্যাটেলাইট ভিউ চালু":"সাধারণ মানচিত্র চালু";
   }
   function toggleSatellite(){
-    if(!mapReady||!map.getLayer("brt-satellite-layer"))return;
-    satelliteEnabled=!satelliteEnabled;
-    map.setLayoutProperty("brt-satellite-layer","visibility",satelliteEnabled?"visible":"none");
-    updateSatelliteButton();
-    if(fallbackReady){if(satelliteEnabled){fallbackSatelliteLayer?.addTo(fallbackMap)}else if(fallbackSatelliteLayer)fallbackMap.removeLayer(fallbackSatelliteLayer);return}if(satelliteEnabled){map.easeTo({pitch:58,bearing:-12,duration:650});}
+    if(fallbackReady){satelliteEnabled=!satelliteEnabled;if(satelliteEnabled)fallbackSatelliteLayer?.addTo(fallbackMap);else if(fallbackSatelliteLayer)fallbackMap.removeLayer(fallbackSatelliteLayer);updateSatelliteButton();return}
+    if(!mapReady||!map?.getLayer("brt-satellite-layer"))return;
+    satelliteEnabled=!satelliteEnabled;map.setLayoutProperty("brt-satellite-layer","visibility",satelliteEnabled?"visible":"none");updateSatelliteButton();if(satelliteEnabled)map.easeTo({pitch:58,bearing:-12,duration:650});
   }
   function initLeafletFallback(){
     if(fallbackMap||!window.L)return;
@@ -159,6 +157,7 @@
   }
   async function selectStationOnMap(name,details={}){
     const requestId=++selectionRequest;
+    lastSelectedStation=name?{name,...details}:null;lastSelectedTrain=null;
     if(!name){showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");return}
     if(!mapReady&&!fallbackReady){pendingSelection={type:"station",value:{name,...details}};setStatus("ম্যাপ প্রস্তুত হচ্ছে; নির্বাচিত স্টেশন দেখানো হবে…");return}
     const aliases=[name,details.english,...(details.searchNames||[])];
@@ -183,6 +182,7 @@
   }
   function showTrainRoute(train){
     if(!train)return;
+    lastSelectedTrain=train;lastSelectedStation=null;
     if(!mapReady&&!fallbackReady){pendingSelection={type:"train",value:train};setStatus("ম্যাপ প্রস্তুত হচ্ছে; নির্বাচিত ট্রেনের রুট দেখানো হবে…");return}
     const directory=window.BRT_RAILO?.stationDirectory?.()||[];
     const names=(train.routeStops||[]).filter(s=>s&&s.haltVerified!==false).map(s=>{const id=s.stationId||s.id;const byId=id&&directory.find(item=>String(item.id)===String(id));return s.nameBn||s.name||s.stationNameBn||s.stationName||byId?.nameBn||byId?.name||s.stationId}).filter(Boolean);
@@ -226,6 +226,8 @@
     }catch(e){const label=$("#brt3dStationCount");if(label)label.textContent="স্টেশন ডেটা এখন পাওয়া যাচ্ছে না · আবার চেষ্টা করুন";const sub=$("#brt3dMapSubtitle");if(sub)sub.textContent="ম্যাপের বেস লেয়ার ও GPS রিপোর্ট ব্যবহার করা যাবে"}
   }
   function applyCurrentSelection(){
+    if(lastSelectedTrain){showTrainRoute(lastSelectedTrain);return}
+    if(lastSelectedStation){selectStationOnMap(lastSelectedStation.name,lastSelectedStation);return}
     const train=getSelected();if(train){showTrainRoute(train);return}
     const selected=$("#boardStation")?.value||$("#fromStation")?.value||$("#toStation")?.value||"";
     if(selected)selectStationOnMap(selected);
