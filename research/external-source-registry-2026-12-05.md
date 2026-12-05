@@ -41,9 +41,14 @@ Purpose: a provenance-first register for external railway, timetable, station an
 - Community tracking must remain clearly distinct from official GPS. No official public live-GPS feed has been established by this source review.
 - Rewards, reviews, passenger reports and GPS submissions require backend validation, consent, anti-abuse controls and clear moderation before being represented as verified/credited.
 
+## Download/import attempt log (2026-12-05)
+
+- Opened the GISGeeks dataset page and confirmed the advertised GeoJSON ZIP, 317 KB, EPSG:4326, ODbL 1.0, snapshot date 2026-11-03/04, and published SHA-256 `a0cbf69ec18b2af415ee9bb97cd67a29fd25624e83ace4dcdd281ccf2980af10`.
+- Attempted to retrieve the advertised archive from `https://gisgeeks.com/download/bangladesh-osm-railways/1.0.0/bangladesh-osm-railways-geojson.zip`; the download request failed in the current execution environment. The archive has **not** been imported, its checksum has **not** been independently verified, and the published 444/3,176 feature counts remain source-page claims only.
+
 ## Next import sequence
 
-1. Download the GISGeeks OSM GeoJSON archive and verify its published SHA-256; inspect feature properties, geometry validity, duplicate stations and bounds before import.
+1. Retry the GISGeeks OSM GeoJSON archive download from a normal browser or another network, then verify the published SHA-256; inspect feature properties, geometry validity, duplicate stations and bounds before import.
 2. Compare station candidates against the government NWRD catalogue and current railway station references; keep disagreements in a review queue.
 3. Collect current official timetable documents and e-ticket journey-date results; normalize each train/direction independently.
 4. Build a provenance manifest and run the existing validators before changing active route or station data.
