@@ -335,3 +335,5 @@ body.brt-map-open{overflow:hidden;overscroll-behavior:none}
 #brt3dMap .maplibregl-popup-content{border-radius:12px;padding:10px 13px;font-family:inherit;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 #brt3dMap .maplibregl-popup-content strong{font-size:13px;color:#17394b}
 #brt3dMap .maplibregl-popup-content small{font-size:10px;color:#526b78}
+
+.railway-legend{display:inline-block;width:18px;height:3px;border-radius:3px;background:#d7b45b;vertical-align:middle;margin-right:6px}
