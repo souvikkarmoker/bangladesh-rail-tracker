@@ -504,3 +504,26 @@ button{min-height:40px}
 .station-directory-more:hover{background:rgba(112,222,213,.15);border-color:var(--cyan)}
 .station-directory-more:active{transform:scale(.99)}
 .station-directory-more:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* Digital typography system: Bengali-first readability with technical display accents */
+:root{
+  --font-bengali:"Noto Sans Bengali",system-ui,sans-serif;
+  --font-display:"Rajdhani","Noto Sans Bengali",sans-serif;
+  --font-digital:"Orbitron","Rajdhani",monospace;
+}
+body{font-family:var(--font-bengali);font-optical-sizing:auto}
+.brand b,.hero h1,.section h2,.section-head h2,.live3d-head h3,.train-card h3{
+ font-family:var(--font-display);font-weight:700;letter-spacing:.005em;
+}
+.brand small,.live3d-pill,.live-tag,.demo-tag,.eyebrow{
+ font-family:var(--font-display);font-weight:700;letter-spacing:.12em;
+}
+.live3d-speed b,.rewards-stats b,.referral-actions code,#dataStatus,
+#brt3dStationCount,#brt3dUpdated,.station-board-card .result-summary{
+ font-family:var(--font-digital);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"ss01" 1;letter-spacing:.035em;
+}
+input,select,textarea,button{font-family:var(--font-bengali),system-ui,sans-serif}
+@media(max-width:520px){
+ .hero h1{letter-spacing:0;font-weight:700}
+ .live3d-speed b,.rewards-stats b{letter-spacing:0;font-size:clamp(16px,5vw,22px)}
+}
