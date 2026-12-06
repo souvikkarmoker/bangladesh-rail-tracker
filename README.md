@@ -85,3 +85,13 @@ Sources: https://www.trainjatri.com/trains/drutojan-express ; https://railmatebd
 - Rajdhani is used for display headings and technical labels.
 - Orbitron is used selectively for digital metrics and numeric status displays.
 - Typography is applied through the shared responsive stylesheet; railway search, station, GPS and map data logic is unchanged.
+
+
+## Official TTMS + hybrid GPS integration (2026-12-06)
+
+- Confirmed from Bangladesh Railway's published TTMS material that the railway operates a GPS/GPRS-based Train Tracking & Monitoring System and exposes passenger status through SMS 16318.
+- No public developer API specification or authorized third-party GPS feed is documented in the published material. Official live GPS must therefore remain marked as unavailable / API access required until written permission, API documentation and credentials are provided by Bangladesh Railway.
+- The existing Cloudflare Worker and D1-backed passenger GPS are the interim hybrid fallback. Passenger GPS remains opt-in, requires the rider to select a train and explicitly consent, and is always labelled community/unverified.
+- The live map must draw a current train marker only from a fresh, real GPS report. When no fresh report exists, show the known route/stations only and clearly say that the train's current location is unavailable.
+- Integration requirements, access checklist, source-priority rules and privacy/security requirements: [docs/official-ttms-integration.md](docs/official-ttms-integration.md).
+- Official TTMS reference: https://railway.gov.bd/sites/default/files/files/railway.portal.gov.bd/page/234e838d_1b7e_4290_b5a7_e38abe133def/TTMS01.pdf
