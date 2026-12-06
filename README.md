@@ -77,3 +77,11 @@ Sources: https://www.trainjatri.com/trains/drutojan-express ; https://railmatebd
 - POST /api/reviews validates ratings and text length, rejects phone numbers/email addresses/URLs, and rate-limits submissions by a hashed network identifier. The app renders review text with textContent (not HTML).
 - No review is presented as verified ticket purchase or verified passenger identity. The interface labels them community reviews.
 - The same PWA provides schedule search, train lookup, station directory/board, community GPS sharing, 3D map, official ticketing links, and passenger reviews in one place.
+
+
+## Interface typography update (2026-12-06)
+
+- Bengali-first body text uses Noto Sans Bengali for improved readability.
+- Rajdhani is used for display headings and technical labels.
+- Orbitron is used selectively for digital metrics and numeric status displays.
+- Typography is applied through the shared responsive stylesheet; railway search, station, GPS and map data logic is unchanged.
