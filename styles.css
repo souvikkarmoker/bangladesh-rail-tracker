@@ -527,3 +527,128 @@ input,select,textarea,button{font-family:var(--font-bengali),system-ui,sans-seri
  .hero h1{letter-spacing:0;font-weight:700}
  .live3d-speed b,.rewards-stats b{letter-spacing:0;font-size:clamp(16px,5vw,22px)}
 }
+
+
+
+/* Cyber transit visual refresh — presentation only; map and data logic untouched */
+:root{
+ --bg:#030914;--bg-soft:#071426;--panel:rgba(7,22,42,.88);--panel-strong:#0b1e35;
+ --card:linear-gradient(145deg,rgba(10,31,55,.96),rgba(5,17,34,.96));
+ --line:rgba(65,190,255,.2);--line-hover:rgba(56,220,255,.68);
+ --text:#eaf8ff;--muted:#91aabe;--cyan:#38e4f4;--gold:#ffc857;
+ --shadow:0 20px 60px rgba(0,0,0,.42);
+ --font-digital:"Orbitron","Rajdhani",monospace;
+}
+body{
+ background:
+  linear-gradient(rgba(40,150,210,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(40,150,210,.035) 1px,transparent 1px),
+  radial-gradient(ellipse at 80% 0%,rgba(0,183,255,.17),transparent 36%),
+  radial-gradient(ellipse at 8% 40%,rgba(0,93,170,.13),transparent 35%),
+  linear-gradient(180deg,#030914,#061426 62%,#030914);
+ background-size:32px 32px,32px 32px,auto,auto,auto;
+}
+.topbar{
+ background:rgba(3,10,22,.88);border-bottom:1px solid rgba(56,220,255,.2);
+ box-shadow:0 8px 35px rgba(0,0,0,.24);
+}
+.brand-mark{
+ background:linear-gradient(145deg,#b9fbff,#38e4f4 55%,#087ea8);
+ color:#03121d;box-shadow:0 0 24px rgba(56,228,244,.28),inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.eyebrow{color:var(--cyan);text-shadow:0 0 18px rgba(56,228,244,.3)}
+.hero h1 em{color:#54efff;text-shadow:0 0 28px rgba(56,228,244,.22)}
+.search-card,.lookup-card,.tracking-card,.station-board-card,.station-directory-card,
+.review-form-card,.review-list-card,.live3d-panel{
+ background:linear-gradient(145deg,rgba(8,28,51,.96),rgba(4,15,30,.97));
+ border-color:rgba(56,220,255,.22);
+ box-shadow:0 14px 42px rgba(0,0,0,.26),inset 0 1px 0 rgba(150,235,255,.045);
+}
+.search-card:focus-within,.lookup-card:focus-within,.tracking-card:focus-within{
+ border-color:rgba(56,228,244,.65);box-shadow:0 0 0 1px rgba(56,228,244,.12),0 18px 50px rgba(0,0,0,.34);
+}
+.search-row input,.lookup-row input,.field select,.field input,.station-directory-card>input{
+ background:#030e1d;border-color:rgba(75,169,218,.36);
+}
+.search-row input:focus,.lookup-row input:focus,.field select:focus,.field input:focus,
+.station-directory-card>input:focus{
+ border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,228,244,.12),0 0 20px rgba(56,228,244,.08);
+}
+.search-row button,.route-submit,.lookup-row button{
+ background:linear-gradient(115deg,#8af8ff,#35d9ef 55%,#159fc9);
+ color:#031521;box-shadow:0 6px 22px rgba(29,204,236,.2);
+}
+.service,.train-card{
+ background:linear-gradient(145deg,rgba(10,32,57,.96),rgba(5,18,35,.98));
+ border-color:rgba(65,190,255,.18);
+ box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(160,225,255,.04);
+}
+.service:after{background:radial-gradient(circle,rgba(56,228,244,.15),transparent 68%)}
+.service:hover,.train-card:hover{
+ border-color:rgba(56,228,244,.62);
+ box-shadow:0 0 0 1px rgba(56,228,244,.1),0 18px 38px rgba(0,0,0,.32),0 0 28px rgba(0,184,255,.08);
+}
+.service span{filter:drop-shadow(0 0 9px rgba(56,228,244,.22))}
+.section h2{color:#eafaff}
+.live-tag,.live3d-pill{
+ color:#7df7ff;border-color:rgba(56,228,244,.42);background:rgba(56,228,244,.075);
+ box-shadow:inset 0 0 14px rgba(56,228,244,.035);
+}
+.live3d-panel{
+ border-color:rgba(56,228,244,.35);
+ box-shadow:0 22px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(125,247,255,.07);
+}
+.live3d-map-wrap{
+ border-color:rgba(56,228,244,.3);
+ background:radial-gradient(ellipse at 50% 35%,#123c55,#061426 72%);
+ box-shadow:inset 0 0 35px rgba(0,0,0,.32);
+}
+.live3d-overlay,.live3d-map-legend{
+ border:1px solid rgba(56,228,244,.24);
+ background:rgba(2,12,25,.88);
+ box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.live3d-overlay strong{color:#eaffff;font-family:var(--font-display)}
+.live3d-overlay span{color:#9bc9d9}
+.live3d-status{border-color:rgba(56,228,244,.2);background:rgba(56,228,244,.035)}
+.live3d-dot.active{background:#4dffbd;box-shadow:0 0 0 4px rgba(77,255,189,.13),0 0 15px rgba(77,255,189,.5)}
+.live3d-controls button,.live3d-head-actions button,.refresh-btn,
+.station-directory-more,.swap-btn{
+ border-color:rgba(56,220,255,.3);background:rgba(56,220,255,.07);color:#83f4ff;
+}
+.live3d-controls button:hover,.live3d-head-actions button:hover,.refresh-btn:hover,
+.station-directory-more:hover,.swap-btn:hover{
+ border-color:var(--cyan);background:rgba(56,220,255,.15);box-shadow:0 0 18px rgba(56,220,255,.09);
+}
+.station-directory-item{background:rgba(56,220,255,.025);border-color:rgba(65,190,255,.18)}
+.station-directory-item:hover{background:rgba(56,220,255,.08);border-color:rgba(56,228,244,.5)}
+.notice{border-color:rgba(255,200,87,.25);background:linear-gradient(120deg,rgba(65,48,13,.22),rgba(5,22,36,.55))}
+footer{background:rgba(2,9,19,.7);border-color:rgba(56,220,255,.14)}
+/* Restrained instrument-panel accents */
+.live3d-speed,.rewards-stats div{
+ border:1px solid rgba(56,220,255,.22);background:rgba(56,220,255,.045);
+ box-shadow:inset 0 0 18px rgba(56,220,255,.035);
+}
+.live3d-speed b,.rewards-stats b,#brt3dStationCount,#brt3dUpdated{
+ color:#78f3ff;text-shadow:0 0 14px rgba(56,228,244,.18);
+}
+@keyframes cyber-pulse{0%,100%{box-shadow:0 0 0 0 rgba(56,228,244,0)}50%{box-shadow:0 0 0 5px rgba(56,228,244,.055)}}
+.live3d-pill{animation:cyber-pulse 3.2s ease-in-out infinite}
+@media(max-width:520px){
+ body{background-size:26px 26px,26px 26px,auto,auto,auto}
+ .live3d-panel{box-shadow:0 14px 38px rgba(0,0,0,.3)}
+}
+@media(prefers-reduced-motion:reduce){.live3d-pill{animation:none}}
+:root[data-theme="light"] body{
+ background:linear-gradient(rgba(12,100,130,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(12,100,130,.035) 1px,transparent 1px),
+ linear-gradient(180deg,#eefaff,#f5f9fc);
+ background-size:32px 32px,32px 32px,auto;
+}
+:root[data-theme="light"] .search-card,:root[data-theme="light"] .service,
+:root[data-theme="light"] .train-card,:root[data-theme="light"] .station-board-card,
+:root[data-theme="light"] .lookup-card,:root[data-theme="light"] .tracking-card,
+:root[data-theme="light"] .station-directory-card,:root[data-theme="light"] .live3d-panel{
+ background:#fff;border-color:rgba(5,115,145,.2);
+}
+:root[data-theme="light"] .live3d-map-wrap{background:#dceef5}
