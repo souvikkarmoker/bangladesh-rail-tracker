@@ -1,6 +1,8 @@
-const API_URL="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev/api/schedules";
+const API_URL="https://app.rail.bd/api/public/schedules";
+const LEGACY_API_URL="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev/api/schedules";
 (()=>{const key="brt-theme";const button=document.querySelector("#themeBtn");let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch{};const apply=()=>{document.documentElement.dataset.theme=theme;if(button){button.textContent=theme==="dark"?"☀️ Light":"🌙 Dark";button.setAttribute("aria-pressed",String(theme==="light"))}};apply();button?.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch{};apply()})})();
 const API_SOURCE="https://app.rail.bd/open-data";
+let activeScheduleSource="rail.bd";
 const fromSelect=document.querySelector("#fromStation");
 const toSelect=document.querySelector("#toStation");
 const boardSelect=document.querySelector("#boardStation");
@@ -223,10 +225,21 @@ async function loadSchedules(){
  dataStatus.textContent="ডেটা লোড হচ্ছে…";
  try{
   await Promise.all([osmStationsReady,railbdDetailsReady]);
-  const response=await fetch(API_URL,{headers:{Accept:"application/json"},cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const payload=await response.json();
-  if(!Array.isArray(payload.trains))throw new Error("Invalid schedule format");
+  let payload;
+  try{
+   const response=await fetch(API_URL,{headers:{Accept:"application/json"},cache:"no-store",credentials:"omit"});
+   if(!response.ok)throw new Error("rail.bd HTTP "+response.status);
+   payload=await response.json();
+   if(!Array.isArray(payload.trains)||!payload.trains.length)throw new Error("Invalid or empty rail.bd schedule");
+   activeScheduleSource="rail.bd";
+  }catch(primaryError){
+   console.warn("rail.bd schedule unavailable; trying legacy schedule service:",primaryError);
+   const backupResponse=await fetch(LEGACY_API_URL,{headers:{Accept:"application/json"},cache:"no-store"});
+   if(!backupResponse.ok)throw new Error("Primary and backup schedule sources unavailable");
+   payload=await backupResponse.json();
+   if(!Array.isArray(payload.trains)||!payload.trains.length)throw new Error("Invalid backup schedule format");
+   activeScheduleSource="backup schedule service";
+  }
   const sourceTrains=payload.trains.filter(t=>t&&t.origin&&t.destination);
   const detailFor=t=>{
    const number=publishedTrainNumber(t),name=clean(t.trainNameBn||t.trainName).normalize("NFKC").toLocaleLowerCase("bn");
@@ -239,9 +252,9 @@ async function loadSchedules(){
   generatedAt=payload.generatedAt||null;
   const stations=uniqueStations(trains);fillStationSelect(fromSelect,stations);fillStationSelect(toSelect,stations);fillStationSelect(boardSelect,stations);
   renderStationDirectory();
-  dataStatus.textContent=trains.length+"টি প্রকাশিত ট্রেন";
+  dataStatus.textContent=trains.length+"টি প্রকাশিত ট্রেন · "+(activeScheduleSource==="rail.bd"?"rail.bd":"ব্যাকআপ");
   const updated=generatedAt?new Date(generatedAt).toLocaleString("bn-BD"):"সময় অজানা";
-  document.querySelector("#resultSummary").textContent="ডেটা প্রস্তুত · "+trains.length+"টি ট্রেন · সর্বশেষ ডেটা: "+updated;
+  document.querySelector("#resultSummary").textContent="ডেটা প্রস্তুত · "+trains.length+"টি ট্রেন · উৎস: "+(activeScheduleSource==="rail.bd"?"rail.bd Open Data":"ব্যাকআপ সময়সূচি সার্ভার")+" · সর্বশেষ ডেটা: "+updated;
   list.replaceChildren(showEmpty("শুরু ও গন্তব্য স্টেশন বেছে ট্রেন খুঁজুন।"));
   renderBoard(boardSelect.value);
   renderLookup();
@@ -258,7 +271,7 @@ async function loadSchedules(){
   list.replaceChildren(showEmpty("মূল ডেটা সার্ভার অনুপলব্ধ। উপলভ্য যাচাইকৃত স্ন্যাপশট সীমিত রুটে কাজ করতে পারে; কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
   renderBoard(boardSelect.value);
   renderLookup();
-  message.textContent="মূল সময়সূচি সার্ভারে সংযোগ করা যায়নি; সীমিত রুট ডেটা থাকলে সেটি ব্যবহার করা যাবে।";
+  message.textContent="rail.bd ও ব্যাকআপ সময়সূচি সার্ভারে সংযোগ করা যায়নি; সীমিত রুট ডেটা থাকলে সেটি ব্যবহার করা যাবে।";
  }
 }
 form.addEventListener("submit",event=>{
