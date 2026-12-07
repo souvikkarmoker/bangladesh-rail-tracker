@@ -72,5 +72,6 @@
  }
  function setTab(tab){active=tab;section.querySelectorAll(".transport-tab").forEach(button=>{const selected=button.dataset.tab===tab;button.classList.toggle("is-active",selected);button.setAttribute("aria-selected",String(selected))});if(dataset)(tab==="bus"?renderBus():renderAir())}
  section.querySelectorAll(".transport-tab").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.tab)));
+ document.querySelectorAll("[data-jatra-tab]").forEach(link=>link.addEventListener("click",()=>setTab(link.dataset.jatraTab)));
  fetch("/data/transport-directory.json",{headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()}).then(data=>{if(!data.bus?.operators||!data.air?.airports||!data.air?.airlines)throw new Error("Invalid transport directory");dataset=data;setTab(active);const stamp=document.createElement("small");stamp.className="transport-data-stamp";stamp.textContent="ডিরেক্টরি সর্বশেষ যাচাই: "+data.checkedOn+" · লাইভ অপারেশনাল ফিড নয়";section.append(stamp)}).catch(()=>{content.replaceChildren();const p=document.createElement("p");p.className="empty-state";p.textContent="পরিবহন ডিরেক্টরি লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে রিফ্রেশ করুন।";content.append(p)});
 })();
