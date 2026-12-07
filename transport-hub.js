@@ -6,7 +6,7 @@
  section.className="section transport-hub";
  section.id="transport-hub";
  section.innerHTML='<div class="section-head"><div><p class="eyebrow">JATRAONE · MULTI-MODAL TRAVEL</p><h2>ট্রেনের পাশাপাশি বাস ও বিমান</h2><p class="transport-intro">এক জায়গায় পরিবহন তথ্য, অফিসিয়াল ফ্লাইট তথ্য ও টিকিট পার্টনারের লিংক।</p></div><span class="live-tag">ডেটা ডিরেক্টরি</span></div><div class="transport-tabs" role="tablist" aria-label="পরিবহন বিভাগ"><button type="button" class="transport-tab is-active" data-tab="bus" aria-selected="true">🚌 বাস</button><button type="button" class="transport-tab" data-tab="air" aria-selected="false">✈️ বিমান</button></div><div id="transportContent" class="transport-content" aria-live="polite"><p class="empty-state">পরিবহন ডেটা লোড হচ্ছে…</p></div><p class="transport-footnote">গুরুত্বপূর্ণ: এই ডিরেক্টরি লাইভ GPS বা আসন-উপলভ্যতার দাবি করে না। রুট, সময়, ভাড়া ও বুকিং পার্টনারের সাইটে যাচাই করুন।</p>';
- root.append(section);
+ const planner=document.querySelector("#route-planner");\n if(planner?.parentNode)planner.parentNode.insertBefore(section,planner.nextElementSibling);else root.append(section);
  const content=section.querySelector("#transportContent");
  let dataset=null,active="bus";
  const makeLink=(label,url,cls="transport-link")=>{const a=document.createElement("a");a.className=cls;a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a};
