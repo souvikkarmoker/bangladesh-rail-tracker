@@ -1,32 +1,41 @@
-/* JATRAONE welcome greeting — speech starts only after the visitor taps the button. */
-(()=> {
+/* JATRAONE free Bengali welcome voice — browser-native speech, no paid API or key. */
+(()=>{
  const button=document.querySelector("#welcomeVoiceBtn");
  if(!button)return;
  const label=button.querySelector("span:last-child");
- const greeting="জাত্রাওয়ানে আপনাকে স্বাগতম। আপনার পরবর্তী যাত্রা আরও সহজ করতে ট্রেন, বাস ও বিমানের তথ্য খুঁজুন এক জায়গায়।";
+ const icon=button.querySelector("span:first-child");
+ const greeting="জাত্রা ওয়ান-এ আপনাকে স্বাগতম। আপনার পরবর্তী যাত্রা আরও সহজ করতে ট্রেন, বাস ও বিমানের তথ্য খুঁজুন এক জায়গায়। যাত্রা হোক সহজ, নিশ্চিন্ত ও আনন্দময়।";
  let speaking=false;
  const reset=()=>{
   speaking=false;
   button.setAttribute("aria-pressed","false");
   if(label)label.textContent="স্বাগতম শুনুন";
-  button.querySelector("span:first-child").textContent="🔊";
+  if(icon)icon.textContent="🔊";
+ };
+ const bengaliVoice=()=>{
+  const voices=window.speechSynthesis.getVoices();
+  return voices.find(v=>/^bn-BD$/i.test(v.lang))
+   ||voices.find(v=>/^bn(?:-|$)/i.test(v.lang))
+   ||null;
  };
  button.addEventListener("click",()=>{
   if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-   if(label)label.textContent="এই ব্রাউজারে ভয়েস নেই";
+   if(label)label.textContent="এই ব্রাউজারে ভয়েস সমর্থিত নয়";
    return;
   }
   if(speaking){window.speechSynthesis.cancel();reset();return}
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(greeting);
-  utterance.lang="bn-BD";
-  utterance.rate=.92;
-  utterance.pitch=1;
+  const voice=bengaliVoice();
+  if(voice){utterance.voice=voice;utterance.lang=voice.lang}
+  else utterance.lang="bn-BD";
+  utterance.rate=.88;
+  utterance.pitch=1.02;
   utterance.volume=1;
   utterance.onstart=()=>{
    speaking=true;button.setAttribute("aria-pressed","true");
    if(label)label.textContent="বন্ধ করুন";
-   button.querySelector("span:first-child").textContent="⏹";
+   if(icon)icon.textContent="⏹";
   };
   utterance.onend=reset;
   utterance.onerror=reset;
