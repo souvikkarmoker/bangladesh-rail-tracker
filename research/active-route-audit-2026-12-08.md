@@ -1,0 +1,46 @@
+# Active route audit — 2026-12-08
+
+## Scope and method
+
+Reviewed the 32 active route snapshots in `data/verified-routes.json` for route identity, direction, source-query alignment, published endpoint times, weekly off-days, stop-list completeness, and source provenance. Compared available public timetable references and the Ministry of Railways notice for the Chattogram–Cox's Bazar pair.
+
+This is a targeted cross-check, not a complete official Bangladesh Railway database reconciliation. A public e-ticket search URL is a dated journey-search reference, not a machine-readable timetable API. Third-party timetable pages are corroboration only.
+
+## Findings and actions
+
+### Cox's Bazar Express 813 and Parjotak Express 815
+
+- The route records correctly describe Cox's Bazar → Dhaka, including departure/arrival and weekly off-days.
+- Their stored e-ticket query URLs incorrectly requested Cox's Bazar → Chattogram, even though the route records end at Dhaka.
+- Corrected the query destination to Dhaka for both records.
+- Kept both records `completeness: "partial"`: the current stop lists contain Cox's Bazar, Chattogram and Dhaka but omit the Biman Bandar halt. They must not be promoted to full route snapshots until that stop and its current times are checked against a suitable primary source.
+- Public cross-checks report 813: 12:30 → 21:00, off Tuesday; 815: 19:45 → 04:20, off Wednesday. See https://gojatra.com/bangladesh-train-list/ and https://coxsbazarcity.com/transportation/train-schedule.
+
+### Saikat / Probal Express 821–824
+
+- Name-number-direction mapping matches the Ministry of Railways order dated 9 January 2025: 821/824 Saikat; 822/823 Probal.
+- The order records Chattogram ↔ Cox's Bazar, the station sequences and Monday weekly closure. It is the primary identity/route reference: https://railway.portal.gov.bd/sites/default/files/files/railway.portal.gov.bd/notices/6ecfa4eb_3f88_479d_8325_3d799942bba3/dhaka-coxs%20new%20train.pdf
+- Subsequent schedule changes reported by Bangladesh Railway officials moved 821 to 05:50 and 822 to 10:00 from 10 August 2025; current public timetable cross-checks agree. 823 remains 15:10 and 824 20:00 in the checked sources.
+- Keep the currently recorded directions and Monday off-days. The January 2025 order is older than the subsequent timing change, so do not use its original 821/822 departure times as current.
+- Current cross-checks: https://railmatebd.com/en/trains/821 and https://railmatebd.com/en/trains/824; schedule-change report: https://www.tbsnews.net/bangladesh/schedule-adjusted-2-trains-ctg-coxs-bazar-route-1201481.
+
+### Dhaka–Rajshahi services
+
+- Cross-checked train identities, direction, endpoint times and off-days for 753/754, 755/756, 759/760, 769/770 and 791/792 against current published route tables.
+- The published Dhaka → Rajshahi table lists 769 (Thursday off), 791 (Friday), 753 (Sunday), 755 (Saturday), and 759 (Tuesday), with endpoint times consistent with the active snapshots.
+- The return directions and Banalata extension to Chapainawabganj should continue to be treated as separate directional records.
+- References: https://www.ghuredekhabangladesh.com/en/train/dhaka-rajshahi and https://railmatebd.com/en/route/dhaka-to-rajshahi.
+
+### Dhaka–Sylhet and Chattogram–Sylhet services
+
+- Cross-checked train names, direction and weekly off-days for 709/710, 717/718, 719/720, 723/724, 739/740 and 773/774 against the current Sylhet station timetable.
+- The timetable lists the same direction-specific train numbers and weekly off-days as the active snapshots.
+- Reference: https://nobolok.com/en/train-stations/station-details/209/-train-station-details.
+
+## Remaining limitations
+
+- The two Cox's Bazar–Dhaka snapshots remain partial; the Biman Bandar stop needs a primary-source check.
+- A published route timetable can change. Do not describe this audit as live operational data or as confirmation of today's train running status.
+- Pabna 807/808 remain based on the dated Ministry press release already attached to those records.
+- Drutojan 757/758 remain third-party cross-checks and must stay unverified as official schedules.
+- Structural validation does not establish real-world schedule accuracy.
