@@ -714,3 +714,15 @@ button,a,.service,.train-card,.station-directory-item,.search-card,.lookup-card,
   scroll-behavior:auto!important;transition-duration:.01ms!important;
  }
 }
+
+
+/* Official TTMS SMS helper */
+.ttms-sms-card{display:grid;gap:12px;margin-top:16px;padding:16px;border:1px solid rgba(91,190,218,.28);border-radius:16px;background:rgba(8,28,43,.58)}
+.ttms-sms-card>div:first-child>b{display:block;font-size:1rem;color:var(--text,#eef7fb)}
+.ttms-sms-card label{font-weight:650}
+.ttms-sms-card textarea{width:100%;min-height:96px;padding:12px;border:1px solid rgba(123,177,196,.35);border-radius:12px;background:rgba(4,17,29,.8);color:inherit;font:inherit;resize:vertical}
+.ttms-sms-link{display:inline-flex;align-items:center;justify-content:center;width:fit-content;text-decoration:none}
+.ttms-sms-link[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.ttms-result{padding:10px 12px;border-radius:10px;background:rgba(25,68,86,.28)}
+.ttms-result p{margin:5px 0}
+@media(max-width:520px){.ttms-sms-card{padding:12px}.ttms-sms-link{width:100%}}
