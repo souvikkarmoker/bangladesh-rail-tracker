@@ -346,7 +346,7 @@
     $("#gpsTrainSelect")?.addEventListener("change",()=>{const selected=getSelected();if(selected)showTrainRoute(selected);else showSelection([],"বাংলাদেশ · রেল নেটওয়ার্ক");setTimeout(refresh,100)});
     ["#fromStation","#toStation","#boardStation"].forEach(selector=>$(selector)?.addEventListener("change",event=>selectStationOnMap(event.target.value)));
     document.addEventListener("brt:select-station",event=>{const d=event.detail||{};selectStationOnMap(d.name||d.english||"",d)});
-    document.addEventListener("brt:select-train",event=>{const d=event.detail||{};showTrainRoute({label:d.label||"নির্বাচিত ট্রেন",origin:d.origin||"",destination:d.destination||"",routeStops:d.routeStops||[]});focusMap();});
+    document.addEventListener("brt:select-train",event=>{const d=event.detail||{},select=$("#gpsTrainSelect");if(d.key&&select){select.value=d.key;if(select.value===d.key){select.dispatchEvent(new Event("change",{bubbles:true}));focusMap();return}}showTrainRoute({label:d.label||"নির্বাচিত ট্রেন",origin:d.origin||"",destination:d.destination||"",routeStops:d.routeStops||[]});focusMap();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     window.addEventListener("hashchange",()=>{if(location.hash!=="#live-map"&&$("#brt3dPanel")?.classList.contains("is-fullscreen"))setFullscreen(false)});
     setInterval(()=>{if($("#gpsTrainSelect")?.value)refresh()},30000);
