@@ -331,7 +331,10 @@
       if(fallbackReady){if(fallbackTrainMarker)fallbackMap.removeLayer(fallbackTrainMarker);fallbackTrainMarker=L.marker([lat,lon]).addTo(fallbackMap).bindPopup("<strong>"+esc(r.train_label||train.label)+"</strong><br><span>"+(stale?"পুরোনো কমিউনিটি রিপোর্ট":"সর্বশেষ কমিউনিটি GPS")+"</span><br><small>"+esc(age)+"</small>");focusMap();fallbackMap.setView([lat,lon],13)}else{const popup=new maplibregl.Popup({offset:24,closeButton:false}).setHTML("<strong>"+esc(r.train_label||train.label)+"</strong><br><span>"+(stale?"পুরোনো কমিউনিটি রিপোর্ট":"সর্বশেষ কমিউনিটি GPS")+"</span><br><small>"+esc(age)+"</small>");if(!marker)marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([lon,lat]).setPopup(popup).addTo(map);else marker.setLngLat([lon,lat]).setPopup(popup);focusMap();map.flyTo({center:[lon,lat],zoom:13,pitch:0,bearing:0,padding:{top:90,bottom:90,left:70,right:70},duration:900})}
       $("#brt3dUpdated").textContent=(stale?"পুরোনো রিপোর্ট · ":"সর্বশেষ রিপোর্ট · ")+relativeAge+" ("+age+") · accuracy "+Math.round(Number(r.accuracy_m)||0)+"m";
       $("#brt3dSpeed").textContent="—";
-      setStatus(stale?"রিপোর্টটি পুরোনো — অবস্থান বর্তমান নাও হতে পারে":"বাস্তব কমিউনিটি GPS পাওয়া গেছে · অফিসিয়াল রেলওয়ে GPS নয়",!stale);
+      const reportCount=Math.max(0,Number(data.report_count)||0),contributorCount=Math.max(0,Number(data.contributor_count)||0);
+      const confidenceNote=reportCount+"টি রিপোর্ট · "+contributorCount+" জন রিপোর্টদাতা · গত ৩০ মিনিট";
+      $("#brt3dUpdated").textContent+=" · "+confidenceNote;
+      setStatus(stale?"রিপোর্টটি পুরোনো — অবস্থান বর্তমান নাও হতে পারে · "+confidenceNote:"কমিউনিটি GPS রিপোর্ট পাওয়া গেছে · "+confidenceNote+" · অফিসিয়াল রেলওয়ে GPS নয়; স্বাধীনভাবে যাচাইকৃত নয়",!stale);
     }catch(e){clearMarker();showTrainRoute(train);setStatus("GPS সার্ভারে সংযোগ করা যাচ্ছে না · পরিচিত রুট স্টেশন দেখানো হয়েছে");$("#brt3dUpdated").textContent="সার্ভার/নেটওয়ার্ক সমস্যা"}
   }
   function start(){
