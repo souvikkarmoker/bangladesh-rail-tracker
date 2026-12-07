@@ -20,7 +20,15 @@
   const list=document.createElement("div");list.className="transport-chip-list";
   dataset.bus.operators.forEach(name=>{const chip=document.createElement("span");chip.className="transport-chip";chip.textContent=name;list.append(chip)});
   ops.append(h,p,list,makeLink("সম্পূর্ণ পার্টনার ডিরেক্টরি",dataset.bus.partnerDirectoryUrl));
-  grid.append(ops);content.replaceChildren(grid);
+  grid.append(ops);
+  const routeCard=document.createElement("article");routeCard.className="transport-card transport-card-wide";
+  const rh=document.createElement("h3");rh.textContent="জনপ্রিয় আন্তঃনগর বাস রুট";
+  const rp=document.createElement("p");rp.textContent="Jatri-তে প্রকাশিত জনপ্রিয় বাস রুটের তালিকা। এটি রুট-সাজেশন, লাইভ বাস অবস্থান বা নির্দিষ্ট দিনের সময়সূচি নয়।";
+  const search=document.createElement("input");search.type="search";search.className="transport-search";search.placeholder="যাত্রার শহর বা গন্তব্য খুঁজুন";search.setAttribute("aria-label",search.placeholder);
+  const routeList=document.createElement("div");routeList.className="bus-route-list";
+  const paintRoutes=()=>{const q=search.value.trim().toLowerCase();routeList.replaceChildren();dataset.bus.routes.filter(route=>(route.from+" "+route.to).toLowerCase().includes(q)).forEach(route=>{const item=document.createElement("div");item.className="bus-route-row";const path=document.createElement("div");path.className="bus-route-path";const from=document.createElement("strong");from.textContent=route.from;const arrow=document.createElement("span");arrow.textContent=" → ";const to=document.createElement("strong");to.textContent=route.to;path.append(from,arrow,to);const source=document.createElement("small");source.textContent="প্রকাশিত জনপ্রিয় রুট · সময় ও আসন বুকিং সাইটে যাচাই করুন";item.append(path,source,makeLink("টিকিট খুঁজুন",route.bookingUrl));routeList.append(item)});if(!routeList.childNodes.length){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="এই নামে কোনো রুট পাওয়া যায়নি।";routeList.append(empty)}};
+  search.addEventListener("input",paintRoutes);paintRoutes();routeCard.append(rh,rp,search,routeList);grid.append(routeCard);
+  content.replaceChildren(grid);
  }
  function renderAir(){
   const grid=document.createElement("div");grid.className="transport-grid";
