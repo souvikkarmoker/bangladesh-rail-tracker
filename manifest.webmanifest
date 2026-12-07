@@ -1,13 +1,13 @@
 {
-  "name": "Bangladesh Rail Tracker",
-  "short_name": "Rail Tracker",
+  "name": "JATRAONE — Every Journey",
+  "short_name": "JATRAONE",
   "lang": "bn",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#081522",
   "theme_color": "#0b1b2b",
-  "description": "বাংলাদেশের ট্রেনের সময়সূচি, কমিউনিটি GPS ট্র্যাকিং, স্টেশন তথ্য ও যাত্রী রিভিউ — SMS ছাড়াই এক অ্যাপে।",
+  "description": "বাংলাদেশের ট্রেন, বাস ও বিমান যাত্রার তথ্য, রুট, স্টেশন ও ভ্রমণ সেবা এক প্ল্যাটফর্মে।",
   "icons": [
     {
       "src": "/icons/icon.svg",
