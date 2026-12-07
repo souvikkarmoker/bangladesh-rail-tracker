@@ -1,4 +1,4 @@
-/* JATRAONE free Bengali welcome voice — browser-native speech, no paid API or key. */
+/* JATRAONE free Bengali welcome voice — best-effort autoplay with browser-policy fallback. */
 (()=>{
  const button=document.querySelector("#welcomeVoiceBtn");
  if(!button)return;
@@ -6,10 +6,12 @@
  const icon=button.querySelector("span:first-child");
  const greeting="জাত্রা ওয়ান-এ আপনাকে স্বাগতম। আপনার পরবর্তী যাত্রা আরও সহজ করতে ট্রেন, বাস ও বিমানের তথ্য খুঁজুন এক জায়গায়। যাত্রা হোক সহজ, নিশ্চিন্ত ও আনন্দময়।";
  let speaking=false;
- const reset=()=>{
+ let autoAttempted=false;
+ const supported=()=>"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+ const reset=(fallback=false)=>{
   speaking=false;
   button.setAttribute("aria-pressed","false");
-  if(label)label.textContent="স্বাগতম শুনুন";
+  if(label)label.textContent=fallback?"শুনতে ট্যাপ করুন":"স্বাগতম শুনুন";
   if(icon)icon.textContent="🔊";
  };
  const bengaliVoice=()=>{
@@ -18,29 +20,37 @@
    ||voices.find(v=>/^bn(?:-|$)/i.test(v.lang))
    ||null;
  };
- button.addEventListener("click",()=>{
-  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-   if(label)label.textContent="এই ব্রাউজারে ভয়েস সমর্থিত নয়";
-   return;
-  }
-  if(speaking){window.speechSynthesis.cancel();reset();return}
+ const play=()=>{
+  if(!supported()){reset(true);return}
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(greeting);
   const voice=bengaliVoice();
   if(voice){utterance.voice=voice;utterance.lang=voice.lang}
   else utterance.lang="bn-BD";
-  utterance.rate=.88;
-  utterance.pitch=1.02;
-  utterance.volume=1;
+  utterance.rate=.88;utterance.pitch=1.02;utterance.volume=1;
   utterance.onstart=()=>{
    speaking=true;button.setAttribute("aria-pressed","true");
    if(label)label.textContent="বন্ধ করুন";
    if(icon)icon.textContent="⏹";
   };
-  utterance.onend=reset;
-  utterance.onerror=reset;
+  utterance.onend=()=>reset();
+  utterance.onerror=()=>reset(true);
   window.speechSynthesis.speak(utterance);
+ };
+ button.addEventListener("click",()=>{
+  if(!supported()){reset(true);return}
+  if(speaking){window.speechSynthesis.cancel();reset();return}
+  play();
  });
+ // Try once on each page visit. Browsers may block speech until a user gesture.
+ const autoWelcome=()=>{
+  if(autoAttempted||document.visibilityState==="hidden")return;
+  autoAttempted=true;
+  try{play()}catch{reset(true)}
+ };
+ if(document.readyState==="complete")window.setTimeout(autoWelcome,700);
+ else window.addEventListener("load",()=>window.setTimeout(autoWelcome,700),{once:true});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!autoAttempted)autoWelcome()});
  window.addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
 })();
 const API_URL="https://app.rail.bd/api/public/schedules";
