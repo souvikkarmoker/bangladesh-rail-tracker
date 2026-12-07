@@ -1,6 +1,28 @@
 const API_URL="https://app.rail.bd/api/public/schedules";
 const LEGACY_API_URL="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev/api/schedules";
 (()=>{const key="brt-theme";const button=document.querySelector("#themeBtn");let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch{};const apply=()=>{document.documentElement.dataset.theme=theme;if(button){button.textContent=theme==="dark"?"☀️ Light":"🌙 Dark";button.setAttribute("aria-pressed",String(theme==="light"))}};apply();button?.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch{};apply()})})();
+// Open collapsed content panels before navigating to an in-page destination.
+(()=>{
+ const revealTarget=target=>{
+  if(!target)return;
+  let panel=target.closest("details");
+  while(panel){panel.open=true;panel=panel.parentElement?.closest("details")||null}
+ };
+ const revealHash=()=>{
+  const id=decodeURIComponent(location.hash.slice(1));
+  if(id)revealTarget(document.getElementById(id));
+ };
+ document.addEventListener("click",event=>{
+  const link=event.target.closest?.('a[href^="#"]');
+  if(!link)return;
+  const raw=link.getAttribute("href");
+  if(!raw||raw==="#")return;
+  const id=decodeURIComponent(raw.slice(1));
+  revealTarget(document.getElementById(id));
+ });
+ window.addEventListener("hashchange",revealHash);
+ revealHash();
+})();
 const API_SOURCE="https://app.rail.bd/open-data";
 let activeScheduleSource="rail.bd";
 const fromSelect=document.querySelector("#fromStation");
@@ -532,12 +554,12 @@ window.addEventListener("appinstalled",()=>{if(installAppBtn)installAppBtn.hidde
  const inviteUrl=new URL(location.href);
  inviteUrl.hash="";
  inviteUrl.searchParams.set("ref",code);
- const inviteText="বাংলাদেশের ট্রেনের সময়সূচি, স্টেশন ও 3D ট্র্যাকিং দেখতে BD Train Tracker ব্যবহার করুন: "+inviteUrl.toString();
+ const inviteText="বাংলাদেশের ট্রেনের সময়সূচি, স্টেশন ও 3D ট্র্যাকিং দেখতে JATRAONE ব্যবহার করুন: "+inviteUrl.toString();
  codeNode.textContent=code;
  const feedback=message=>{if(status)status.textContent=message};
  share.addEventListener("click",async()=>{
    try{
-     if(navigator.share)await navigator.share({title:"BD Train Tracker",text:"আমার আমন্ত্রণে BD Train Tracker দেখুন",url:inviteUrl.toString()});
+     if(navigator.share)await navigator.share({title:"JATRAONE",text:"আমার আমন্ত্রণে JATRAONE দেখুন",url:inviteUrl.toString()});
      else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(inviteText);feedback("আমন্ত্রণ লিংক কপি হয়েছে। Referral credit এখনো চালু হয়নি।")}
      else feedback("এই ব্রাউজারে Share সুবিধা নেই। লিংকটি কপি করুন।");
    }catch(error){if(error?.name!=="AbortError")feedback("শেয়ার করা যায়নি। আবার চেষ্টা করুন।")}
