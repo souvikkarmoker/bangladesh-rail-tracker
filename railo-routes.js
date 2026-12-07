@@ -1,4 +1,4 @@
-/* Bangladesh Rail Tracker — verified route snapshot adapter.
+/* Bangladesh Rail Tracker — dated route snapshot adapter.
  * Source dataset: https://github.com/aashfaak/Railo
  * Only records explicitly marked as verified Bangladesh Railway E-Ticketing
  * Train Details are included. This is a dated partial snapshot, not live data.
