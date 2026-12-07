@@ -47,7 +47,7 @@
   form.append(flightLabel,flightInput,airportLabel,airportSelect,submit);
   form.addEventListener("submit",event=>{
    event.preventDefault();
-   const flight=flightInput.value.trim().toUpperCase().replace(/\\s+/g," ");
+   const flight=flightInput.value.trim().toUpperCase().replace(/\s+/g," ");
    const airport=airportSelect.value;
    const popup=window.open(dataset.air.fidsUrl,"_blank","noopener,noreferrer");
    const query="Flight "+flight+" · Airport "+airport;
