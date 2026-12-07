@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-07",
+  "notice": "Directory and partner links only. This file does not contain live vehicle positions, real-time seat inventory, fares or guaranteed schedules.",
+  "bus": {
+    "bookingUrl": "https://www.shohoz.com/bus-tickets",
+    "partnerDirectoryUrl": "https://www.shohoz.com/shohoz-partners/1",
+    "operators": ["Hanif Enterprise","Shyamoli Paribahan","Nabil Paribahan","Green Line Paribahan","Ena Transport","Shohagh Paribahan","Soudia Coach Service","Pabna Express"]
+  },
+  "air": {
+    "caabUrl": "https://caab.aero/",
+    "fidsUrl": "http://flights.bane.aero/",
+    "hsiaUrl": "https://www.hsia.gov.bd/",
+    "bookingUrl": "https://www.shohoz.com/air-tickets",
+    "airlines": [
+      {"name":"Biman Bangladesh Airlines","url":"https://www.biman-airlines.com/"},
+      {"name":"US-Bangla Airlines","url":"https://usbair.com/"},
+      {"name":"NOVOAIR","url":"https://www.flynovoair.com/"},
+      {"name":"Air Astra","url":"https://airastra.com/"}
+    ],
+    "airports": [
+      {"code":"DAC","name":"Hazrat Shahjalal International Airport","city":"Dhaka","url":"https://www.hsia.gov.bd/"},
+      {"code":"CGP","name":"Shah Amanat International Airport","city":"Chattogram","url":"http://caab.gov.bd/airports/chittagong.html"},
+      {"code":"ZYL","name":"Osmani International Airport","city":"Sylhet","url":"http://caab.gov.bd/airports/osmani.html"},
+      {"code":"CXB","name":"Cox's Bazar Airport","city":"Cox's Bazar","url":"http://www.caab.gov.bd/airports/coxsbazar.html"},
+      {"code":"JSR","name":"Jashore Airport","city":"Jashore","url":"http://www.caab.gov.bd/airports/jessore.html"},
+      {"code":"RJH","name":"Shah Makhdum Airport","city":"Rajshahi","url":"http://caab.gov.bd/airports/rajshahi.html"},
+      {"code":"BZL","name":"Barishal Airport","city":"Barishal","url":"http://caab.gov.bd/airports/barisal.html"},
+      {"code":"SPD","name":"Saidpur Airport","city":"Saidpur","url":"http://caab.gov.bd/airports/saidpur.html"},
+      {"code":"IRD","name":"Ishwardi Airport","city":"Ishwardi","url":"http://caab.gov.bd/airports/ishwardi.html"}
+    ]
+  },
+  "sources": [
+    {"label":"CAAB — Civil Aviation Authority of Bangladesh","url":"https://caab.aero/"},
+    {"label":"Hazrat Shahjalal International Airport — Airlines directory","url":"https://www.hsia.gov.bd/airlines"},
+    {"label":"Shohoz — Bus operator partners","url":"https://www.shohoz.com/shohoz-partners/1"},
+    {"label":"Shohoz — Terms of Use","url":"https://www.shohoz.com/terms-of-use"}
+  ]
+}
