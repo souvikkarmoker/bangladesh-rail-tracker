@@ -1,4 +1,4 @@
-const CACHE="bd-rail-tracker-v35";
+const CACHE="bd-rail-tracker-v36";
 const FILES=["/","/index.html","/styles.css","/app.js","/live-3d.js","/transport-hub.js","/transport-hub.css","/data/transport-directory.json","/railo-routes.js","/route-details.css","/data/verified-routes.json","/data/station-train-index.json","/data/osm-railway-stations-2026-11.geojson","/data/osm-railway-network-manifest.json","/data/railbd-train-details-candidates.json","/manifest.webmanifest","/icons/icon.svg","/robots.txt","/sitemap.xml"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("bd-rail-tracker-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
