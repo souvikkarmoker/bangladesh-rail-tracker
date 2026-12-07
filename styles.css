@@ -753,3 +753,30 @@ button,a,.service,.train-card,.station-directory-item,.search-card,.lookup-card,
 @media(max-width:760px){.jatra-hero{grid-template-columns:1fr;gap:25px;min-height:0;padding:48px 5px 58px}.jatra-hero:before{inset:8px -10px 0;border-radius:23px}.jatra-hero h1{font-size:clamp(42px,11vw,65px)}.journey-console{transform:none;max-width:520px;width:100%;margin:0 auto}.hero-bottomline{left:5px;right:5px;font-size:8px}.hero-bottomline span:last-child{display:none}.hero-orbit-one{right:-150px;top:30px}.hero-orbit-two{right:-180px;top:0}.journey-nav{grid-template-columns:repeat(2,1fr);gap:5px;padding:8px}.journey-nav a{justify-content:flex-start;padding:0 9px;font-size:11px}}
 @media(max-width:420px){.topbar{height:68px;padding:0 14px}.jatraone-brand .brand-mark{width:39px;height:39px}.jatraone-brand>span:last-child b{font-size:15px}.jatraone-brand small{font-size:8px}.jatra-hero{padding-top:39px}.jatra-hero .eyebrow{font-size:9px;letter-spacing:.12em}.hero-actions>*{flex:1}.hero-trust{gap:9px;font-size:10px}.journey-console{padding:12px}.mode-tile{min-height:68px}.journey-nav a{font-size:10px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.journey-console,.mode-tile,.hero-primary,.hero-secondary{transition:none}.journey-console{transform:none}}
+
+/* JATRAONE clean UI system — restrained spacing, hierarchy and motion */
+:root{--surface-1:rgba(13,31,46,.82);--surface-2:rgba(17,39,56,.72);--focus-ring:rgba(112,222,213,.16)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:radial-gradient(ellipse at 82% -12%,rgba(41,105,126,.22),transparent 34%),linear-gradient(180deg,#081725 0%,#07131f 68%);line-height:1.58}
+main{max-width:1080px;padding:28px 24px 72px}
+.section{margin-top:46px;animation:none}
+.section-head{margin-bottom:15px}
+.section-head .eyebrow{margin-bottom:7px}
+.section h2{font-size:clamp(21px,2.7vw,27px);line-height:1.25}
+.hero{padding-top:48px;padding-bottom:38px}
+.hero:after{opacity:.65}
+.service-grid{gap:11px}
+.service,.train-card{border-radius:15px;box-shadow:none;background:linear-gradient(145deg,rgba(17,40,58,.88),rgba(10,28,42,.88))}
+.service{min-height:126px;padding:16px;gap:4px}
+.service:hover,.train-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.service:after{opacity:.45}
+.train-list{gap:11px}
+.search-card{border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.search-card:focus-within{transform:none}
+.field select,.field input,.search-row input,.transport-search,.flight-lookup-form input,.flight-lookup-form select{border-color:rgba(145,190,216,.22);background:#091a28}
+.route-submit,.search-row button,.flight-lookup-submit{box-shadow:none;transition:filter .2s ease,transform .2s ease}
+.route-submit:hover,.search-row button:hover,.flight-lookup-submit:hover{transform:translateY(-1px)}
+.notice{margin-top:34px}
+footer{margin-top:24px}
+@media(max-width:760px){main{padding:17px 17px 58px}.section{margin-top:37px}.hero{padding-top:39px;padding-bottom:30px}.service-grid{gap:9px}.service{min-height:116px;padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
