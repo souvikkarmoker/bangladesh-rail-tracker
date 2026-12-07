@@ -67,6 +67,66 @@ for (const route of active.routes) {
   assert.ok(Array.isArray(route.stops) && route.stops.length > 1, `Route ${route.trainNumber} has no ordered stops`);
   for (const stop of route.stops) assert.ok(activeStationIds.has(stop.stationId), `Missing station ID ${stop.stationId}`);
 }
+
+
+// Validate the active dated route snapshot independently of the archived source.
+const activeRoutes = active.routes;
+const activeStationIds = new Set(active.stations.map(station => station.id));
+const routeIds = new Set();
+const activeTrainNumbers = new Set();
+const timeToMinutes = (value) => {
+  const match = String(value).match(/^(0?[1-9]|1[0-2]):([0-5]\\d) (am|pm) BST$/i);
+  if (!match) return null;
+  return (Number(match[1]) % 12) * 60 + Number(match[2]) + (match[3].toLowerCase() === "pm" ? 720 : 0);
+};
+const validDate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+
+for (const route of activeRoutes) {
+  const label = route.trainId || route.trainNumber || "unknown route";
+  assert.ok(route.trainId && !routeIds.has(route.trainId), `Duplicate or missing active route ID: ${label}`);
+  routeIds.add(route.trainId);
+  assert.ok(/^\\d{1,5}$/.test(String(route.trainNumber || "")), `Invalid train number on ${label}`);
+  assert.ok(!activeTrainNumbers.has(String(route.trainNumber)), `Duplicate active train number: ${route.trainNumber}`);
+  activeTrainNumbers.add(String(route.trainNumber));
+  assert.ok(route.trainName?.en, `Missing English train name on ${label}`);
+  assert.ok(route.sourceUrl && /^https:\\/\\//.test(route.sourceUrl), `Missing HTTPS source URL on ${label}`);
+  assert.ok(["full", "partial"].includes(route.completeness), `Invalid completeness flag on ${label}`);
+  assert.ok(validDate(route.serviceDate) || validDate(route.validFrom) || validDate(route.checkedOn), `Missing/invalid source date on ${label}`);
+  assert.ok(Array.isArray(route.stops) && route.stops.length >= 2, `Route ${label} must have at least two stops`);
+
+  if (route.sourceType === "third-party-schedule-crosscheck") {
+    assert.equal(route.verified, false, `Third-party route ${label} cannot be officially verified`);
+    assert.equal(route.scheduleVerified, false, `Third-party route ${label} cannot be marked schedule-verified`);
+    assert.ok(Array.isArray(route.crossCheckUrls) && route.crossCheckUrls.length >= 2, `Third-party route ${label} needs cross-check URLs`);
+  } else if (route.verified === true || route.scheduleVerified === true) {
+    assert.ok(["bangladesh-railway-train-details", "official-ministry-press-release"].includes(route.sourceType), `Unapproved source cannot carry verified flags: ${label}`);
+    assert.equal(route.verified, true, `Verified source route ${label} must keep verified=true`);
+    assert.equal(route.scheduleVerified, true, `Verified source route ${label} must keep scheduleVerified=true`);
+  }
+
+  let previousTimeline = null;
+  for (const [index, stop] of route.stops.entries()) {
+    assert.ok(activeStationIds.has(stop.stationId), `Unknown station ${stop.stationId} on ${label}`);
+    let arrival = stop.arrival == null ? null : timeToMinutes(stop.arrival);
+    let departure = stop.departure == null ? null : timeToMinutes(stop.departure);
+    if (stop.arrival != null) assert.notEqual(arrival, null, `Invalid arrival time on ${label} at stop ${index + 1}: ${stop.arrival}`);
+    if (stop.departure != null) assert.notEqual(departure, null, `Invalid departure time on ${label} at stop ${index + 1}: ${stop.departure}`);
+    if (arrival != null && departure != null) {
+      if (departure < arrival) departure += 1440;
+      assert.ok(departure >= arrival, `Departure precedes arrival on ${label} at stop ${index + 1}`);
+    }
+    let event = departure ?? arrival;
+    if (event != null) {
+      if (previousTimeline != null && event < previousTimeline) event += 1440;
+      assert.ok(previousTimeline == null || event >= previousTimeline, `Non-monotonic stop times on ${label} at stop ${index + 1}`);
+      previousTimeline = event;
+    }
+  }
+}
+assert.equal(activeRoutes.filter(route => route.completeness === "full").length, 30, "Expected 30 full active routes");
+assert.equal(activeRoutes.filter(route => route.completeness === "partial").length, 2, "Expected two explicitly partial active routes");
+assert.ok(activeRoutes.filter(route => route.completeness === "partial").every(route => route.verified === true), "Partial source records must retain their source-level verification flags but remain partial");
+
 assert.ok(app.includes("renderStationDirectory"), "Searchable station directory UI missing");
 assert.ok(adapter.includes("stationDirectory"), "Station directory adapter missing");
 assert.ok(adapter.includes('route.completeness==="partial"'), "Partial route records must be excluded from route search");
