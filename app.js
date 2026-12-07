@@ -305,6 +305,22 @@ Promise.resolve(window.BRT_RAILO?.ready).catch(()=>null).finally(loadSchedules);
 
 /* Opt-in community GPS reports — never presented as official railway GPS */
 const GPS_API="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev";
+const gpsServiceHealth=document.querySelector("#gpsServiceHealth");
+async function checkGpsServiceHealth(){
+ if(!gpsServiceHealth)return;
+ try{
+  const response=await fetch(GPS_API+"/health",{headers:{Accept:"application/json"},cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok||data.ok!==true)throw new Error("GPS service unavailable");
+  gpsServiceHealth.className="gps-service-health is-online";
+  gpsServiceHealth.textContent="GPS সার্ভার সংযুক্ত · কমিউনিটি রিপোর্ট সেবা সচল · এটি ট্রেনে GPS রিপোর্ট থাকার নিশ্চয়তা নয়।";
+ }catch{
+  gpsServiceHealth.className="gps-service-health is-offline";
+  gpsServiceHealth.textContent="GPS সার্ভারে সংযোগ নেই · কমিউনিটি লোকেশন রিপোর্ট আপাতত পাঠানো বা দেখা নাও যেতে পারে।";
+ }
+}
+checkGpsServiceHealth();
+setInterval(checkGpsServiceHealth,60000);
 const gpsTrainSelect=document.querySelector("#gpsTrainSelect");
 const gpsConsent=document.querySelector("#gpsConsent");
 const gpsStart=document.querySelector("#gpsStart");
