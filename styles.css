@@ -851,3 +851,14 @@ footer{margin-top:36px}
  .live3d-panel{padding:11px}
 }
 @media(prefers-reduced-motion:reduce){.mode-picker .mode-tile{transition:none}}
+
+
+/* Compact JATRAONE welcome message and accessible, user-initiated voice greeting */
+.welcome-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:5px 0 20px;padding:14px 16px;border:1px solid rgba(105,224,208,.2);border-radius:13px;background:#0e2230}
+.welcome-copy{min-width:0}.welcome-kicker{display:block;margin-bottom:3px;color:#8ce9df;font:700 9px Rajdhani,sans-serif;letter-spacing:.16em}
+.welcome-copy p{margin:0;color:#b8cbd5;font-size:13px;line-height:1.55}.welcome-copy strong{color:#f4d38e;font-size:14px}
+.welcome-voice-btn{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid rgba(105,224,208,.3);border-radius:9px;background:rgba(105,224,208,.08);color:#bff7ed;font:700 12px inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.welcome-voice-btn:hover,.welcome-voice-btn[aria-pressed="true"]{background:rgba(105,224,208,.16);border-color:rgba(105,224,208,.55)}
+.welcome-voice-btn:focus-visible{outline:2px solid #8ce9df;outline-offset:3px}
+@media(max-width:520px){.welcome-strip{align-items:flex-start;flex-direction:column;gap:10px;padding:13px}.welcome-voice-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.welcome-voice-btn{transition:none}}

@@ -1,3 +1,39 @@
+/* JATRAONE welcome greeting — speech starts only after the visitor taps the button. */
+(()=> {
+ const button=document.querySelector("#welcomeVoiceBtn");
+ if(!button)return;
+ const label=button.querySelector("span:last-child");
+ const greeting="জাত্রাওয়ানে আপনাকে স্বাগতম। আপনার পরবর্তী যাত্রা আরও সহজ করতে ট্রেন, বাস ও বিমানের তথ্য খুঁজুন এক জায়গায়।";
+ let speaking=false;
+ const reset=()=>{
+  speaking=false;
+  button.setAttribute("aria-pressed","false");
+  if(label)label.textContent="স্বাগতম শুনুন";
+  button.querySelector("span:first-child").textContent="🔊";
+ };
+ button.addEventListener("click",()=>{
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+   if(label)label.textContent="এই ব্রাউজারে ভয়েস নেই";
+   return;
+  }
+  if(speaking){window.speechSynthesis.cancel();reset();return}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(greeting);
+  utterance.lang="bn-BD";
+  utterance.rate=.92;
+  utterance.pitch=1;
+  utterance.volume=1;
+  utterance.onstart=()=>{
+   speaking=true;button.setAttribute("aria-pressed","true");
+   if(label)label.textContent="বন্ধ করুন";
+   button.querySelector("span:first-child").textContent="⏹";
+  };
+  utterance.onend=reset;
+  utterance.onerror=reset;
+  window.speechSynthesis.speak(utterance);
+ });
+ window.addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
+})();
 const API_URL="https://app.rail.bd/api/public/schedules";
 const LEGACY_API_URL="https://bangladesh-rail-tracker-gps.shouvikshontu.workers.dev/api/schedules";
 (()=>{const key="brt-theme";const button=document.querySelector("#themeBtn");let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch{};const apply=()=>{document.documentElement.dataset.theme=theme;if(button){button.textContent=theme==="dark"?"☀️ Light":"🌙 Dark";button.setAttribute("aria-pressed",String(theme==="light"))}};apply();button?.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch{};apply()})})();
