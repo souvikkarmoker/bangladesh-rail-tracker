@@ -2706,12 +2706,12 @@
       "verified": false,
       "scheduleVerified": false,
       "completeness": "full",
-      "checkedOn": "2026-12-05",
-      "sourceUrl": "https://www.trainjatri.com/trains/drutojan-express",
+      "checkedOn": "2026-12-07",
+      "sourceUrl": "https://app.rail.bd/trains/drutojan-express-757",
       "crossCheckUrls": [
-        "https://railmatebd.com/en/trains/757",
-        "https://railmatebd.com/en/trains/758",
-        "https://app.rail.bd/trains/drutojan-express-758"
+        "https://app.rail.bd/trains/drutojan-express-757",
+        "https://www.trainjatri.com/trains/drutojan-express",
+        "https://railmatebd.com/en/trains/757"
       ],
       "trainId": "train-757-dhaka-panchagarh",
       "trainNumber": "757",
@@ -2875,12 +2875,12 @@
       "verified": false,
       "scheduleVerified": false,
       "completeness": "full",
-      "checkedOn": "2026-12-05",
-      "sourceUrl": "https://www.trainjatri.com/trains/drutojan-express",
+      "checkedOn": "2026-12-07",
+      "sourceUrl": "https://app.rail.bd/trains/drutojan-express-758",
       "crossCheckUrls": [
-        "https://railmatebd.com/en/trains/757",
-        "https://railmatebd.com/en/trains/758",
-        "https://app.rail.bd/trains/drutojan-express-758"
+        "https://app.rail.bd/trains/drutojan-express-758",
+        "https://www.trainjatri.com/trains/drutojan-express",
+        "https://railmatebd.com/en/trains/758"
       ],
       "trainId": "train-758-panchagarh-dhaka",
       "trainNumber": "758",
