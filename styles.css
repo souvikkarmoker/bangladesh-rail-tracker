@@ -726,3 +726,7 @@ button,a,.service,.train-card,.station-directory-item,.search-card,.lookup-card,
 .ttms-result{padding:10px 12px;border-radius:10px;background:rgba(25,68,86,.28)}
 .ttms-result p{margin:5px 0}
 @media(max-width:520px){.ttms-sms-card{padding:12px}.ttms-sms-link{width:100%}}
+
+.gps-service-health{margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);font-size:12px;color:var(--muted)}
+.gps-service-health.is-online{border-color:rgba(112,222,180,.32);background:rgba(112,222,180,.07);color:#83e2c4}
+.gps-service-health.is-offline{border-color:rgba(235,110,110,.35);background:rgba(235,110,110,.07);color:#ffaaa4}
