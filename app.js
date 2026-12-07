@@ -118,7 +118,7 @@ function makeCard(t){
 function connectTrainCardToMap(card,t){
  const select=()=>{
   const label=trainName(t),origin=stationName(t.origin),destination=stationName(t.destination);
-  document.dispatchEvent(new CustomEvent("brt:select-train",{detail:{label,origin,destination,routeStops:t.routeStops||t.stops||[]}}));
+  document.dispatchEvent(new CustomEvent("brt:select-train",{detail:{key:gpsKey(t),trainNumber:publishedTrainNumber(t),label,origin,destination,routeStops:t.routeStops||t.stops||[]}}));
   document.querySelector("#brt3dPanel")?.scrollIntoView({behavior:"smooth",block:"center"});
  };
  // Keep links and expandable route details usable: only plain card clicks select the map.
@@ -341,8 +341,40 @@ function fillGpsTrains(){
 }
 function selectedGpsTrain(){
  const option=gpsTrainSelect.selectedOptions[0];
- return option&&option.value?{key:option.value,label:option.dataset.label||option.textContent}:null;
+ return option&&option.value?{key:option.value,label:option.dataset.label||option.textContent,number:(option.value.match(/^n-(\\d+)$/)||[])[1]||""}:null;
 }
+function updateOfficialSmsLink(){
+ const link=document.querySelector("#officialTtmsSmsLink"),train=selectedGpsTrain();
+ if(!link)return;
+ if(!train?.number){link.href="#";link.setAttribute("aria-disabled","true");link.textContent="ট্রেন নম্বর নির্বাচন করুন";return}
+ link.href="sms:16318?body="+encodeURIComponent("TR "+train.number);
+ link.removeAttribute("aria-disabled");
+ link.textContent="SMS অ্যাপে খুলুন · TR "+train.number;
+}
+const ttmsReply=document.querySelector("#officialTtmsReply");
+const ttmsResult=document.querySelector("#officialTtmsResult");
+document.querySelector("#parseOfficialTtms")?.addEventListener("click",()=>{
+ const raw=String(ttmsReply?.value||"").trim();
+ if(!raw){ttmsResult.textContent="প্রাপ্ত ১৬৩১৮ SMS-এর উত্তর এখানে পেস্ট করুন।";return}
+ const next=raw.match(/Next\\s*Stn\\s*:\\s*([^,\\r\\n]+)(?:,\\s*([\\d.]+)\\s*km)?/i);
+ const nextStop=raw.match(/Next\\s*Stop\\s*:\\s*([^@\\r\\n]+)(?:@\\s*([^\\r\\n]+))?/i);
+ const delay=raw.match(/Delay\\s*:\\s*([^\\r\\n]+)/i);
+ const left=raw.match(/Left\\s+(.+?)\\s+at\\s+([0-9:]+)/i);
+ const fields=[];
+ const add=(label,value)=>{if(value){const row=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+" · ";row.append(strong,document.createTextNode(value));fields.push(row)}};
+ const station=next?.[1]?.trim();
+ add("পরবর্তী স্টেশন",station);
+ add("পরবর্তী স্টেশনের দূরত্ব",next?.[2]?next[2]+" km":"");
+ add("পরবর্তী নির্ধারিত স্টপ",nextStop?.[1]?.trim());
+ add("ট্রেন ছাড়ার তথ্য",left?left[1].trim()+" · "+left[2]:"");
+ add("বিলম্ব",delay?.[1]?.trim());
+ if(!fields.length){ttmsResult.textContent="SMS-এর পরিচিত TTMS ফরম্যাট শনাক্ত হয়নি। মূল উত্তরটি আবার পরীক্ষা করে পেস্ট করুন।";return}
+ ttmsResult.replaceChildren(...fields);
+ const note=document.createElement("small");note.className="hint";note.textContent="আপনার পেস্ট করা SMS থেকে তথ্য পড়া হয়েছে; সার্ভার থেকে SMS-এর সত্যতা যাচাই করা হয়নি। এটি লাইভ GPS স্থানাঙ্ক নয়।";
+ ttmsResult.append(note);
+ if(station)document.dispatchEvent(new CustomEvent("brt:select-station",{detail:{name:station,source:"user-pasted-ttms-sms"}}));
+});
+
 async function refreshGpsLatest(){
  const train=selectedGpsTrain();
  if(!train){gpsLatest.textContent="ট্রেন নির্বাচন করলে কমিউনিটি রিপোর্ট দেখা যাবে।";return}
@@ -392,9 +424,10 @@ gpsStart?.addEventListener("click",()=>{
  },error=>{const reason=error.code===1?"লোকেশন ব্যবহারের অনুমতি দেওয়া হয়নি।":error.code===2?"GPS অবস্থান পাওয়া যাচ্ছে না।":error.code===3?"GPS অবস্থান পেতে সময় শেষ হয়েছে।":(error.message||"GPS লোকেশন পাওয়া যায়নি।");stopGpsSharing(reason)},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
 });
 gpsStop?.addEventListener("click",stopGpsSharing);
-gpsTrainSelect?.addEventListener("change",()=>{refreshGpsLatest();if(gpsWatchId!==null)stopGpsSharing()});
+gpsTrainSelect?.addEventListener("change",()=>{updateOfficialSmsLink();refreshGpsLatest();if(gpsWatchId!==null)stopGpsSharing()});
 gpsConsent?.addEventListener("change",()=>{if(!gpsConsent.checked&&gpsWatchId!==null)stopGpsSharing()});
 fillGpsTrains();
+updateOfficialSmsLink();
 refreshGpsLatest();
 setInterval(refreshGpsLatest,30000);
 
