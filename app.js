@@ -289,8 +289,8 @@ async function loadSchedules(){
   fillStationSelect(fromSelect,fallbackStations);fillStationSelect(toSelect,fallbackStations);fillStationSelect(boardSelect,fallbackStations);
   renderStationDirectory();
   dataStatus.textContent=window.BRT_RAILO?.getSnapshotInfo()?"আংশিক রুট ডেটা":"ডেটা পাওয়া যায়নি";
-  document.querySelector("#resultSummary").textContent=window.BRT_RAILO?.getSnapshotInfo()?"মূল সময়সূচি সার্ভার অনুপলব্ধ; তারিখযুক্ত যাচাইকৃত রুট স্ন্যাপশট থেকে সীমিত অনুসন্ধান চালু আছে।":"বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
-  list.replaceChildren(showEmpty("মূল ডেটা সার্ভার অনুপলব্ধ। উপলভ্য যাচাইকৃত স্ন্যাপশট সীমিত রুটে কাজ করতে পারে; কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
+  document.querySelector("#resultSummary").textContent=window.BRT_RAILO?.getSnapshotInfo()?"মূল সময়সূচি সার্ভার অনুপলব্ধ; তারিখযুক্ত রুট স্ন্যাপশট থেকে সীমিত অনুসন্ধান চালু আছে। প্রতিটি ফলাফলের উৎস ও যাচাই-অবস্থা দেখুন।":"বর্তমানে প্রকাশিত সময়সূচির ডেটা লোড করা যাচ্ছে না।";
+  list.replaceChildren(showEmpty("মূল ডেটা সার্ভার অনুপলব্ধ। সীমিত রুট স্ন্যাপশটের ফলাফল পাওয়া যেতে পারে; উৎস ও যাচাইয়ের অবস্থা প্রতিটি কার্ডে দেখানো হবে। কোনো কাল্পনিক ফলাফল দেখানো হবে না।"));
   renderBoard(boardSelect.value);
   renderLookup();
   message.textContent="rail.bd ও ব্যাকআপ সময়সূচি সার্ভারে সংযোগ করা যায়নি; সীমিত রুট ডেটা থাকলে সেটি ব্যবহার করা যাবে।";
