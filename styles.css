@@ -780,3 +780,74 @@ main{max-width:1080px;padding:28px 24px 72px}
 footer{margin-top:24px}
 @media(max-width:760px){main{padding:17px 17px 58px}.section{margin-top:37px}.hero{padding-top:39px;padding-bottom:30px}.service-grid{gap:9px}.service{min-height:116px;padding:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* JATRAONE minimal information architecture */
+:root{--bg:#091722;--panel:#102433;--line:rgba(151,183,199,.13)}
+body{background:#091722}
+main{max-width:1040px;padding:24px 24px 64px}
+.topbar{height:68px;background:rgba(9,23,34,.96);backdrop-filter:blur(12px)}
+.brand-mark{width:38px;height:38px;border-radius:11px;box-shadow:none}
+.hero.minimal-hero{max-width:none;padding:38px 0 24px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:34px;animation:none}
+.minimal-hero:after,.minimal-hero .hero-orbit,.hero-trust,.hero-bottomline,.journey-nav{display:none!important}
+.minimal-hero h1{font-size:clamp(34px,5vw,52px);line-height:1.22;letter-spacing:-.035em}
+.minimal-hero h1 em{text-shadow:none}
+.minimal-hero .sub{font-size:15px;margin:12px 0 0;max-width:440px}
+.mode-picker{display:grid;grid-template-columns:1fr;gap:9px}
+.mode-picker .mode-tile{display:flex;align-items:center;gap:13px;min-height:66px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:#102433;text-decoration:none;transition:background .18s,border-color .18s}
+.mode-picker .mode-tile:hover{transform:none;background:#142d3d;border-color:rgba(112,222,213,.32);box-shadow:none}
+.mode-picker .mode-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.045);font-size:19px}
+.mode-picker .mode-tile>span:nth-child(2){display:grid;gap:1px}
+.mode-picker .mode-tile b{font-size:14px}
+.mode-picker .mode-tile small{font-size:11px;color:var(--muted)}
+.section{margin-top:34px;animation:none}
+.section-head{margin-bottom:13px;align-items:center}
+.section h2{font-size:21px;letter-spacing:-.02em}
+.eyebrow{font-size:10px;letter-spacing:.12em;margin-bottom:6px}
+.search-card,.lookup-card,.station-directory-card,.tracking-card,.station-board-card,.live3d-panel,.transport-card,.rewards-hero,.referral-card,.notice{border-radius:14px;box-shadow:none;backdrop-filter:none}
+.search-card,.lookup-card,.station-directory-card,.tracking-card,.station-board-card{padding:18px;background:#102433;border:1px solid var(--line)}
+.search-card:focus-within{transform:none}
+.field select,.field input,.lookup-row input,.station-directory-card>input,.transport-search{background:#0b1d2a;border-color:var(--line);border-radius:9px;box-shadow:none}
+.route-submit,.lookup-row button,.flight-lookup-submit{border-radius:9px;box-shadow:none}
+.live3d-panel{margin-top:30px;padding:16px;background:#102433;border:1px solid var(--line)}
+.live3d-map-wrap{border-radius:11px}
+.transport-hub{margin-top:34px}
+.transport-tabs{width:100%;display:grid;grid-template-columns:repeat(2,1fr);border-radius:10px;background:#0b1d2a}
+.transport-tab{min-height:42px}
+.transport-tab.is-active{background:#e9c36f;color:#182633}
+.transport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.transport-card{background:#102433;border:1px solid var(--line);padding:16px;border-radius:13px}
+.transport-card-wide{grid-column:1/-1}
+.transport-card p{font-size:12px}
+.transport-link{box-shadow:none}
+.content-disclosure{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#0e2230;overflow:hidden}
+.content-disclosure>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;list-style:none;font-weight:700;font-size:14px}
+.content-disclosure>summary::-webkit-details-marker{display:none}
+.content-disclosure>summary:after{content:"＋";color:var(--cyan);font-size:18px}
+.content-disclosure[open]>summary:after{content:"−"}
+.content-disclosure>summary span{margin-left:auto;color:var(--muted);font-size:11px;font-weight:500}
+.content-disclosure>.section{margin:0;padding:5px 16px 18px;border:0;background:transparent}
+.content-disclosure .section-head{margin-top:8px}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.service,.train-card{border-radius:12px;box-shadow:none;background:#102433}
+.service{min-height:112px;padding:14px}
+.service:after{display:none}
+.service:hover,.train-card:hover{transform:none;box-shadow:none}
+footer{margin-top:36px}
+@media(max-width:700px){
+ main{padding:15px 15px 48px}
+ .hero.minimal-hero{grid-template-columns:1fr;gap:18px;padding:30px 0 16px}
+ .minimal-hero h1{font-size:36px}
+ .mode-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .mode-picker .mode-tile{min-height:86px;flex-direction:column;align-items:flex-start;gap:5px;padding:10px}
+ .mode-picker .mode-icon{width:30px;height:30px;font-size:16px}
+ .mode-picker .mode-tile b{font-size:12px}
+ .mode-picker .mode-tile small{font-size:10px}
+ .section{margin-top:28px}
+ .section h2{font-size:19px}
+ .transport-grid{grid-template-columns:1fr}
+ .transport-card-wide{grid-column:auto}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content-disclosure>.section{padding:4px 11px 14px}
+ .live3d-panel{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){.mode-picker .mode-tile{transition:none}}
