@@ -57,6 +57,20 @@
       <a href="#live-tracking"><span>03</span> কমিউনিটি GPS</a>
       <a href="#rewards"><span>04</span> রিওয়ার্ডস</a>
     </nav>
+    <section class="section route-search-section" id="route-planner">
+      <div class="section-head"><div><p class="eyebrow">PLAN YOUR JOURNEY</p><h2>আপনার ট্রেন যাত্রা পরিকল্পনা করুন</h2><p class="hint">শুরু ও গন্তব্য স্টেশন এবং যাত্রার তারিখ নির্বাচন করুন।</p></div><span class="live-tag">TRAIN ROUTE SEARCH</span></div>
+      <form id="routeForm" class="search-card route-planner-card">
+        <div class="route-fields">
+          <div class="field"><label for="fromStation">কোথা থেকে</label><select id="fromStation" required><option value="">শুরু স্টেশন বাছুন</option></select></div>
+          <button id="swapBtn" class="swap-btn" type="button" aria-label="স্টেশন অদলবদল">⇅</button>
+          <div class="field"><label for="toStation">কোথায় যাবেন</label><select id="toStation" required><option value="">গন্তব্য স্টেশন বাছুন</option></select></div>
+          <div class="field date-field"><label for="journeyDate">যাত্রার তারিখ</label><input id="journeyDate" type="date" required></div>
+        </div>
+        <button id="searchBtn" class="route-submit" type="submit">ট্রেন খুঁজুন <span>→</span></button>
+        <p class="hint">প্রধান ডেটা উৎস: <a href="https://app.rail.bd/open-data" target="_blank" rel="noopener">rail.bd Open Data</a> · ODC-BY 1.0 — rail.bd-কে কৃতিত্বসহ ব্যবহার করা হয়েছে। এটি সময়সূচির ডেটা, লাইভ GPS নয়; যাত্রার আগে বাংলাদেশ রেলওয়ের অফিসিয়াল তথ্য যাচাই করুন।</p>
+        <p id="formMessage" class="form-message" role="status"></p><button id="refreshBtn" class="refresh-btn" type="button">ডেটা রিফ্রেশ করুন</button>
+      </form>
+    </section>
     <section class="section" id="train-lookup">
       <div class="section-head"><div><p class="eyebrow">TRAIN LOOKUP</p><h2>নাম বা নম্বর দিয়ে ট্রেন খুঁজুন</h2></div></div>
       <div class="lookup-card">
