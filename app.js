@@ -341,7 +341,7 @@ function fillGpsTrains(){
 }
 function selectedGpsTrain(){
  const option=gpsTrainSelect.selectedOptions[0];
- return option&&option.value?{key:option.value,label:option.dataset.label||option.textContent,number:(option.value.match(/^n-(\\d+)$/)||[])[1]||""}:null;
+ return option&&option.value?{key:option.value,label:option.dataset.label||option.textContent,number:(option.value.match(/^n-(\d+)$/)||[])[1]||""}:null;
 }
 function updateOfficialSmsLink(){
  const link=document.querySelector("#officialTtmsSmsLink"),train=selectedGpsTrain();
@@ -356,10 +356,10 @@ const ttmsResult=document.querySelector("#officialTtmsResult");
 document.querySelector("#parseOfficialTtms")?.addEventListener("click",()=>{
  const raw=String(ttmsReply?.value||"").trim();
  if(!raw){ttmsResult.textContent="প্রাপ্ত ১৬৩১৮ SMS-এর উত্তর এখানে পেস্ট করুন।";return}
- const next=raw.match(/Next\\s*Stn\\s*:\\s*([^,\\r\\n]+)(?:,\\s*([\\d.]+)\\s*km)?/i);
- const nextStop=raw.match(/Next\\s*Stop\\s*:\\s*([^@\\r\\n]+)(?:@\\s*([^\\r\\n]+))?/i);
- const delay=raw.match(/Delay\\s*:\\s*([^\\r\\n]+)/i);
- const left=raw.match(/Left\\s+(.+?)\\s+at\\s+([0-9:]+)/i);
+ const next=raw.match(/Next\s*Stn\s*:\s*([^,\r\n]+)(?:,\s*([\d.]+)\s*km)?/i);
+ const nextStop=raw.match(/Next\s*Stop\s*:\s*([^@\r\n]+)(?:@\s*([^\r\n]+))?/i);
+ const delay=raw.match(/Delay\s*:\s*([^\r\n]+)/i);
+ const left=raw.match(/Left\s+(.+?)\s+at\s+([0-9:]+)/i);
  const fields=[];
  const add=(label,value)=>{if(value){const row=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+" · ";row.append(strong,document.createTextNode(value));fields.push(row)}};
  const station=next?.[1]?.trim();
