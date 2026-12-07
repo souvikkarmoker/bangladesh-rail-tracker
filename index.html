@@ -71,7 +71,16 @@
         <div class="tracking-actions"><button id="gpsStart" class="route-submit" type="button">লোকেশন শেয়ার শুরু করুন</button><button id="gpsStop" class="refresh-btn" type="button" disabled>শেয়ার বন্ধ করুন</button></div>
         <p id="gpsStatus" class="hint" role="status">আপনার অনুমতি ছাড়া কোনো অবস্থান নেওয়া বা পাঠানো হবে না।</p>
         <div class="gps-latest"><b>সর্বশেষ রিপোর্ট</b><div id="gpsLatest" aria-live="polite">ট্রেন নির্বাচন করলে কমিউনিটি রিপোর্ট দেখা যাবে।</div></div>
-        <p class="hint">গুরুত্বপূর্ণ: এটি যাত্রীদের স্বেচ্ছায় পাঠানো কমিউনিটি রিপোর্ট, বাংলাদেশ রেলওয়ের যাচাইকৃত GPS নয়। রিপোর্ট ভুল বা পুরোনো হতে পারে। রিপোর্ট ২৪ ঘণ্টার মধ্যে মুছে ফেলা হয়; শেয়ার বন্ধ করলে নতুন লোকেশন পাঠানো বন্ধ হবে।</p>
+        <div class="ttms-sms-card">
+          <div><b>বাংলাদেশ রেলওয়ে TTMS · SMS অবস্থান</b><p class="hint">ট্রেন নির্বাচন করার পর ১৬৩১৮ নম্বরে <strong>TR ট্রেন নম্বর</strong> পাঠিয়ে SMS-এ পাওয়া অবস্থান, পরবর্তী স্টেশন ও বিলম্বের তথ্য দেখতে পারেন। মোবাইল অপারেটরের চার্জ/সেবা-উপলভ্যতা প্রযোজ্য হতে পারে।</p></div>
+          <a id="officialTtmsSmsLink" class="route-submit ttms-sms-link" href="#" aria-disabled="true">ট্রেন নম্বর নির্বাচন করুন</a>
+          <label for="officialTtmsReply">১৬৩১৮ থেকে পাওয়া SMS-এর উত্তর এখানে পেস্ট করুন</label>
+          <textarea id="officialTtmsReply" rows="4" placeholder="উদাহরণ: Next Stn: Bagzana, 4.9km&#10;Delay: 03:49"></textarea>
+          <button id="parseOfficialTtms" class="refresh-btn" type="button">SMS তথ্য দেখান</button>
+          <div id="officialTtmsResult" class="ttms-result" aria-live="polite">SMS-এর উত্তর পেস্ট করলে পরবর্তী স্টেশন ম্যাপে চিহ্নিত হবে।</div>
+          <small class="hint">এটি আপনার পেস্ট করা TTMS SMS-এর তথ্য; স্বয়ংক্রিয় SMS inbox access বা live GPS coordinate নয়।</small>
+        </div>
+        <p class="hint">গুরুত্বপূর্ণ: কমিউনিটি GPS হলো যাত্রীদের স্বেচ্ছায় পাঠানো রিপোর্ট, বাংলাদেশ রেলওয়ের যাচাইকৃত GPS নয়। রিপোর্ট ভুল বা পুরোনো হতে পারে। রিপোর্ট ২৪ ঘণ্টার মধ্যে মুছে ফেলা হয়; শেয়ার বন্ধ করলে নতুন লোকেশন পাঠানো বন্ধ হবে।</p>
       </div>
     </section>
     <section class="section" id="rewards">
