@@ -66,3 +66,12 @@ Reviewed Bangladesh Railway's published Western Zone intercity timetable No. 54,
 - For Drutojan, the intermediate 24-stop sequence/times remain sourced from third-party transcriptions. Their sourceType remains third-party-schedule-crosscheck, and both official verification flags remain false.
 
 The Eastern Zone PDF link was not accessible for extraction in this review. No Eastern Zone station-level timings were changed from this PDF check.
+
+## Consolidated structural audit summary (2026-12-08)
+
+- Reviewed all 32 active route records: 28 Bangladesh Railway train-detail records, 2 Ministry of Railways Pabna service notices, and 2 Drutojan third-party station-by-station snapshots.
+- Structural scan found no duplicate active train numbers or route IDs, unknown station references, malformed time strings, or non-chronological stop sequences. This is a data-integrity check, not proof of live operation.
+- 30 records remain full and two records (Cox's Bazar Express 813 and Parjotak Express 815) remain partial pending authoritative Biman Bandar stop/time confirmation.
+- Pabna 807/808 commercial effective date is 2026-11-20, per the Ministry's launch release.
+- Western Zone endpoint cross-checks are documented above. The Eastern Zone WTT-54 PDF could not be extracted here; no station-level schedule values were changed on the basis of that inaccessible file.
+- Route validation code was repaired in PR #52: duplicate declaration removed, digit/date regexes corrected, and expectations aligned with the Pabna and Drutojan data check dates. Cloudflare static build/deploy passed; no separate GitHub Actions workflow was configured for this repository, so the custom validator was not independently executed in CI during this run.

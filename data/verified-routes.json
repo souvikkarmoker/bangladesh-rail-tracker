@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "Official dated route snapshots and published service notices; not live train positions. Route records include source-specific validity dates. Intermediate stop times are shown only when the source publishes them. Added Drutojan Express 757/758 full station-by-station timetable from TrainJatri (last updated 2026-08-24), cross-checked against RailMate and Rail.bd pages on 2026-12-05. These are third-party timetable transcriptions, not a new official Bangladesh Railway feed; source verification flags remain false. Confirm times with Bangladesh Railway before travel.",
+  "notice": "Official dated route snapshots and published service notices; not live train positions. Route records include source-specific validity dates. Intermediate stop times are shown only when the source publishes them. Drutojan Express 757/758 full station-by-station stop lists remain third-party transcriptions (TrainJatri, last updated 2026-08-24), cross-checked against RailMate, Rail.bd and Bangladesh Railway WTT-54 Western Zone endpoint details on 2026-12-08. The WTT-54 PDF is effective 2025-03-10 and is dated corroboration, not proof of current operation; official verification flags remain false. Confirm times with Bangladesh Railway before travel.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
