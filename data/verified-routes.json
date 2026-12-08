@@ -2706,12 +2706,13 @@
       "verified": false,
       "scheduleVerified": false,
       "completeness": "full",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "sourceUrl": "https://app.rail.bd/trains/drutojan-express-757",
       "crossCheckUrls": [
         "https://app.rail.bd/trains/drutojan-express-757",
         "https://www.trainjatri.com/trains/drutojan-express",
-        "https://railmatebd.com/en/trains/757"
+        "https://railmatebd.com/en/trains/757",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-railway/2024/12/59b5aa56840546f1a05b0741b8cca044.pdf"
       ],
       "trainId": "train-757-dhaka-panchagarh",
       "trainNumber": "757",
@@ -2862,7 +2863,8 @@
           "haltVerified": true
         }
       ],
-      "trainType": "আন্তঃনগর"
+      "trainType": "আন্তঃনগর",
+      "notes": "On 2026-12-08, endpoint times and no-weekly-off-day status were additionally compared with Bangladesh Railway's WTT-54 Western Zone PDF (effective 10 March 2025); this is dated corroboration only. The 24 intermediate station times remain third-party transcriptions, so official verification flags remain false."
     },
     {
       "trainName": {
@@ -2875,12 +2877,13 @@
       "verified": false,
       "scheduleVerified": false,
       "completeness": "full",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "sourceUrl": "https://app.rail.bd/trains/drutojan-express-758",
       "crossCheckUrls": [
         "https://app.rail.bd/trains/drutojan-express-758",
         "https://www.trainjatri.com/trains/drutojan-express",
-        "https://railmatebd.com/en/trains/758"
+        "https://railmatebd.com/en/trains/758",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-railway/2024/12/59b5aa56840546f1a05b0741b8cca044.pdf"
       ],
       "trainId": "train-758-panchagarh-dhaka",
       "trainNumber": "758",
@@ -3031,7 +3034,8 @@
           "haltVerified": true
         }
       ],
-      "trainType": "আন্তঃনগর"
+      "trainType": "আন্তঃনগর",
+      "notes": "On 2026-12-08, endpoint times and no-weekly-off-day status were additionally compared with Bangladesh Railway's WTT-54 Western Zone PDF (effective 10 March 2025); this is dated corroboration only. The 24 intermediate station times remain third-party transcriptions, so official verification flags remain false."
     }
   ],
   "stations": [

@@ -55,3 +55,14 @@ A further review found conflicting secondary transcriptions for the two partial 
 - Bangladesh Railway's official Eastern Zone Timetable No. 54 publication is linked from https://railway.gov.bd/pages/static-pages/691997bf933eb65569ddec51. The linked PDF was not machine-readable in this review, and the public e-ticket journey-search URL is not a station-by-station API response.
 
 Because the secondary stop times disagree and the official primary station-level evidence could not be extracted and confirmed, no Biman Bandar stop or time has been inserted. Trains 813 and 815 remain explicitly partial; this is intentional data-quality protection, not a missing-data fix to guess at.
+
+### Official Western Zone WTT-54 endpoint cross-check (checked 2026-12-08)
+
+Reviewed Bangladesh Railway's published Western Zone intercity timetable No. 54, stated effective 10 March 2025: https://railway.gov.bd/pages/static-pages/691997b8933eb65569dde71d (PDF: https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-railway/2024/12/59b5aa56840546f1a05b0741b8cca044.pdf).
+
+- The official table's endpoint departures/arrivals and weekly off-days agree with the active route records for 753/754, 755/756, 759/760, 769/770, and 791/792.
+- The same official PDF lists Drutojan 757 as Dhaka 20:45 → Panchagarh 07:10 and 758 as Panchagarh 07:20 → Dhaka 18:55, with no weekly off-day shown. The active snapshot endpoints and no-off-day value agree.
+- The PDF is WTT-54 effective 10 March 2025, not a newly issued 2026 timetable. Treat this as an official historical cross-check, not proof that no later operational change occurred.
+- For Drutojan, the intermediate 24-stop sequence/times remain sourced from third-party transcriptions. Their sourceType remains third-party-schedule-crosscheck, and both official verification flags remain false.
+
+The Eastern Zone PDF link was not accessible for extraction in this review. No Eastern Zone station-level timings were changed from this PDF check.
