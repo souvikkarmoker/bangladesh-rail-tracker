@@ -15,6 +15,7 @@
  function renderBus(){
   const grid=document.createElement("div");grid.className="transport-grid";
   grid.append(card("বাস টিকিট ও রুট সার্চ","Shohoz-এর বুকিং পোর্টালে প্রকাশিত অপারেটর, রুট, যাত্রার তারিখ ও আসন-উপলভ্যতা যাচাই করুন।",[{label:"বাস খুঁজুন ও টিকিট",url:dataset.bus.bookingUrl},{label:"অপারেটর তালিকা",url:dataset.bus.partnerDirectoryUrl}]));
+  if(dataset.bus.apiPartner)grid.append(card("Bus API Integration · Partner Access","লাইভ বাস সময়সূচি, সিট ম্যাপ ও বুকিং API পেতে পার্টনার অনুমোদন ও sandbox credentials প্রয়োজন। JATRAONE এখনো এই API-তে সংযুক্ত নয়।",[{label:"API Partnership details",url:dataset.bus.apiPartner.url}]));
   const ops=document.createElement("article");ops.className="transport-card transport-card-wide";
   const h=document.createElement("h3");h.textContent="পার্টনার বাস অপারেটর";
   const p=document.createElement("p");p.textContent="Shohoz-এর প্রকাশিত পার্টনার ডিরেক্টরি থেকে নির্বাচিত অপারেটর; নির্দিষ্ট রুটে সেবা বা আসন আছে কি না বুকিংয়ের সময় যাচাই করুন।";
@@ -57,7 +58,8 @@
   });
   lookup.append(eyebrow,title,intro,form,note);
   grid.append(lookup);
-  grid.append(card("CAAB Flight Information","CAAB-এর অফিসিয়াল সাইটে Flight Information ও FIDS সংক্রান্ত তথ্য দেখুন।",[{label:"CAAB Flight Information",url:dataset.air.caabUrl},{label:"FIDS Portal",url:dataset.air.fidsUrl},{label:"Dhaka Airport",url:dataset.air.hsiaUrl}]));
+  grid.append(card("অফিসিয়াল Flight Information","HSIA-এর অফিসিয়াল FIDS পোর্টালে আগমন ও প্রস্থানের তথ্য দেখুন।",[{label:"সব ফ্লাইট তথ্য",url:dataset.air.fidsUrl},{label:"CAAB",url:dataset.air.caabUrl},{label:"Dhaka Airport",url:dataset.air.hsiaUrl}]));
+  if(Array.isArray(dataset.air.fidsViews))grid.append(card("আগমন ও প্রস্থানের বোর্ড","বিমানবন্দরের অফিসিয়াল বিভাগভিত্তিক FIDS পেজ খুলুন।",dataset.air.fidsViews));
   grid.append(card("ফ্লাইট টিকিট","টিকিট বুকিংয়ের আগে এয়ারলাইনের নিজস্ব ওয়েবসাইটে সময় ও ভাড়া মিলিয়ে নিন।",[{label:"Shohoz Air Tickets",url:dataset.air.bookingUrl}]));
   const airlines=document.createElement("article");airlines.className="transport-card transport-card-wide";
   const h=document.createElement("h3");h.textContent="বাংলাদেশের যাত্রীবাহী এয়ারলাইন";

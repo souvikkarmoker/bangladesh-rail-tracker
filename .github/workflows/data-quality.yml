@@ -12,6 +12,8 @@ on:
       - "index.html"
       - "styles.css"
       - "railo-routes.js"
+      - "transport-hub.js"
+      - "data/transport-directory.json"
       - ".github/workflows/data-quality.yml"
   pull_request:
     branches: [main]
@@ -42,6 +44,7 @@ jobs:
           node --check app.js
           node --check live-3d.js
           node --check railo-routes.js
+          node --check transport-hub.js
       - name: Validate imported railway data and provenance
         run: node scripts/validate-data.mjs
       - name: Validate station train index
