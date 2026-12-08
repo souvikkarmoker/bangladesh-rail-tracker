@@ -44,3 +44,14 @@ This is a targeted cross-check, not a complete official Bangladesh Railway datab
 - Pabna 807/808 remain based on the dated Ministry press release already attached to those records.
 - Drutojan 757/758 remain third-party cross-checks and must stay unverified as official schedules.
 - Structural validation does not establish real-world schedule accuracy.
+
+### Follow-up: Biman Bandar stop evidence conflict (checked 2026-12-08)
+
+A further review found conflicting secondary transcriptions for the two partial records:
+
+- Unseen Bangladesh lists train 813 at Biman Bandar 20:32–20:35 and train 815 at Biman Bandar 03:51–03:54: https://unseenbd.com/en/train/cox-s-bazar-express-813 and https://unseenbd.com/train/parjotak-express-815.
+- Gojatra's current Cox's Bazar route page lists the 813 stop sequence as Cox's Bazar, Chattogram, Biman Bandar and Dhaka: https://gojatra.com/train/coxs-bazar-express-train-schedule/.
+- Another WTT-54-based route summary describes these long-distance services as stopping only at Dhaka Airport and Chattogram, while its endpoint summary alone does not provide station-by-station times: https://coxsbazarcity.com/transportation/train-schedule.
+- Bangladesh Railway's official Eastern Zone Timetable No. 54 publication is linked from https://railway.gov.bd/pages/static-pages/691997bf933eb65569ddec51. The linked PDF was not machine-readable in this review, and the public e-ticket journey-search URL is not a station-by-station API response.
+
+Because the secondary stop times disagree and the official primary station-level evidence could not be extracted and confirmed, no Biman Bandar stop or time has been inserted. Trains 813 and 815 remain explicitly partial; this is intentional data-quality protection, not a missing-data fix to guess at.
