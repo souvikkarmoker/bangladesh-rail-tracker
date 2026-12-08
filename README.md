@@ -1,4 +1,8 @@
-# Bangladesh Rail Tracker
+# JATRAONE
+
+**ONE PLATFORM. EVERY JOURNEY.**
+
+A Bengali-first, mobile-friendly travel information platform for train, bus and air journeys in Bangladesh.
 
 A Bengali-first, mobile-friendly railway information website and installable Android Progressive Web App (PWA).
 
@@ -58,7 +62,7 @@ The active directory now contains 254 physical stations and 254 Bangla display l
 The active route snapshot contains 32 records: 30 full ordered records and 2 partial records (813 and 815). This includes 26 Bangladesh Railway E-Ticketing captures, 2 Pabna service routes (807/808) sourced to a Railpath Ministry press release commercial service effective 2026-11-20 (inaugurated 2026-11-19), and 2 Drutojan Express third-party timetable transcriptions (757/758) checked 2026-12-08. Do not treat any dated record as a current live train position or a guaranteed up-to-date timetable.
 
 
-## Drutojan Express route update (2026-12-05)
+## Drutojan Express route update (initial snapshot: 2026-12-05; cross-check: 2026-12-08)
 
 Added both directions of Drutojan Express to the searchable route snapshot:
 - 757: Dhaka → Panchagarh, 24 listed stations, scheduled departure 20:45 and arrival 07:10.
