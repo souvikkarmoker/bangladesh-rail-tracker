@@ -2544,10 +2544,10 @@
         "bn": "পাবনা প্রভাতী এক্সপ্রেস"
       },
       "trainNumber": "808",
-      "validFrom": "2026-11-19",
+      "validFrom": "2026-11-20",
       "serviceDate": null,
       "weeklyOffDay": null,
-      "sourceUrl": "https://mor.gov.bd/pages/press-releases/6aec6f75cfe2bdd2cad9bc0e",
+      "sourceUrl": "https://mor.gov.bd/pages/press-releases/6afefaae5d06f0834d9a739a",
       "sourceType": "official-ministry-press-release",
       "verified": true,
       "scheduleVerified": true,
@@ -2614,7 +2614,7 @@
         }
       ],
       "completeness": "full",
-      "notes": "Official ministry release confirms the ordered stopping stations and endpoint departure/arrival times. Intermediate station times and weekly off-day were not stated in the release."
+      "notes": "Official Ministry of Railways launch release confirms regular commercial service from 20 November 2026, endpoint departure/arrival times, and the ordered stopping stations. Intermediate station times and weekly off-day are not stated in the release."
     },
     {
       "trainId": "train-807-dhaka-pabna",
@@ -2623,10 +2623,10 @@
         "bn": "পাবনা গোধূলি এক্সপ্রেস"
       },
       "trainNumber": "807",
-      "validFrom": "2026-11-19",
+      "validFrom": "2026-11-20",
       "serviceDate": null,
       "weeklyOffDay": null,
-      "sourceUrl": "https://mor.gov.bd/pages/press-releases/6aec6f75cfe2bdd2cad9bc0e",
+      "sourceUrl": "https://mor.gov.bd/pages/press-releases/6afefaae5d06f0834d9a739a",
       "sourceType": "official-ministry-press-release",
       "verified": true,
       "scheduleVerified": true,
@@ -2693,7 +2693,7 @@
         }
       ],
       "completeness": "full",
-      "notes": "Official ministry release confirms the ordered stopping stations and endpoint departure/arrival times. Intermediate station times and weekly off-day were not stated in the release."
+      "notes": "Official Ministry of Railways launch release confirms regular commercial service from 20 November 2026, endpoint departure/arrival times, and the ordered stopping stations. Intermediate station times and weekly off-day are not stated in the release."
     },
     {
       "trainName": {
