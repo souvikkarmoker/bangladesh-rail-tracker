@@ -35,12 +35,12 @@ const thirdPartyRoutes = active.routes.filter(route => route.sourceType === "thi
 assert.equal(thirdPartyRoutes.length, 2, "Expected Drutojan 757/758 third-party timetable snapshots");
 assert.deepEqual(thirdPartyRoutes.map(route => route.trainNumber).sort(), ["757", "758"], "Expected only Drutojan 757 and 758 in third-party snapshots");
 assert.ok(thirdPartyRoutes.every(route => route.verified === false && route.scheduleVerified === false), "Third-party schedules must never be marked officially verified");
-assert.ok(thirdPartyRoutes.every(route => route.checkedOn === "2026-12-05" && route.stops.length === 24), "Drutojan snapshots must retain their check date and 24 listed stops");
+assert.ok(thirdPartyRoutes.every(route => route.checkedOn === "2026-12-07" && route.stops.length === 24), "Drutojan snapshots must retain their check date and 24 listed stops");
 assert.ok(thirdPartyRoutes.every(route => route.sourceUrl && Array.isArray(route.crossCheckUrls) && route.crossCheckUrls.length >= 2), "Third-party routes must retain primary and cross-check source URLs");
 const ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");
 assert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");
 assert.deepEqual(ministryRoutes.map(route => route.trainNumber).sort(), ["807", "808"], "Expected Pabna Godhuli 807 and Pabna Provati 808");
-assert.ok(ministryRoutes.every(route => route.validFrom === "2026-11-19" && route.stops.length === 10), "Pabna service routes must retain effective date and complete ordered stop list");
+assert.ok(ministryRoutes.every(route => route.validFrom === "2026-11-20" && route.stops.length === 10), "Pabna service routes must retain the 20 November 2026 commercial start date and complete ordered stop list");
 
 assert.equal(railo.stations.length, 255, "Railo embedded station catalogue count changed");
 assert.equal(stationFile.stations.length, 243, "Railo separate station file count changed");
@@ -71,25 +71,25 @@ for (const route of active.routes) {
 
 // Validate the active dated route snapshot independently of the archived source.
 const activeRoutes = active.routes;
-const activeStationIds = new Set(active.stations.map(station => station.id));
+
 const routeIds = new Set();
 const activeTrainNumbers = new Set();
 const timeToMinutes = (value) => {
-  const match = String(value).match(/^(0?[1-9]|1[0-2]):([0-5]\\d) (am|pm) BST$/i);
+  const match = String(value).match(/^(0?[1-9]|1[0-2]):([0-5]\d) (am|pm) BST$/i);
   if (!match) return null;
   return (Number(match[1]) % 12) * 60 + Number(match[2]) + (match[3].toLowerCase() === "pm" ? 720 : 0);
 };
-const validDate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
 for (const route of activeRoutes) {
   const label = route.trainId || route.trainNumber || "unknown route";
   assert.ok(route.trainId && !routeIds.has(route.trainId), `Duplicate or missing active route ID: ${label}`);
   routeIds.add(route.trainId);
-  assert.ok(/^\\d{1,5}$/.test(String(route.trainNumber || "")), `Invalid train number on ${label}`);
+  assert.ok(/^\d{1,5}$/.test(String(route.trainNumber || "")), `Invalid train number on ${label}`);
   assert.ok(!activeTrainNumbers.has(String(route.trainNumber)), `Duplicate active train number: ${route.trainNumber}`);
   activeTrainNumbers.add(String(route.trainNumber));
   assert.ok(route.trainName?.en, `Missing English train name on ${label}`);
-  assert.ok(route.sourceUrl && /^https:\\/\\//.test(route.sourceUrl), `Missing HTTPS source URL on ${label}`);
+  assert.ok(route.sourceUrl && route.sourceUrl.startsWith("https://"), `Missing HTTPS source URL on ${label}`);
   assert.ok(["full", "partial"].includes(route.completeness), `Invalid completeness flag on ${label}`);
   assert.ok(validDate(route.serviceDate) || validDate(route.validFrom) || validDate(route.checkedOn), `Missing/invalid source date on ${label}`);
   assert.ok(Array.isArray(route.stops) && route.stops.length >= 2, `Route ${label} must have at least two stops`);
