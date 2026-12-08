@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-07",
-  "notice": "Directory and partner links only. This file does not contain live vehicle positions, real-time seat inventory, fares or guaranteed schedules.",
+  "checkedOn": "2026-12-09",
+  "notice": "Directory and official/provider links only. No live vehicle positions, real-time seat inventory, fares or guaranteed schedules are supplied by JATRAONE. API integrations require provider authorization and credentials.",
   "bus": {
     "bookingUrl": "https://www.shohoz.com/bus-tickets",
     "partnerDirectoryUrl": "https://www.shohoz.com/shohoz-partners/1",
@@ -58,11 +58,17 @@
         "source": "Jatri popular bus routes",
         "bookingUrl": "https://jatri.co/bus"
       }
-    ]
+    ],
+    "apiPartner": {
+      "name": "Arohi API & OTA Partnership",
+      "url": "https://arohi.com.bd/partnership/",
+      "status": "partnership-required",
+      "note": "Provider advertises REST APIs, live coach schedules, seat maps, booking locks and webhooks for approved OTA partners. JATRAONE is not connected; request sandbox access and commercial approval first."
+    }
   },
   "air": {
     "caabUrl": "https://caab.aero/",
-    "fidsUrl": "http://flights.bane.aero/",
+    "fidsUrl": "https://www.hsia.gov.bd/flight-info",
     "hsiaUrl": "https://www.hsia.gov.bd/",
     "bookingUrl": "https://www.shohoz.com/air-tickets",
     "airlines": [
@@ -138,7 +144,26 @@
         "city": "Ishwardi",
         "url": "http://caab.gov.bd/airports/ishwardi.html"
       }
-    ]
+    ],
+    "fidsViews": [
+      {
+        "label": "International departures",
+        "url": "https://www.hsia.gov.bd/flight-info/int-departures"
+      },
+      {
+        "label": "International arrivals",
+        "url": "https://www.hsia.gov.bd/flight-info/int-arrivals"
+      },
+      {
+        "label": "Domestic departures",
+        "url": "https://www.hsia.gov.bd/flight-info/dom-departures"
+      },
+      {
+        "label": "Domestic arrivals",
+        "url": "https://www.hsia.gov.bd/flight-info/dom-arrivals"
+      }
+    ],
+    "apiStatus": "No public CAAB/HSIA flight-status API documentation or credentials were verified; official FIDS links are used instead."
   },
   "sources": [
     {
@@ -160,6 +185,14 @@
     {
       "label": "Jatri — Popular bus routes and operators",
       "url": "https://jatri.co/"
+    },
+    {
+      "label": "HSIA — Official Flight Information / FIDS",
+      "url": "https://www.hsia.gov.bd/flight-info"
+    },
+    {
+      "label": "Arohi — Bus API & OTA Partnership (access by approval)",
+      "url": "https://arohi.com.bd/partnership/"
     }
   ]
 }
