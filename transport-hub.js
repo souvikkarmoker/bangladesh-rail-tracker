@@ -36,30 +36,42 @@
   const grid=document.createElement("div");grid.className="transport-grid";
   const lookup=document.createElement("article");lookup.className="transport-card transport-card-wide flight-lookup-card";
   const eyebrow=document.createElement("p");eyebrow.className="flight-lookup-eyebrow";eyebrow.textContent="JATRAONE FLIGHT DESK";
-  const title=document.createElement("h3");title.textContent="ফ্লাইট স্ট্যাটাস খুঁজুন";
-  const intro=document.createElement("p");intro.textContent="ফ্লাইট নম্বর ও বিমানবন্দর বেছে নিন। অফিসিয়াল FIDS পোর্টাল নতুন ট্যাবে খুলবে—সেখানে সর্বশেষ আগমন/প্রস্থান তথ্য যাচাই করুন।";
+  const title=document.createElement("h3");title.textContent="ফ্লাইট তথ্য খুঁজুন";
+  const intro=document.createElement("p");intro.textContent="বিমানবন্দর নির্বাচন করুন। ঢাকার HSIA-এর জন্য আগমন/প্রস্থান ও Domestic/International FIDS পাওয়া যাবে; অন্য বিমানবন্দরের ক্ষেত্রে অফিসিয়াল airport information পেজ খুলবে।";
   const form=document.createElement("form");form.className="flight-lookup-form";
   const flightLabel=document.createElement("label");flightLabel.textContent="ফ্লাইট নম্বর";flightLabel.htmlFor="jatraFlightNumber";
   const flightInput=document.createElement("input");flightInput.id="jatraFlightNumber";flightInput.name="flight";flightInput.type="text";flightInput.required=true;flightInput.maxLength=12;flightInput.autocomplete="off";flightInput.placeholder="যেমন BG 404 / BS 141";
   const airportLabel=document.createElement("label");airportLabel.textContent="বিমানবন্দর";airportLabel.htmlFor="jatraFlightAirport";
   const airportSelect=document.createElement("select");airportSelect.id="jatraFlightAirport";airportSelect.name="airport";
   dataset.air.airports.forEach(a=>{const option=document.createElement("option");option.value=a.code;option.textContent=a.code+" · "+a.city;airportSelect.append(option)});
-  const submit=document.createElement("button");submit.type="submit";submit.className="flight-lookup-submit";submit.textContent="FIDS-এ ফ্লাইট দেখুন ↗";
-  const note=document.createElement("p");note.className="flight-lookup-note";note.setAttribute("aria-live","polite");note.textContent="নোট: JATRAONE এখনো কোনো এয়ারলাইন/CAAB লাইভ API থেকে স্ট্যাটাস নেয় না; এই ফর্ম তথ্য প্রস্তুত করে অফিসিয়াল FIDS খুলে দেয়।";
-  form.append(flightLabel,flightInput,airportLabel,airportSelect,submit);
+  const scopeLabel=document.createElement("label");scopeLabel.textContent="ফ্লাইটের ধরন";scopeLabel.htmlFor="jatraFlightScope";
+  const scopeSelect=document.createElement("select");scopeSelect.id="jatraFlightScope";scopeSelect.name="scope";
+  [["international","International"],["domestic","Domestic"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;scopeSelect.append(option)});
+  const movementLabel=document.createElement("label");movementLabel.textContent="যাত্রার অবস্থা";movementLabel.htmlFor="jatraFlightMovement";
+  const movementSelect=document.createElement("select");movementSelect.id="jatraFlightMovement";movementSelect.name="movement";
+  [["departures","Departure"],["arrivals","Arrival"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;movementSelect.append(option)});
+  const submit=document.createElement("button");submit.type="submit";submit.className="flight-lookup-submit";submit.textContent="অফিসিয়াল তথ্য খুলুন ↗";
+  const note=document.createElement("p");note.className="flight-lookup-note";note.setAttribute("aria-live","polite");note.textContent=dataset.air.fidsCoverageNote||"লাইভ FIDS শুধু যেসব বিমানবন্দরে অফিসিয়ালি প্রকাশিত, সেখানেই পাওয়া যাবে।";
+  form.append(flightLabel,flightInput,airportLabel,airportSelect,scopeLabel,scopeSelect,movementLabel,movementSelect,submit);
   form.addEventListener("submit",event=>{
    event.preventDefault();
-   const flight=flightInput.value.trim().toUpperCase().replace(/\s+/g," ");
-   const airport=airportSelect.value;
-   const popup=window.open(dataset.air.fidsUrl,"_blank","noopener,noreferrer");
-   const query="Flight "+flight+" · Airport "+airport;
-   if(navigator.clipboard?.writeText){navigator.clipboard.writeText(query).then(()=>{note.textContent="FIDS পোর্টাল খোলা হয়েছে। সার্চের জন্য কপি করা তথ্য পেস্ট করুন: "+query}).catch(()=>{note.textContent="FIDS পোর্টাল খোলা হয়েছে। ফ্লাইট নম্বরটি দিয়ে পোর্টালে সার্চ করুন: "+query})}
-   else note.textContent=(popup?"FIDS পোর্টাল খোলা হয়েছে। ":"পপ-আপ ব্লক হলে FIDS লিংকে চাপ দিন। ")+"ফ্লাইট নম্বর দিয়ে পোর্টালে সার্চ করুন: "+query;
+   const flight=flightInput.value.trim().toUpperCase().replace(/\\s+/g," ");
+   const airport=dataset.air.airports.find(item=>item.code===airportSelect.value);
+   let target=airport?.url||dataset.air.caabUrl;
+   let targetName=airport?.name||"CAAB";
+   if(airport?.code==="DAC"){
+    const view=dataset.air.fidsViews?.find(item=>item.scope===scopeSelect.value&&item.movement===movementSelect.value);
+    if(view){target=view.url;targetName="HSIA "+view.label}
+   }
+   const popup=window.open(target,"_blank","noopener,noreferrer");
+   const query="Flight "+flight+" · Airport "+airportSelect.value+" · "+scopeSelect.value+" "+movementSelect.value;
+   if(navigator.clipboard?.writeText){navigator.clipboard.writeText(query).then(()=>{note.textContent=targetName+" অফিসিয়াল পেজ খোলা হয়েছে। পোর্টালে ফ্লাইট নম্বর দিয়ে সার্চ করুন: "+query}).catch(()=>{note.textContent=targetName+" অফিসিয়াল পেজ খোলা হয়েছে। ফ্লাইট নম্বর দিয়ে সার্চ করুন: "+flight})}
+   else note.textContent=(popup?targetName+" অফিসিয়াল পেজ খোলা হয়েছে। ":"পপ-আপ ব্লক হলে নিচের বিমানবন্দর লিংক ব্যবহার করুন। ")+"ফ্লাইট নম্বর দিয়ে সার্চ করুন: "+flight;
+   if(airport?.code!=="DAC")note.textContent="এই বিমানবন্দরের অফিসিয়াল তথ্য পেজ খোলা হয়েছে। JATRAONE এখানে লাইভ FIDS/flight status সরবরাহ করে না। "+note.textContent;
   });
-  lookup.append(eyebrow,title,intro,form,note);
-  grid.append(lookup);
-  grid.append(card("অফিসিয়াল Flight Information","HSIA-এর অফিসিয়াল FIDS পোর্টালে আগমন ও প্রস্থানের তথ্য দেখুন।",[{label:"সব ফ্লাইট তথ্য",url:dataset.air.fidsUrl},{label:"CAAB",url:dataset.air.caabUrl},{label:"Dhaka Airport",url:dataset.air.hsiaUrl}]));
-  if(Array.isArray(dataset.air.fidsViews))grid.append(card("আগমন ও প্রস্থানের বোর্ড","বিমানবন্দরের অফিসিয়াল বিভাগভিত্তিক FIDS পেজ খুলুন।",dataset.air.fidsViews));
+  lookup.append(eyebrow,title,intro,form,note);grid.append(lookup);
+  grid.append(card("অফিসিয়াল Flight Information","HSIA-এর অফিসিয়াল FIDS শুধু ঢাকা বিমানবন্দরের আগমন ও প্রস্থানের তথ্যের জন্য।",[{label:"সব ফ্লাইট তথ্য",url:dataset.air.fidsUrl},{label:"CAAB",url:dataset.air.caabUrl},{label:"Dhaka Airport",url:dataset.air.hsiaUrl}]));
+  if(Array.isArray(dataset.air.fidsViews))grid.append(card("HSIA আগমন ও প্রস্থানের বোর্ড","ঢাকা বিমানবন্দরের অফিসিয়াল বিভাগভিত্তিক FIDS পেজ।",dataset.air.fidsViews));
   grid.append(card("ফ্লাইট টিকিট","টিকিট বুকিংয়ের আগে এয়ারলাইনের নিজস্ব ওয়েবসাইটে সময় ও ভাড়া মিলিয়ে নিন।",[{label:"Shohoz Air Tickets",url:dataset.air.bookingUrl}]));
   const airlines=document.createElement("article");airlines.className="transport-card transport-card-wide";
   const h=document.createElement("h3");h.textContent="বাংলাদেশের যাত্রীবাহী এয়ারলাইন";
