@@ -134,6 +134,7 @@ assert.ok(adapter.includes('route.completeness==="partial"'), "Partial route rec
 assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Archived seat placeholders must not be shown as current UI data");
 assert.ok(app.includes('fetch("/data/verified-routes.json"'), "Active official route snapshot must load into the planner");
 assert.ok(app.includes("officialRouteSupplements().forEach") && app.includes("officialByNumber"), "Official ministry routes must be merged into the live schedule and fallback catalog");
+assert.ok(app.includes('filter(t=>!officialNumbers.has(publishedTrainNumber(t)))'), "Official Pabna supplements must take precedence over archived Railo route matches");
 assert.ok(app.includes('runsOn(t,date)!==false'), "Unknown operating days must remain explicitly searchable instead of being silently hidden");
 assert.ok(app.includes('t.validFrom&&date<t.validFrom'), "Routes must not appear before their published commercial effective date");
 assert.ok(app.includes("তারিখভিত্তিক চলাচল নিশ্চিত নয়"), "Unknown weekly off-days must be labelled as date-unconfirmed");
