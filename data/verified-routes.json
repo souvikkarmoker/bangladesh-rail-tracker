@@ -4270,6 +4270,24 @@
       "sourceDatasetChecked": "2026-10-23"
     },
     {
+      "id": "tantibandha",
+      "name": {
+        "en": "Tantibandha",
+        "bn": "তাঁতীবান্ধা"
+      },
+      "searchNames": [
+        "Tantibandha",
+        "Tantiband",
+        "tantibandha",
+        "tantiband"
+      ],
+      "verified": true,
+      "source": "Bangladesh Railway Western Zone Working Time Table No. 54 (official PDF), Dhalarchar Express 779/780 station-time table",
+      "lastVerified": "2026-12-09",
+      "sourceDataset": "Bangladesh Railway WTT No. 54",
+      "sourceDatasetChecked": "2026-12-09"
+    },
+    {
       "id": "tebunia",
       "name": {
         "en": "Tebunia",
