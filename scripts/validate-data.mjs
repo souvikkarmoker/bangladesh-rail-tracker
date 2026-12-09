@@ -51,8 +51,8 @@ assert.equal(coaches.availabilitySnapshots.length, 8, "Archived coach snapshot c
 assert.equal(active.routes.length, 32, "Active route snapshot count changed; review provenance");
 assert.equal(active.routes.filter(route => route.completeness === "full").length, 30, "Expected 30 full ordered routes");
 assert.equal(active.routes.filter(route => route.completeness === "partial").length, 2, "Expected 2 partial route records");
-assert.equal(active.stations.length, 254, "Active station directory must contain 254 physical-station entries");
-assert.equal(active.stations.filter(station => station.name?.bn).length, 254, "Expected Bangla display labels for all 254 active stations");
+assert.equal(active.stations.length, 255, "Active station directory must contain 255 physical-station entries");
+assert.equal(active.stations.filter(station => station.name?.bn).length, 255, "Expected Bangla display labels for all 255 active stations");
 assert.equal(active.stations.filter(station => !station.name?.bn).length, 0, "Every active station must have a Bangla display label");
 for (const id of ["gojatra-goaland-ghat", "netrokona-court", "sreenagar"]) {
   const station = active.stations.find(item => item.id === id);
