@@ -100,3 +100,13 @@ Sources: https://www.trainjatri.com/trains/drutojan-express ; https://railmatebd
 - The live map must draw a current train marker only from a fresh, real GPS report. When no fresh report exists, show the known route/stations only and clearly say that the train's current location is unavailable.
 - Integration requirements, access checklist, source-priority rules and privacy/security requirements: [docs/official-ttms-integration.md](docs/official-ttms-integration.md).
 - Official TTMS reference: https://railway.gov.bd/sites/default/files/files/railway.portal.gov.bd/page/234e838d_1b7e_4290_b5a7_e38abe133def/TTMS01.pdf
+
+
+## Live tracking readiness and remaining work (2026-12-09)
+
+See [live tracking integration roadmap](docs/live-tracking-integration-roadmap.md) and [provider manifest](data/live-data-providers.json). A public guide is available at https://bangladesh-rail-tracker.pages.dev/live-tracking.html.
+
+- Train: Bangladesh Railway's published TTMS guide documents passenger SMS lookup using `TR <train number or name>` to 16318. This is a user-assisted SMS response, not a public JSON API. Existing opt-in community GPS remains explicitly unverified.
+- Bus: Arohi advertises partner REST APIs for live coach schedules, seat maps, booking locks and webhooks; this is inventory/booking data, not proof of GPS tracking. JATRAONE is not connected and needs OTA approval and sandbox credentials. No Bangladesh-wide public passenger bus GPS API was verified in this research pass.
+- Air: HSIA publishes official flight information/FIDS for Dhaka. Flightradar24 documents live aircraft position APIs, subject to account, subscription and terms; no JATRAONE API credentials are configured.
+- No live feed is fabricated. Each integration remains gated on provider authorization, credentials, server-side secrets, coverage and freshness validation.
