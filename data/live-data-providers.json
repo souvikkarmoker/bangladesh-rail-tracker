@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-09",
+  "policy": "No live provider is enabled by this configuration. Add credentials only as server-side secrets after provider approval.",
+  "providers": {
+    "train": {
+      "officialPassengerStatus": {
+        "provider": "Bangladesh Railway TTMS",
+        "method": "user-assisted-sms",
+        "smsNumber": "16318",
+        "messagePattern": "TR {trainNumberOrName}",
+        "responseFields": ["train", "direction", "departure", "currentPosition", "nextStation", "nextStop", "delay", "receivedAt"],
+        "apiStatus": "No public machine-readable passenger API verified",
+        "integrationGate": "Written Railway authorization and official API documentation"
+      },
+      "communityGps": {
+        "provider": "JATRAONE passenger reports",
+        "method": "opt-in-browser-geolocation",
+        "trust": "community-unverified",
+        "expiryHours": 24,
+        "apiStatus": "Existing Worker/D1 integration; not official Railway GPS"
+      }
+    },
+    "bus": {
+      "inventory": {
+        "provider": "Arohi",
+        "method": "partner-rest-api-webhooks",
+        "capabilitiesAdvertised": ["live-coach-schedules", "seat-maps", "booking-locks", "trip-updates", "ticket-confirmation-webhooks"],
+        "apiStatus": "partnership-required",
+        "integrationGate": "OTA approval, sandbox documentation, credentials, commercial agreement, production approval"
+      },
+      "vehicleLocation": {
+        "provider": null,
+        "method": "operator-fleet-gps-api",
+        "apiStatus": "provider-not-yet-verified",
+        "integrationGate": "Operator permission and documented GPS feed"
+      }
+    },
+    "air": {
+      "airportBoard": {
+        "provider": "Hazrat Shahjalal International Airport",
+        "method": "official-fids-link",
+        "coverage": ["DAC"],
+        "url": "https://www.hsia.gov.bd/flight-info",
+        "apiStatus": "External official board; no direct JATRAONE feed verified"
+      },
+      "aircraftPosition": {
+        "provider": "Flightradar24",
+        "method": "commercial-rest-api",
+        "capabilities": ["live-aircraft-latitude-longitude", "speed", "altitude", "flight-identifiers"],
+        "apiStatus": "sandbox-and-paid-plans-advertised; no JATRAONE credentials",
+        "integrationGate": "Account, subscription/license, API key stored server-side, coverage and terms review"
+      }
+    }
+  }
+}
