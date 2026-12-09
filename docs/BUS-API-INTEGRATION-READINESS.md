@@ -84,6 +84,14 @@ Do not enable live search or booking until all gates pass:
 - [ ] CI tests cover the adapter; production deployment verified.
 - [ ] UI labels clearly distinguish provider-live data from static directory content.
 
+## Arohi public partnership information
+
+Arohi's official partnership page advertises an OTA/API track for travel platforms, including REST APIs for schedules, seat maps and booking locks, plus webhooks for trip and booking events. It describes the onboarding sequence as inquiry, sandbox setup, technical testing/training, then go-live approval. These are provider-published capability claims, not evidence that JATRAONE has access or that an integration is active.
+
+- Official partnership page: https://arohi.com.bd/partnership/
+- Published partnership helpline on that page: +8809638012888 (confirm the current contact details on the official page before calling).
+- The page does not publicly expose a complete API reference, endpoint schema or credentials.
+
 ## Immediate next action
 
-Request Arohi's partner onboarding pack and sandbox access. Once approved documentation and credentials are available, implement the adapter against the actual contract rather than guessed endpoints. Until then, JATRAONE should keep its existing honest directory and external booking hand-off behavior.
+Submit an OTA/API partnership inquiry through Arohi's official partnership page and request: (1) partner eligibility and commercial terms, (2) sandbox base URL and API reference, (3) sandbox client credentials and auth flow, (4) sample responses for schedules, fares, seat maps, seat locks, booking, cancellation and webhooks, and (5) production onboarding and support contacts. Once approved documentation and credentials are available, implement the adapter against the actual contract rather than guessed endpoints. Until then, JATRAONE should keep its existing honest directory and external booking hand-off behavior.
