@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1b2b">
-  <meta name="description" content="JATRAONE — বাংলাদেশের ট্রেন, বাস ও বিমান যাত্রার তথ্য, রুট, স্টেশন, বিমানবন্দর ও অফিসিয়াল টিকিট/ফ্লাইট তথ্যের লিংক এক প্ল্যাটফর্মে।">
+  <meta name="description" content="JATRAONE-এ ট্রেনের রুট ও সময়সূচি খুঁজুন, বাসের রুট ও টিকিট পার্টনার দেখুন, বিমানের অফিসিয়াল ফ্লাইট তথ্য পান—বাংলাদেশের যাত্রা পরিকল্পনা এক জায়গায়।">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://bangladesh-rail-tracker.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="bn_BD">
   <meta property="og:site_name" content="JATRAONE">
   <meta property="og:title" content="JATRAONE | ONE PLATFORM. EVERY JOURNEY.">
-  <meta property="og:description" content="বাংলাদেশের ট্রেন, বাস ও বিমান যাত্রার তথ্য এক জায়গায়।">
+  <meta property="og:description" content="ট্রেন, বাস কিংবা বিমান—বাংলাদেশের যাত্রা পরিকল্পনা করুন এক প্ল্যাটফর্মে।">
   <meta property="og:url" content="https://bangladesh-rail-tracker.pages.dev/">
   <meta name="twitter:card" content="summary">
   <title>JATRAONE | ONE PLATFORM. EVERY JOURNEY.</title>
@@ -27,21 +27,43 @@
 <body>
   <header class="topbar">
     <a class="brand jatraone-brand" href="/" aria-label="JATRAONE Home"><span class="brand-mark">J</span><span><b>JATRAONE</b><small>ONE PLATFORM. EVERY JOURNEY.</small></span></a>
+    <nav class="top-nav" aria-label="প্রধান নেভিগেশন"><a href="#route-planner">ট্রেন</a><a href="#transport-hub" data-jatra-tab="bus">বাস</a><a href="#transport-hub" data-jatra-tab="air">বিমান</a></nav>
     <div class="header-actions"><button id="installAppBtn" class="install-app-btn" type="button" hidden>📲 অ্যাপ ইনস্টল</button><button id="themeBtn" class="ghost" type="button" aria-label="থিম পরিবর্তন" aria-pressed="false">☀️ Light</button></div>
   </header>
   <main>
     <section class="hero jatra-hero minimal-hero" aria-labelledby="jatraHeroTitle">
-  <div class="hero-copy">
-    <p class="eyebrow">BANGLADESH JOURNEY PLATFORM</p>
-    <h1 id="jatraHeroTitle">আপনার যাত্রা,<br><em>এখন আরও সহজ।</em></h1>
-    <p class="sub">ট্রেন, বাস ও বিমানের প্রয়োজনীয় তথ্য এক জায়গায় খুঁজুন।</p>
-  </div>
-  <nav class="mode-picker" aria-label="পরিবহন বেছে নিন">
-    <a class="mode-tile mode-train" href="#route-planner"><span class="mode-icon">🚆</span><span><b>ট্রেন</b><small>রুট ও সময়সূচি</small></span></a>
-    <a class="mode-tile mode-bus" href="#transport-hub" data-jatra-tab="bus"><span class="mode-icon">🚌</span><span><b>বাস</b><small>রুট ও টিকিট</small></span></a>
-    <a class="mode-tile mode-air" href="#transport-hub" data-jatra-tab="air"><span class="mode-icon">✈️</span><span><b>বিমান</b><small>ফ্লাইট তথ্য</small></span></a>
-  </nav>
-</section>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> BANGLADESH JOURNEY PLATFORM</p>
+        <h1 id="jatraHeroTitle">গন্তব্য যেখানেই,<br><em>যাত্রা হোক সহজ।</em></h1>
+        <p class="sub">ট্রেন, বাস কিংবা বিমান—আপনার যাত্রার প্রয়োজনীয় তথ্য, রুট ও অফিসিয়াল টিকিটের পথ এখন এক ঠিকানায়।</p>
+        <div class="hero-actions">
+          <a class="hero-cta hero-cta-primary" href="#route-planner">যাত্রা পরিকল্পনা করুন <span aria-hidden="true">↗</span></a>
+          <a class="hero-cta hero-cta-secondary" href="#transport-hub" data-jatra-tab="bus">বাস ও বিমান দেখুন</a>
+        </div>
+        <div class="hero-assurance"><span>বাংলা-প্রথম অভিজ্ঞতা</span><i></i><span>উৎস-উল্লেখসহ তথ্য</span><i></i><span>অফিসিয়াল টিকিট লিংক</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-route route-a"></div><div class="visual-route route-b"></div>
+        <span class="map-node node-one"></span><span class="map-node node-two"></span><span class="map-node node-three"></span>
+        <div class="journey-panel">
+          <div class="journey-panel-top"><span class="journey-panel-mark">J</span><span><b>JATRAONE</b><small>YOUR JOURNEY HUB</small></span><span class="journey-panel-status">PLAN · GO</span></div>
+          <div class="journey-panel-title"><small>ONE PLATFORM. EVERY JOURNEY.</small><strong>আপনার পরবর্তী<br>গন্তব্য কী?</strong></div>
+          <div class="journey-options">
+            <a href="#route-planner"><span>🚆</span><b>ট্রেন</b><small>রুট খুঁজুন</small></a>
+            <a href="#transport-hub" data-jatra-tab="bus"><span>🚌</span><b>বাস</b><small>টিকিট দেখুন</small></a>
+            <a href="#transport-hub" data-jatra-tab="air"><span>✈️</span><b>বিমান</b><small>ফ্লাইট তথ্য</small></a>
+          </div>
+          <div class="journey-panel-foot"><span>EXPLORE BANGLADESH</span><span class="panel-arrow">↗</span></div>
+        </div>
+        <span class="visual-coordinate coordinate-one">23° 42' N</span><span class="visual-coordinate coordinate-two">90° 24' E</span>
+      </div>
+    </section>
+    <section class="trust-ribbon" aria-label="JATRAONE-এর সুবিধা">
+      <div><span class="trust-icon">⌁</span><p><b>এক জায়গায় তিন মাধ্যম</b><small>ট্রেন · বাস · বিমান</small></p></div>
+      <div><span class="trust-icon">◎</span><p><b>তথ্যের উৎস পরিষ্কার</b><small>যাচাইয়ের সীমাবদ্ধতাও জানুন</small></p></div>
+      <div><span class="trust-icon">↗</span><p><b>অফিসিয়াল পথে এগোন</b><small>টিকিট ও ফ্লাইট তথ্যের লিংক</small></p></div>
+    </section>
 <section class="welcome-strip" id="welcomeGreeting" aria-label="JATRAONE স্বাগতম">
   <div class="welcome-copy"><span class="welcome-kicker">WELCOME TO JATRAONE</span><p><strong>স্বাগতম!</strong> আপনার পরবর্তী যাত্রা শুরু হোক আরও সহজে। ট্রেন, বাস ও বিমানের তথ্য খুঁজুন এক জায়গায়।</p></div>
   <button class="welcome-voice-btn" id="welcomeVoiceBtn" type="button" aria-pressed="false"><span aria-hidden="true">🔊</span><span>স্বাগতম শুনুন</span></button>
