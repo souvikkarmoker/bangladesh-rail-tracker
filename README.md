@@ -110,3 +110,8 @@ See [live tracking integration roadmap](docs/live-tracking-integration-roadmap.m
 - Bus: Arohi advertises partner REST APIs for live coach schedules, seat maps, booking locks and webhooks; this is inventory/booking data, not proof of GPS tracking. JATRAONE is not connected and needs OTA approval and sandbox credentials. No Bangladesh-wide public passenger bus GPS API was verified in this research pass.
 - Air: HSIA publishes official flight information/FIDS for Dhaka. Flightradar24 documents live aircraft position APIs, subject to account, subscription and terms; no JATRAONE API credentials are configured.
 - No live feed is fabricated. Each integration remains gated on provider authorization, credentials, server-side secrets, coverage and freshness validation.
+
+
+## Train data completion review (2026-12-09)
+
+See [train data completion and source-conflict review](research/train-data-completion-2026-12-09.md). The planner now merges the Ministry of Railways' Pabna 807/808 records into both primary-feed and fallback search paths, date-gates them from 2026-11-20, and labels their unreported weekly off-day as unknown. Drutojan 757/758 intermediate stop lists remain third-party-only due to source conflicts; 813/815 remain partial pending primary-source Biman Bandar evidence.
