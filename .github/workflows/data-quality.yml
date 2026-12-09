@@ -26,6 +26,10 @@ on:
       - "index.html"
       - "styles.css"
       - "railo-routes.js"
+      - "transport-hub.js"
+      - "transport-hub.css"
+      - "data/transport-directory.json"
+      - "sw.js"
       - ".github/workflows/data-quality.yml"
   workflow_dispatch:
 
