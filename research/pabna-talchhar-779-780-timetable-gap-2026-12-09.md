@@ -127,3 +127,25 @@ Source lines in the PDF:
 - Commuter/mail entries 57–64: PDF text lines 140–148.
 - Local entries 511/512 and 541/542: PDF text lines 237–245.
 - Shuttle 111/112: PDF text lines 177–180.
+
+
+## Critical version-conflict check — do not import commuter/local times yet
+
+The Bangladesh Railway-hosted WTT No. 54 PDF (official portal, dated 12 March 2025) was then compared against the other government-hosted Western Zone PDF above. They disagree on some Pabna/Ishwardi commuter and local times:
+
+| Service | RTA-hosted PDF | Bangladesh Railway WTT-54 PDF |
+|---|---|---|
+| 111 | Ishwardi 06:30 → Pabna 07:30 | Ishwardi 06:30 → Pabna 07:30 |
+| 112 | Pabna 22:00 → Ishwardi 23:30 | Pabna 09:00 → Ishwardi 10:00 |
+| 541 | Ishwardi 08:15 → Parbatipur 11:15 | Ishwardi 08:35 → Parbatipur 13:15 |
+| 542 | Parbatipur 11:40 → Ishwardi 21:20 | Parbatipur 14:20 → Ishwardi 22:20 |
+| 511 | Goalondo Ghat 21:30 → Ishwardi 05:00 | Goalondo Ghat 23:00 → Ishwardi 05:00 |
+| 512 | Ishwardi 22:30 → Rajbari 03:50 | Ishwardi 22:30 → Rajbari 05:30 |
+
+This demonstrates why a single extracted schedule row is not enough to safely activate these local/commuter routes. The official WTT-54 file is the latest direct Bangladesh Railway primary source found in this check, but its 2025 date still needs a current circular / e-ticketing or station confirmation before publishing as currently running. Keep all disputed records out of the active dataset until reconciled.
+
+Sources:
+- Bangladesh Railway WTT No. 54 (12 March 2025), local table and station-time pages:
+  https://railway.portal.gov.bd/sites/default/files/files/railway.portal.gov.bd/page/1fef0b2f_f142_4cf0_ad40_f2747c491350/West%20Final%2012.03.25.pdf
+- Other government-hosted Western Zone timetable PDF:
+  https://www.rta.gov.bd/notices/12/attachment
