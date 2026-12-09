@@ -43,3 +43,13 @@
  .flight-lookup-submit{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.transport-tab,.transport-link,.flight-lookup-submit{transition:none}}
+
+/* Airport-aware flight lookup: four compact fields on desktop, stacked on mobile */
+.flight-lookup-form{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.flight-lookup-form label{grid-row:1;grid-column:auto}
+.flight-lookup-form input,.flight-lookup-form select{grid-row:2;grid-column:auto}
+.flight-lookup-form .flight-lookup-submit{grid-column:1/-1;grid-row:3}
+@media(max-width:650px){
+ .flight-lookup-form{grid-template-columns:1fr}
+ .flight-lookup-form label,.flight-lookup-form input,.flight-lookup-form select,.flight-lookup-form .flight-lookup-submit{grid-column:1;grid-row:auto}
+}
