@@ -390,7 +390,8 @@ form.addEventListener("submit",event=>{
  if(date<localToday){message.textContent="অতীতের তারিখ নির্বাচন করা যাবে না।";return}
  if(!trains.length&&!window.BRT_RAILO?.getSnapshotInfo()){message.textContent="প্রকাশিত ডেটা এখনো পাওয়া যায়নি।";return}
  message.textContent="";
- const detailed=window.BRT_RAILO?.findRoutes(from,to,date)||[];
+ const officialNumbers=new Set(trains.filter(t=>t.routeSourceType==="official-ministry-press-release").map(publishedTrainNumber).filter(Boolean));
+ const detailed=(window.BRT_RAILO?.findRoutes(from,to,date)||[]).filter(t=>!officialNumbers.has(publishedTrainNumber(t)));
  const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
  const direct=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date)!==false&&!detailedNumbers.has(publishedTrainNumber(t)));
  const matches=[...detailed,...direct];
