@@ -345,12 +345,16 @@ async function loadSchedules(){
    const number=publishedTrainNumber(t),name=clean(t.trainNameBn||t.trainName).normalize("NFKC").toLocaleLowerCase("bn");
    return railbdDetailRecords.find(r=>number&&r.trainNumber===number)||railbdDetailRecords.find(r=>!number&&clean(r.trainNameBn).normalize("NFKC").toLocaleLowerCase("bn")===name&&stationName(r.routeStops?.[0])===stationName(t.origin)&&stationName(r.routeStops?.at(-1))===stationName(t.destination));
   };
+  const supplements=officialRouteSupplements();
+  const officialByNumber=new Map(supplements.map(route=>[route.trainNumber,route]));
   trains=sourceTrains.map(t=>{
+   const official=officialByNumber.get(publishedTrainNumber(t));
+   if(official)return {...t,...official};
    const detail=detailFor(t);if(!detail)return t;
    return {...t,routeStops:detail.routeStops,routeCompleteness:detail.completeness,routeSourceLabel:detail.sourceLabel,routeSourceUrl:detail.sourceUrl,routeSnapshotDate:detail.checkedOn,routeSourceType:detail.sourceType};
   });
   const existingNumbers=new Set(trains.map(publishedTrainNumber).filter(Boolean));
-  officialRouteSupplements().forEach(route=>{if(!existingNumbers.has(route.trainNumber)){trains.push(route);existingNumbers.add(route.trainNumber)}});
+  supplements.forEach(route=>{if(!existingNumbers.has(route.trainNumber)){trains.push(route);existingNumbers.add(route.trainNumber)}});
   generatedAt=payload.generatedAt||null;
   const stations=uniqueStations(trains);fillStationSelect(fromSelect,stations);fillStationSelect(toSelect,stations);fillStationSelect(boardSelect,stations);
   renderStationDirectory();
