@@ -35,8 +35,9 @@ const thirdPartyRoutes = active.routes.filter(route => route.sourceType === "thi
 assert.equal(thirdPartyRoutes.length, 2, "Expected Drutojan 757/758 third-party timetable snapshots");
 assert.deepEqual(thirdPartyRoutes.map(route => route.trainNumber).sort(), ["757", "758"], "Expected only Drutojan 757 and 758 in third-party snapshots");
 assert.ok(thirdPartyRoutes.every(route => route.verified === false && route.scheduleVerified === false), "Third-party schedules must never be marked officially verified");
-assert.ok(thirdPartyRoutes.every(route => route.checkedOn === "2026-12-08" && route.stops.length === 24), "Drutojan snapshots must retain their check date and 24 listed stops");
+assert.ok(thirdPartyRoutes.every(route => route.checkedOn === "2026-12-09" && route.stops.length === 24), "Drutojan snapshots must retain their check date and 24 listed stops");
 assert.ok(thirdPartyRoutes.every(route => route.sourceUrl && Array.isArray(route.crossCheckUrls) && route.crossCheckUrls.length >= 2), "Third-party routes must retain primary and cross-check source URLs");
+assert.ok(thirdPartyRoutes.every(route => /RailMate.*differs|RailMate.*differ/i.test(route.notes || "")), "Drutojan source conflicts must be documented; do not silently merge competing intermediate times");
 const ministryRoutes = active.routes.filter(route => route.sourceType === "official-ministry-press-release");
 assert.equal(ministryRoutes.length, 2, "Expected two official Pabna service routes");
 assert.deepEqual(ministryRoutes.map(route => route.trainNumber).sort(), ["807", "808"], "Expected Pabna Godhuli 807 and Pabna Provati 808");
@@ -131,6 +132,12 @@ assert.ok(app.includes("renderStationDirectory"), "Searchable station directory 
 assert.ok(adapter.includes("stationDirectory"), "Station directory adapter missing");
 assert.ok(adapter.includes('route.completeness==="partial"'), "Partial route records must be excluded from route search");
 assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Archived seat placeholders must not be shown as current UI data");
+assert.ok(app.includes('fetch("/data/verified-routes.json"'), "Active official route snapshot must load into the planner");
+assert.ok(app.includes("officialRouteSupplements().forEach") && app.includes("officialByNumber"), "Official ministry routes must be merged into the live schedule and fallback catalog");
+assert.ok(app.includes('filter(t=>!officialNumbers.has(publishedTrainNumber(t)))'), "Official Pabna supplements must take precedence over archived Railo route matches");
+assert.ok(app.includes('runsOn(t,date)!==false'), "Unknown operating days must remain explicitly searchable instead of being silently hidden");
+assert.ok(app.includes('t.validFrom&&date<t.validFrom'), "Routes must not appear before their published commercial effective date");
+assert.ok(app.includes("তারিখভিত্তিক চলাচল নিশ্চিত নয়"), "Unknown weekly off-days must be labelled as date-unconfirmed");
 
 console.log(JSON.stringify({
   status: "PASS",

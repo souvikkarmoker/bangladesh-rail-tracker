@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "Official dated route snapshots and published service notices; not live train positions. Route records include source-specific validity dates. Intermediate stop times are shown only when the source publishes them. Drutojan Express 757/758 full station-by-station stop lists remain third-party transcriptions (TrainJatri, last updated 2026-08-24), cross-checked against RailMate, Rail.bd and Bangladesh Railway WTT-54 Western Zone endpoint details on 2026-12-08. The WTT-54 PDF is effective 2025-03-10 and is dated corroboration, not proof of current operation; official verification flags remain false. Confirm times with Bangladesh Railway before travel.",
+  "notice": "Official dated route snapshots and published service notices; not live train positions. Snapshot reviewed 2026-12-09. Drutojan Express 757/758 full station-by-station stop lists remain third-party transcriptions; official WTT-54 (effective 2025-03-10) corroborates endpoint times and no weekly off-day only. Current third-party route pages disagree on some intermediate stops/times, so official verification flags remain false. Cox's Bazar Express 813 and Parjotak Express 815 remain partial pending primary-source Biman Bandar stop evidence. Confirm schedules with Bangladesh Railway before travel.",
   "sourceRepository": "https://github.com/aashfaak/Railo",
   "sourceFiles": [
     "data/trains.json",
@@ -2706,7 +2706,7 @@
       "verified": false,
       "scheduleVerified": false,
       "completeness": "full",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "sourceUrl": "https://app.rail.bd/trains/drutojan-express-757",
       "crossCheckUrls": [
         "https://app.rail.bd/trains/drutojan-express-757",
@@ -2864,7 +2864,7 @@
         }
       ],
       "trainType": "আন্তঃনগর",
-      "notes": "On 2026-12-08, endpoint times and no-weekly-off-day status were additionally compared with Bangladesh Railway's WTT-54 Western Zone PDF (effective 10 March 2025); this is dated corroboration only. The 24 intermediate station times remain third-party transcriptions, so official verification flags remain false."
+      "notes": "Reviewed 2026-12-09: Bangladesh Railway WTT-54 (effective 2025-03-10) corroborates the 20:45 Dhaka departure, 07:10 Panchagarh arrival and no weekly off-day. RailMate's currently indexed stop list differs from the 24-stop Rail.bd/TrainJatri transcription (notably omitted Jamtail/Akkelpur and differing Ahsanganj/Santahar times). No station-level official current timetable was obtained; retain the existing 24-stop list as third-party only, do not merge conflicting times, and keep verified=false and scheduleVerified=false."
     },
     {
       "trainName": {
@@ -2877,7 +2877,7 @@
       "verified": false,
       "scheduleVerified": false,
       "completeness": "full",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "sourceUrl": "https://app.rail.bd/trains/drutojan-express-758",
       "crossCheckUrls": [
         "https://app.rail.bd/trains/drutojan-express-758",
@@ -3035,7 +3035,7 @@
         }
       ],
       "trainType": "আন্তঃনগর",
-      "notes": "On 2026-12-08, endpoint times and no-weekly-off-day status were additionally compared with Bangladesh Railway's WTT-54 Western Zone PDF (effective 10 March 2025); this is dated corroboration only. The 24 intermediate station times remain third-party transcriptions, so official verification flags remain false."
+      "notes": "Reviewed 2026-12-09: Bangladesh Railway WTT-54 (effective 2025-03-10) corroborates the 07:20 Panchagarh departure, 18:55 Dhaka arrival and no weekly off-day. RailMate's currently indexed stop list differs from the 24-stop Rail.bd/TrainJatri transcription (notably station/time differences around Natore, Ahsanganj and Ishwardi Bypass). No station-level official current timetable was obtained; retain the existing 24-stop list as third-party only, do not merge conflicting times, and keep verified=false and scheduleVerified=false."
     }
   ],
   "stations": [
