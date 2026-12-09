@@ -148,22 +148,31 @@
     "fidsViews": [
       {
         "label": "International departures",
+        "scope": "international",
+        "movement": "departures",
         "url": "https://www.hsia.gov.bd/flight-info/int-departures"
       },
       {
         "label": "International arrivals",
+        "scope": "international",
+        "movement": "arrivals",
         "url": "https://www.hsia.gov.bd/flight-info/int-arrivals"
       },
       {
         "label": "Domestic departures",
+        "scope": "domestic",
+        "movement": "departures",
         "url": "https://www.hsia.gov.bd/flight-info/dom-departures"
       },
       {
         "label": "Domestic arrivals",
+        "scope": "domestic",
+        "movement": "arrivals",
         "url": "https://www.hsia.gov.bd/flight-info/dom-arrivals"
       }
     ],
-    "apiStatus": "No public CAAB/HSIA flight-status API documentation or credentials were verified; official FIDS links are used instead."
+    "apiStatus": "No public CAAB/HSIA flight-status API documentation or credentials were verified; official FIDS links are used instead.",
+    "fidsCoverageNote": "HSIA FIDS links apply to Dhaka (DAC) only. For other airports, open that airport's official information page; JATRAONE does not claim live FIDS coverage there."
   },
   "sources": [
     {
