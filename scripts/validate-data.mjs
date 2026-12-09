@@ -132,6 +132,11 @@ assert.ok(app.includes("renderStationDirectory"), "Searchable station directory 
 assert.ok(adapter.includes("stationDirectory"), "Station directory adapter missing");
 assert.ok(adapter.includes('route.completeness==="partial"'), "Partial route records must be excluded from route search");
 assert.ok(!app.includes("availableSeats") && !app.includes("demoLayouts"), "Archived seat placeholders must not be shown as current UI data");
+assert.ok(app.includes('fetch("/data/verified-routes.json"'), "Active official route snapshot must load into the planner");
+assert.ok(app.includes("officialRouteSupplements().forEach") && app.includes("officialByNumber"), "Official ministry routes must be merged into the live schedule and fallback catalog");
+assert.ok(app.includes('runsOn(t,date)!==false'), "Unknown operating days must remain explicitly searchable instead of being silently hidden");
+assert.ok(app.includes('t.validFrom&&date<t.validFrom'), "Routes must not appear before their published commercial effective date");
+assert.ok(app.includes("তারিখভিত্তিক চলাচল নিশ্চিত নয়"), "Unknown weekly off-days must be labelled as date-unconfirmed");
 
 console.log(JSON.stringify({
   status: "PASS",
