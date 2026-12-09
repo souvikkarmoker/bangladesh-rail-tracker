@@ -55,7 +55,7 @@
   form.append(flightLabel,flightInput,airportLabel,airportSelect,scopeLabel,scopeSelect,movementLabel,movementSelect,submit);
   form.addEventListener("submit",event=>{
    event.preventDefault();
-   const flight=flightInput.value.trim().toUpperCase().replace(/\\s+/g," ");
+   const flight=flightInput.value.trim().toUpperCase().replace(/\s+/g," ");
    const airport=dataset.air.airports.find(item=>item.code===airportSelect.value);
    let target=airport?.url||dataset.air.caabUrl;
    let targetName=airport?.name||"CAAB";
