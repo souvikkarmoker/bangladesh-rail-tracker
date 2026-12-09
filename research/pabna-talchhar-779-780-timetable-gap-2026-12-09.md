@@ -1,42 +1,63 @@
-# Pabna-area timetable gap found in WTT-54 mirror — 2026-12-09
+# Pabna-area timetable verification — 2026-12-09
 
-## Finding
+## Primary source opened and checked
 
-A searchable third-party mirror of Bangladesh Railway Time Table No. 54 (stated effective 10 March 2025) contains entries for train numbers 779 and 780:
+Bangladesh Railway's official Western Zone Working Time Table No. 54 PDF was opened directly from the download link on the official Western Zone timetable page. The timetable page says it is effective from 10 March 2025 and was last updated 12 March 2025.
 
-- 779 Dhalarchar Express: Dhalarchar departure 06:30, Rajshahi arrival 10:25; listed intermediate stops include Kashinathpur, Santhia Rajapur, Tantiband, Dublia, Raghobpur, Pabna, Tebunia, Dashuria, Majhgram Junction, Ishwardi Bypass, Azimnagar and Abdulpur Junction.
-- 780 Dhalarchar Express: Rajshahi departure 17:20, Dhalarchar arrival 21:15; the reverse sequence includes Abdulpur Junction, Azimnagar, Ishwardi Bypass, Majhgram Junction, Dashuria, Tebunia, Pabna, Raghobpur, Dublia, Tantiband, Santhia Rajapur, Kashinathpur and Bandherhat.
+Official page:
+https://railway.gov.bd/pages/static-pages/691997b8933eb65569dde71d
 
-The searchable mirror identifies the source as Bangladesh Railway Time Table No. 54 and states an effective date of 10 March 2025. Searchable page result points to page 12:
-https://dainikamarbangladesh.com/wp-content/uploads/2025/03/BR-TIMETABLE-54-Date-10March2025.pdf#page=12
+Official PDF:
+https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-railway/2024/12/59b5aa56840546f1a05b0741b8cca044.pdf
 
-## Official corroboration found on 2026-12-09
+## Confirmed Pabna corridor intercity services
 
-A Bangladesh Railway government-hosted PDF search result for the Western Zone intercity train list independently lists:
-- 779, Dhalarchar Express, Thursday off-day, Dhalarchar 06:30 → Rajshahi 10:25.
-- 780, Dhalarchar Express, Wednesday off-day, Rajshahi 17:20 → Dhalarchar 21:15.
+The official PDF's intercity table and detailed station/time table confirm:
+- 779 Dhalarchar Express: Dhalarchar 06:30 → Rajshahi 10:25; weekly off Thursday.
+- 780 Dhalarchar Express: Rajshahi 17:20 → Dhalarchar 21:15; weekly off Wednesday.
+- The detailed official station/time table includes the full Pabna corridor sequence and times for both directions (PDF page 11 / printed page XXII). This supersedes the earlier assumption that intermediate stops were supported only by secondary Rail.bd transcription.
+- 807 Pabna Godhuli Express: Dhaka 15:25 → Pabna 21:00; weekly off Wednesday.
+- 808 Pabna Provati Express: Pabna 08:25 → Dhaka 14:10; weekly off Wednesday.
+- The official detailed station/time table also lists the intermediate stations/times for 807/808 (PDF page 13 / printed page XXIV).
 
-Source: https://railway.portal.gov.bd/sites/default/files/files/railway.portal.gov.bd/page/1fef0b2f_f142_4cf0_ad40_f2747c491350/West%20Final%2012.03.25.pdf#page=1
+## Other Pabna / Ishwardi commuter and mail entries
 
-Bangladesh Railway's current timetable index page is dated 11 June 2026, but its Western Zone timetable link still identifies Time Table No. 54 effective 10 March 2025. The linked official Western Zone page was last updated 12 March 2025. The official PDF download could not be directly parsed in this check, so this is source-level corroboration of train identity, termini, times and weekly off-days—not full stop-by-stop verification.
+The official commuter/mail table confirms these timetable entries (origin and destination times; do not infer intermediate stops from this table):
+- 57 Ishwardi Commuter: Ishwardi 07:00 → Rohanpur 11:10; weekly off Wednesday.
+- 58 Ishwardi Commuter: Rohanpur 17:10 → Ishwardi 20:40; weekly off Wednesday.
+- 111 unnamed Shuttle-1: Ishwardi 06:30 → Pabna 07:30; weekly off Wednesday.
+- 112 unnamed Shuttle-2: Pabna 22:00 → Ishwardi 23:00; weekly off Wednesday.
+- 59 Ramasagor Mail: Bonarpara 07:00 → Pabna Court 11:50.
+- 60 Ramasagor Mail: Pabna Court 15:15 → Bonarpara 20:20.
+- 63 Lalmoni Commuter-1: Lalmonirhat 14:00 → Pabna Court 16:20.
+- 64 Lalmoni Commuter-2: Pabna Court 06:00 → Lalmonirhat 08:30.
 
-## Dataset gap
+The commuter/mail summary does not specify a weekly off-day for 59/60 or 63/64. Do not invent one. These are timetable listings, not proof of current real-time operation; check later circulars and current E-Ticketing before publishing as live/active.
 
-The current `data/verified-routes.json` contains the new Pabna Godhuli/Provati services 807/808, but does not contain train numbers 779/780. This is a candidate data-completeness gap for the Pabna–Dhalarchar–Rajshahi corridor.
+## Dataset comparison
 
-## Important verification limits
+The current `data/verified-routes.json` already contains:
+- 807 and 808, with route stops.
+- 753/754, 755/756, 759/760, 769/770 and 757/758 which call at Chatmohar and/or Ishwardi corridor stations.
 
-- The detailed stop-by-stop list below comes from Rail.bd, not directly from the official PDF. Treat intermediate stops and intermediate times as secondary-source data until the official PDF is manually checked.
-- The official Railway-hosted Western Zone PDF link was discovered in the source audit, but direct PDF retrieval was unavailable during this check.
-- Do not add 779/780 as currently operating or mark their route, intermediate stops, or times verified from this mirror alone.
-- Before publishing route data, cross-check the corresponding page/table against the Railway-hosted Western Zone PDF or a current official E-Ticketing journey search, and check whether a later notice supersedes the 2025 timetable.
-- If the service is confirmed, preserve the exact timetable source page, retrieval date, service validity, and any later operational notices.
+It does not currently contain 779/780, 57/58, 59/60, 63/64 or 111/112. These are candidates for a carefully scoped data-completeness update. 779/780 have official stop-by-stop timing in the PDF; 807/808 also have detailed stops. The commuter/mail entries above have only been checked for origin/destination times and weekly off-day where shown, not full stop-by-stop schedules.
+
+## Data safety decision
+
+No route data was changed in this research step. Before adding new route objects:
+1. Map every official station label to an existing stable station ID; add no guessed IDs.
+2. Preserve the PDF's exact timetable times and weekly off-day.
+3. Mark commuter/mail entries as timetable-sourced, not GPS/live verified.
+4. Check current notices / E-Ticketing to ensure the 2025 WTT has not been superseded for these services.
+5. Run the repository's data-quality workflow after any dataset change.
 
 ## Sources
 
-- Bangladesh Railway official timetable portal (Western Zone):
+- Bangladesh Railway Western Zone official timetable page:
   https://railway.gov.bd/pages/static-pages/691997b8933eb65569dde71d
-- Searchable third-party mirror of WTT-54, page 12 (secondary stop-by-stop transcription):
-  https://dainikamarbangladesh.com/wp-content/uploads/2025/03/BR-TIMETABLE-54-Date-10March2025.pdf#page=12
-- Existing route dataset:
+- Official WTT No. 54 PDF (download linked from the page above):
+  https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-railway/2024/12/59b5aa56840546f1a05b0741b8cca044.pdf
+- Current route dataset:
   https://github.com/souvikkarmoker/bangladesh-rail-tracker/blob/main/data/verified-routes.json
+- Secondary reference for a cross-check only:
+  https://app.rail.bd/trains/dhalarchar-express-779
