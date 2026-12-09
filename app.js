@@ -388,7 +388,7 @@ form.addEventListener("submit",event=>{
  message.textContent="";
  const detailed=window.BRT_RAILO?.findRoutes(from,to,date)||[];
  const detailedNumbers=new Set(detailed.map(t=>publishedTrainNumber(t)).filter(Boolean));
- const direct=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date)&&!detailedNumbers.has(publishedTrainNumber(t)));
+ const direct=trains.filter(t=>directMatch(t,from,to)&&runsOn(t,date)!==false&&!detailedNumbers.has(publishedTrainNumber(t)));
  const matches=[...detailed,...direct];
  const dateText=new Date(date+"T12:00:00").toLocaleDateString("bn-BD");
  renderResults(matches,from+" → "+to+" · "+dateText+" · "+matches.length+"টি ট্রেন (প্রকাশিত রুট তথ্য; উৎসভেদে যাচাইয়ের অবস্থা আলাদা)");
