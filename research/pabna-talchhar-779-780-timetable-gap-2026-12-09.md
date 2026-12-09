@@ -84,3 +84,46 @@ No route data was changed in this research step. Next safe actions:
   https://github.com/souvikkarmoker/bangladesh-rail-tracker/blob/main/data/verified-routes.json
 - Secondary cross-check only:
   https://app.rail.bd/trains/dhalarchar-express-779
+
+
+## Additional information set — official Western Zone commuter/mail and local tables
+
+A separate Western Zone timetable PDF hosted on the Bangladesh government domain was checked for the Pabna/Ishwardi commuter and local services:
+https://www.rta.gov.bd/notices/12/attachment
+
+The document's Western Zone commuter/mail table and Pakshi Division local table provide the following entries:
+
+### Confirmed timetable summary (endpoints only)
+
+| Train | Published service | Origin → destination | Departure → arrival | Off day |
+|---|---|---|---|---|
+| 57/58 | Ishwardi Commuter | Ishwardi → Rohanpur / reverse | 07:00 → 11:10 / 17:10 → 20:40 | Wednesday |
+| 111 | Shuttle-1 (name field blank) | Ishwardi → Pabna | 06:30 → 07:30 | Wednesday |
+| 112 | Shuttle-2 (name field blank) | Pabna → Ishwardi | 22:00 → 23:30 | Wednesday |
+| 541 | Local | Ishwardi → Parbatipur | 08:15 → 11:15 | Not stated |
+| 542 | Mixed/local | Parbatipur → Ishwardi | 11:40 → 21:20 | Not stated |
+| 511 | Mixed | Goaland Ghat → Ishwardi | 21:30 → 05:00 (next day) | Not stated |
+| 512 | Mixed | Ishwardi → Rajbari | 22:30 → 03:50 (next day) | Not stated |
+
+The same PDF's commuter/mail table lists:
+- 59/60 Ramsagar Mail: Bonarpara ↔ Parbatipur, not Pabna Court.
+- 63/64 Lalmoni Commuter: Lalmonirhat ↔ Parbatipur, not Pabna Court.
+
+This conflicts with a different secondary timetable transcription that associated 59/60 and 63/64 with Pabna Court. The government-hosted PDF is preferred for this research note; do not add Pabna Court as a stop or terminus for these trains based on the conflicting secondary data.
+
+### Important correction to earlier draft notes
+
+- Train 112's destination arrival is **23:30**, not 23:00, in this government-hosted PDF.
+- 59/60 are shown as Bonarpara–Parbatipur–Bonarpara.
+- 63/64 are shown as Lalmonirhat–Parbatipur–Lalmonirhat.
+- 111/112 and 541/542 have endpoint timetable data only here. Full stop sequences and current operation status still need verification.
+- The PDF's timetable may not be the latest operating circular; treat these as published timetable records, not proof of real-time operation.
+
+### Dataset impact
+
+No active route records were added. The active route dataset currently has no records for 57/58, 59/60, 63/64, 99, 111/112, 511/512 or 541/542. Stations Ishwardi, Pabna, Parbatipur, Bonarpara, Rohanpur and Lalmonirhat already exist in the directory. A safe next step is to verify full stop sequences and cross-check current operation notices, then add clearly partial endpoint-only records only if the app's route model and UI can label them as incomplete.
+
+Source lines in the PDF:
+- Commuter/mail entries 57–64: PDF text lines 140–148.
+- Local entries 511/512 and 541/542: PDF text lines 237–245.
+- Shuttle 111/112: PDF text lines 177–180.
