@@ -149,3 +149,35 @@ Sources:
   https://railway.portal.gov.bd/sites/default/files/files/railway.portal.gov.bd/page/1fef0b2f_f142_4cf0_ad40_f2747c491350/West%20Final%2012.03.25.pdf
 - Other government-hosted Western Zone timetable PDF:
   https://www.rta.gov.bd/notices/12/attachment
+
+
+## Additional information set — 541/542 local stop sequences (secondary-only, 2026-12-10)
+
+A further check found detailed stop sequences for the Ishwardi–Parbatipur local pair on two specialist train-information sites. These are useful for station-directory matching and route research, but **they are not a substitute for a Bangladesh Railway station working timetable or current circular**.
+
+### Train 541 — Ishwardi to Parbatipur
+
+TrainKothay lists this sequence:
+Ishwardi Jn → Azimnagar → Abdulpur Jn → Malanchi → Yasinpur → Natore → Basudebpur → Naldangahat → Madhnagar → Birkutsha → Atrai → Shahagola → Raninagar → Santahar Jn → Tilakpur → Jafarpur → Akkelpur → Jamalganj → Joypurhat → Panchbibi → Hili → Birampur → Fulbari → Bhabanipur → Parbatipur Jn.
+
+That page displays endpoint times 08:15 → 17:15, which do not match either of the two government-hosted endpoint timetable rows previously compared (RTA-hosted PDF: 08:15 → 11:15; Bangladesh Railway WTT-54: 08:35 → 13:15). The 541 intermediate times displayed there must therefore not be imported into the active timetable dataset.
+
+Source (secondary):
+https://www.trainkothay.com/bn/ishwardi-jn-to-parbatipur-jn-ishwardi-parbatipur-local-live-tracking-541/
+
+### Train 542 — Parbatipur to Ishwardi
+
+TrainEkhonKoi lists this sequence:
+Parbatipur → Fulbari → Birampur → Hili → Panchbibi → Joypurhat → Jamalganj → Akkelpur → Santahar → Ahsanganj → Madhnagar → Natore → Abdulpur → Azimnagar → Ishwardi Bypass → Ishwardi.
+
+The page explicitly says intermediate times are not printed and shows endpoint times 11:40 → 21:20. These endpoint values match the RTA-hosted government PDF, but conflict with Bangladesh Railway WTT-54 (14:20 → 22:20). This is a route-sequence lead only, not an approved current schedule.
+
+Source (secondary):
+https://trainekhonkoi.com/train/local-parbatipur-ishwardi-542/
+
+### Station-directory / dataset decision
+
+- Treat the 541/542 stop sequences as provisional research leads only.
+- Do not add intermediate arrival/departure times: neither specialist page establishes official intermediate times, and the 541 page's displayed duration/time is internally inconsistent with the government endpoint tables.
+- Do not activate 541/542 in `data/verified-routes.json` until a current official circular or station-confirmed schedule resolves the endpoint-time conflict and confirms the stop sequence.
+- Next verification target: check each stop name against the station directory, then seek a current Pakshi Division working timetable/circular or official station notice. If no current primary source is found, keep the route in research-only status.
