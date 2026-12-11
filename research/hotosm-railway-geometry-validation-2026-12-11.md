@@ -18,7 +18,7 @@ The ZIP was downloaded and its `railways.gpkg` opened as SQLite. The GeoPackage 
 
 All 2,698 LineStrings have `railway=rail`. The `railway=station` tag occurs on 516 records (mixed Point/Polygon geometry); these are not included in the line export. One additional `railway=rail` record is polygonal and is excluded from the LineString export.
 
-A separate extraction/validation pass produced 2,698 LineString features containing 28,888 coordinates. All passed the Bangladesh bounding-box check, had at least two distinct coordinates, and had no duplicate feature IDs (0 invalid features).
+A geometry-level pass found 2,698 LineStrings (all tagged railway=rail). Ten records repeat an OSM way ID, so the reproducible export keeps the first occurrence of each ID and skips the later duplicates, yielding 2,688 unique LineString features. All source LineStrings have at least two distinct coordinates and pass the Bangladesh bounding-box check; the one polygonal railway=rail record is excluded. The extraction script reports duplicate IDs skipped and fails on invalid geometries.
 
 ## Reproducible extraction
 Run:
