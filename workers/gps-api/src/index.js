@@ -1,3 +1,4 @@
+import { isPlausibleMovement } from "./geo-validation.mjs";
 const ORIGIN = "https://bangladesh-rail-tracker.pages.dev";
 const cors = {"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Cache-Control":"no-store","Vary":"Origin"};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8",...cors}});
@@ -60,8 +61,16 @@ export default {async fetch(request,env){
   if(!validKey(key)||!label||!Number.isFinite(lat)||!Number.isFinite(lon)||lat<20.5||lat>26.7||lon<88||lon>92.7||!Number.isFinite(accuracy)||accuracy<0||accuracy>1000)return json({error:"Invalid train or location data."},400);
   const session=await env.DB.prepare("SELECT session_id,train_key,train_label,last_seen_at,ended_at FROM location_sessions WHERE session_id=?").bind(body.session_id).first();
   if(!session||session.ended_at||session.train_key!==key)return json({error:"Sharing session is invalid, ended, or belongs to another train."},403);
-  const previous=await env.DB.prepare("SELECT reported_at FROM location_reports WHERE session_id=? ORDER BY reported_at DESC LIMIT 1").bind(body.session_id).first();
+  const previous=await env.DB.prepare("SELECT lat,lon,accuracy_m,reported_at FROM location_reports WHERE session_id=? ORDER BY reported_at DESC LIMIT 1").bind(body.session_id).first();
   if(previous&&Date.now()-Date.parse(previous.reported_at)<60000)return json({error:"এই সেশনে ১ মিনিটে একটি রিপোর্ট পাঠানো যাবে।"},429);
+  if(previous){
+   const movement=isPlausibleMovement(
+    {lat:previous.lat,lon:previous.lon,accuracy_m:previous.accuracy_m},
+    {lat,lon,accuracy_m:accuracy},
+    Date.now()-Date.parse(previous.reported_at)
+   );
+   if(!movement.plausible)return json({error:"লোকেশনটি আগের GPS রিপোর্টের তুলনায় অস্বাভাবিক দ্রুত সরেছে। GPS সিগন্যাল যাচাই করে আবার চেষ্টা করুন।",code:"IMPLAUSIBLE_MOVEMENT",movement},422);
+  }
   const reporter=await hash(request.headers.get("CF-Connecting-IP")||"unknown"),reportedAt=new Date().toISOString();
   await env.DB.prepare("INSERT INTO location_reports(train_key,train_label,lat,lon,accuracy_m,reported_at,reporter_hash,session_id) VALUES(?,?,?,?,?,?,?,?)").bind(key,label,lat,lon,accuracy,reportedAt,reporter,body.session_id).run();
   await env.DB.prepare("UPDATE location_sessions SET last_seen_at=? WHERE session_id=? AND ended_at IS NULL").bind(reportedAt,body.session_id).run();
