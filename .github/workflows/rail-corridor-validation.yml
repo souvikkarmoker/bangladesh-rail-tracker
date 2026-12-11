@@ -1,0 +1,32 @@
+name: Rail corridor data validation
+
+on:
+  pull_request:
+    paths:
+      - "scripts/validate-rail-corridors.mjs"
+      - "scripts/test/validate-rail-corridors.test.mjs"
+      - ".github/workflows/rail-corridor-validation.yml"
+  push:
+    branches:
+      - main
+      - feature/gps-session-revocation
+    paths:
+      - "scripts/validate-rail-corridors.mjs"
+      - "scripts/test/validate-rail-corridors.test.mjs"
+      - ".github/workflows/rail-corridor-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-corridor-tool:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run corridor GeoJSON validation tests
+        run: node --test scripts/test/*.test.mjs
