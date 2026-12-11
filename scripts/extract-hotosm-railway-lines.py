@@ -61,7 +61,7 @@ def main():
         "FROM railways WHERE railway = 'rail' ORDER BY fid"
     ).fetchall()
 
-    features, invalid = [], []
+    features, invalid, duplicate_ids = [], [], []
     coordinate_count = 0
     seen_ids = set()
     for row in rows:
@@ -72,7 +72,9 @@ def main():
         valid = len(coords) >= 2 and len({(p[0], p[1]) for p in coords}) >= 2
         valid = valid and all(87.5 <= x <= 93.2 and 20.0 <= y <= 27.0 for x, y in coords)
         feature_id = osm_id or str(fid)
-        valid = valid and feature_id not in seen_ids
+        if feature_id in seen_ids:
+            duplicate_ids.append(feature_id)
+            continue
         if not valid:
             invalid.append(feature_id)
             continue
@@ -119,7 +121,7 @@ def main():
     output.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps({
         "output": str(output), "archive_sha256": archive_sha, "features": len(features),
-        "coordinates": coordinate_count, "invalid": len(invalid),
+        "coordinates": coordinate_count, "duplicate_ids_skipped": len(duplicate_ids), "invalid": len(invalid),
         "output_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
     }, indent=2))
 
