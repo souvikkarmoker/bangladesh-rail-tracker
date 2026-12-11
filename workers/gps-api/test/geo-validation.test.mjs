@@ -4,7 +4,7 @@ import { haversineKm, isPlausibleMovement } from "../src/geo-validation.mjs";
 
 test("haversine calculates a realistic Bangladesh-scale distance", () => {
   const km = haversineKm({ lat: 23.8103, lon: 90.4125 }, { lat: 24.3636, lon: 88.6241 });
-  assert.ok(km > 180 && km < 190);
+  assert.ok(km > 190 && km < 195);
 });
 
 test("accepts a plausible short train movement", () => {
