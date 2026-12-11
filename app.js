@@ -436,7 +436,7 @@ const gpsStart=document.querySelector("#gpsStart");
 const gpsStop=document.querySelector("#gpsStop");
 const gpsStatus=document.querySelector("#gpsStatus");
 const gpsLatest=document.querySelector("#gpsLatest");
-let gpsWatchId=null,gpsShareInterval=null,lastGpsPosition=null,gpsSelectedTrain=null;
+let gpsWatchId=null,gpsShareInterval=null,lastGpsPosition=null,gpsSelectedTrain=null,gpsSessionId=null;
 function gpsKey(t){
  const number=publishedTrainNumber(t);
  if(number)return "n-"+number;
@@ -522,31 +522,44 @@ async function sendGpsReport(){
  const coords=lastGpsPosition.coords;
  if(!Number.isFinite(coords.accuracy)||coords.accuracy>1000){gpsStatus.textContent="GPS accuracy ১,০০০ মিটারের বেশি। ভালো সিগন্যাল পেলে আবার চেষ্টা হবে।";return}
  try{
-  const res=await fetch(GPS_API+"/api/report",{method:"POST",headers:{"Content-Type":"application/json","Origin":location.origin},body:JSON.stringify({consent:true,train_key:gpsSelectedTrain.key,train_label:gpsSelectedTrain.label,lat:coords.latitude,lon:coords.longitude,accuracy_m:coords.accuracy})});
+  const res=await fetch(GPS_API+"/api/report",{method:"POST",headers:{"Content-Type":"application/json","Origin":location.origin},body:JSON.stringify({consent:true,session_id:gpsSessionId,train_key:gpsSelectedTrain.key,train_label:gpsSelectedTrain.label,lat:coords.latitude,lon:coords.longitude,accuracy_m:coords.accuracy})});
   const data=await res.json();
   if(!res.ok)throw new Error(data.error||"রিপোর্ট পাঠানো যায়নি");
   gpsStatus.textContent="আপনার লোকেশন কমিউনিটি রিপোর্ট হিসেবে শেয়ার হয়েছে। প্রতি ১ মিনিটে সর্বোচ্চ একটি রিপোর্ট পাঠানো হবে।";
   refreshGpsLatest();
  }catch(e){gpsStatus.textContent=e.message||"লোকেশন রিপোর্ট পাঠানো যায়নি।"}
 }
-function stopGpsSharing(statusText="লোকেশন শেয়ার বন্ধ করা হয়েছে।"){
+async function stopGpsSharing(statusText="লোকেশন শেয়ার বন্ধ করা হয়েছে।"){
+ const endingSession=gpsSessionId;
  if(gpsWatchId!==null)navigator.geolocation.clearWatch(gpsWatchId);
  if(gpsShareInterval!==null)clearInterval(gpsShareInterval);
- gpsWatchId=null;gpsShareInterval=null;lastGpsPosition=null;gpsSelectedTrain=null;
+ gpsWatchId=null;gpsShareInterval=null;lastGpsPosition=null;gpsSessionId=null;
+ if(endingSession){
+  try{
+   const response=await fetch(GPS_API+"/api/session/end",{method:"POST",headers:{"Content-Type":"application/json","Origin":location.origin},body:JSON.stringify({consent:true,session_id:endingSession})});
+   if(!response.ok)throw new Error("server revoke failed");
+  }catch{statusText+=" সার্ভারে বন্ধের নিশ্চিতকরণ পাওয়া যায়নি; নতুন রিপোর্ট পাঠানো বন্ধ আছে।"}
+ }
+ gpsSelectedTrain=null;
  gpsStart.disabled=false;gpsStop.disabled=true;
  gpsStatus.textContent=statusText;
 }
-gpsStart?.addEventListener("click",()=>{
+gpsStart?.addEventListener("click",async()=>{
  const train=selectedGpsTrain();
  if(!train){gpsStatus.textContent="আগে একটি ট্রেন নির্বাচন করুন।";return}
  if(!gpsConsent.checked){gpsStatus.textContent="লোকেশন শেয়ারের সম্মতি দিতে হবে।";return}
  if(!navigator.geolocation){gpsStatus.textContent="এই ডিভাইসে GPS location পাওয়া যাচ্ছে না।";return}
- gpsSelectedTrain=train;gpsStatus.textContent="GPS অবস্থান নেওয়া হচ্ছে…";
- gpsStart.disabled=true;gpsStop.disabled=false;
- gpsWatchId=navigator.geolocation.watchPosition(position=>{
-  lastGpsPosition=position;
-  if(gpsShareInterval===null){sendGpsReport();gpsShareInterval=setInterval(sendGpsReport,60000)}
- },error=>{const reason=error.code===1?"লোকেশন ব্যবহারের অনুমতি দেওয়া হয়নি।":error.code===2?"GPS অবস্থান পাওয়া যাচ্ছে না।":error.code===3?"GPS অবস্থান পেতে সময় শেষ হয়েছে।":(error.message||"GPS লোকেশন পাওয়া যায়নি।");stopGpsSharing(reason)},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+ gpsStart.disabled=true;gpsStatus.textContent="নিরাপদ শেয়ারিং সেশন তৈরি হচ্ছে…";
+ try{
+  const response=await fetch(GPS_API+"/api/session/start",{method:"POST",headers:{"Content-Type":"application/json","Origin":location.origin},body:JSON.stringify({consent:true,train_key:train.key,train_label:train.label})});
+  const data=await response.json();
+  if(!response.ok||!data.session_id)throw new Error(data.error||"শেয়ারিং সেশন তৈরি হয়নি");
+  gpsSelectedTrain=train;gpsSessionId=data.session_id;gpsStatus.textContent="GPS অবস্থান নেওয়া হচ্ছে…";gpsStop.disabled=false;
+  gpsWatchId=navigator.geolocation.watchPosition(position=>{
+   lastGpsPosition=position;
+   if(gpsShareInterval===null){sendGpsReport();gpsShareInterval=setInterval(sendGpsReport,60000)}
+  },error=>{const reason=error.code===1?"লোকেশন ব্যবহারের অনুমতি দেওয়া হয়নি।":error.code===2?"GPS অবস্থান পাওয়া যাচ্ছে না।":error.code===3?"GPS অবস্থান পেতে সময় শেষ হয়েছে।":(error.message||"GPS লোকেশন পাওয়া যায়নি।");stopGpsSharing(reason)},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+ }catch(error){gpsStart.disabled=false;gpsStop.disabled=true;gpsStatus.textContent=error.message||"শেয়ারিং সেশন শুরু করা যায়নি।"}
 });
 gpsStop?.addEventListener("click",stopGpsSharing);
 gpsTrainSelect?.addEventListener("change",()=>{updateOfficialSmsLink();refreshGpsLatest();if(gpsWatchId!==null)stopGpsSharing()});
