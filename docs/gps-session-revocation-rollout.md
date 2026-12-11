@@ -29,5 +29,12 @@
 5. Test start → report → latest → stop → latest unavailable, plus wrong-train, expired/ended session, missing consent, bad accuracy, and 60-second rate limit.
 6. Confirm no report from an ended session is shown.
 
-## Important limitation
-This patch does not add route-corridor or impossible-speed validation. GPS coordinates are checked only against broad Bangladesh bounds and accuracy threshold; displayed data must remain labelled unverified community reports until route plausibility checks are added.
+## GPS plausibility guard added in this PR
+- Each report is compared with the previous accepted report from the same active session.
+- A conservative 180 km/h upper-bound guard is applied only when the previous fix is no more than 10 minutes old.
+- The calculation uses Haversine distance and subtracts both reported GPS accuracy radii before deciding whether movement is implausible.
+- A rejected jump returns HTTP 422 with code `IMPLAUSIBLE_MOVEMENT`; it is not inserted into D1.
+- Six Node.js unit tests cover distance calculation, plausible movement, impossible jumps, accuracy tolerance, long gaps, and invalid elapsed time.
+
+## Remaining limitation
+This is a speed-plausibility filter, not route-corridor verification. It cannot prove that a phone is aboard the selected train, and it does not compare a point with an authoritative railway alignment. A verified route geometry dataset and station/track corridor policy are still required before claiming route validation. Keep all reports labelled as unverified community locations.
