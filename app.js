@@ -561,7 +561,7 @@ gpsStart?.addEventListener("click",async()=>{
   },error=>{const reason=error.code===1?"লোকেশন ব্যবহারের অনুমতি দেওয়া হয়নি।":error.code===2?"GPS অবস্থান পাওয়া যাচ্ছে না।":error.code===3?"GPS অবস্থান পেতে সময় শেষ হয়েছে।":(error.message||"GPS লোকেশন পাওয়া যায়নি।");stopGpsSharing(reason)},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
  }catch(error){gpsStart.disabled=false;gpsStop.disabled=true;gpsStatus.textContent=error.message||"শেয়ারিং সেশন শুরু করা যায়নি।"}
 });
-gpsStop?.addEventListener("click",stopGpsSharing);
+gpsStop?.addEventListener("click",()=>stopGpsSharing());
 gpsTrainSelect?.addEventListener("change",()=>{updateOfficialSmsLink();refreshGpsLatest();if(gpsWatchId!==null)stopGpsSharing()});
 gpsConsent?.addEventListener("change",()=>{if(!gpsConsent.checked&&gpsWatchId!==null)stopGpsSharing()});
 fillGpsTrains();
